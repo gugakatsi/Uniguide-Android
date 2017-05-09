@@ -1,7 +1,14 @@
 package pimpify.gone.data.Interactors
 
+import io.realm.RealmResults
+import pimpify.gone.data.Models.Faculty.Faculty
+
 /**
  * Created by el on 5/7/17.
  */
 interface DatabaseInteractor {
+    fun findFaculty(id: String): Faculty
+    fun findFavoriteFaculties(): RealmResults<Faculty>
+    fun findFacultiesBySubjects(subject: String,subject5: String): RealmResults<Faculty>
+    fun findFacultiesBySubjects(subject:String,subject5: String,filterValues: HashMap<Object,Object>): RealmResults<Faculty>
 }
