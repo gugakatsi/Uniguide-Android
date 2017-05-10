@@ -1,6 +1,28 @@
 <resources>
     <string name="app_name">Gone</string>
 
-    <!-- TODO: Remove or change this placeholder text -->
+    <!-- MainMenu -->
+
+    <!-- SubjectChooser -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="title_choose_subjects">აირჩიეთ საგნები</string>
+    <string name="subject_georgian_hint">რამე ჰინტი</string>
+    <string name="subject_unarebi_hint">აუცილებელი</string>
+    <string name="subject_foreign_hint">უცხო ენა</string>
+    <string name="subject_elective_hint">არჩევითი საგანი</string>
+    <string name="action_add_subject">საგნის დამატება</string>
+    <string name="action_submit_subjects">შემდეგი</string>
+
+    <!-- SubjectChooseResult -->
+
+    <!-- FacultyDetail -->
+
+    <!-- Filter -->
+
+    <!-- Favorite -->
+
+    <!-- ComparePoints -->
+
+    <!-- SearchFaculties -->
+
 </resources>

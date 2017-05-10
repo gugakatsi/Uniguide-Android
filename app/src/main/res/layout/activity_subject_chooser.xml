@@ -1,9 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context="pimpify.gone.ui.SubjectChooser.SubjectChooser">
+
+    <TextView
+        android:id="@+id/text_choose_subjects"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_margin="10dp"
+        android:text="@string/title_choose_subjects" />
+
+    <com.weiwangcn.betterspinner.library.BetterSpinner
+        android:id="@+id/spinner_georgian_native"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/subject_georgian_hint" />
+
+    <com.weiwangcn.betterspinner.library.BetterSpinner
+        android:id="@+id/spinner_unarebi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/subject_unarebi_hint" />
+
+    <com.weiwangcn.betterspinner.library.BetterSpinner
+        android:id="@+id/spinner_foreign_lang"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/subject_foreign_hint" />
+
+    <com.weiwangcn.betterspinner.library.BetterSpinner
+        android:id="@+id/spinner_elective_subject"
+        android:hint="@string/subject_elective_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <com.weiwangcn.betterspinner.library.BetterSpinner
+        android:id="@+id/spinner_elective_subject_additional"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:hint="@string/subject_elective_hint" />
+
+    <Button
+        android:id="@+id/button_add_subject"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/action_add_subject" />
+
+    <Button
+        android:id="@+id/button_submit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/action_submit_subjects" />
 
 </LinearLayout>
