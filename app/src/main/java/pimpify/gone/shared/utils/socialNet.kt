@@ -15,17 +15,17 @@ class socialNet(activity: Activity,bitmap: Bitmap) {
     val activity = activity
     val image = bitmap
 
-    fun shareOnSocialMedia(){
-        val intent = Intent()
-                .setAction(Intent.ACTION_SEND)
-                .putExtra(Intent.EXTRA_STREAM, getImageUri())
-                .setType("image/jpeg")
-
-        val chooser = Intent.createChooser(intent, activity.resources.getString(R.string.share))
-        activity.startActivity(chooser)
-    }
-
-    private fun getImageUri() : Bitmap{
-        return null
-    }
+//    fun shareOnSocialMedia(){
+//        val intent = Intent()
+//                .setAction(Intent.ACTION_SEND)
+//                .putExtra(Intent.EXTRA_STREAM, getImageUri())
+//                .setType("image/jpeg")
+//
+//        val chooser = Intent.createChooser(intent, activity.resources.getString(R.string.share))
+//        activity.startActivity(chooser)
+//    }
+//
+//    private fun getImageUri() : Bitmap{
+//        return null
+//    }
 }

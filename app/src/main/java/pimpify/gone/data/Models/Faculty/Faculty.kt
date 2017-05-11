@@ -1,31 +1,35 @@
 package pimpify.gone.data.Models.Faculty
 
 import io.realm.RealmObject
+import io.realm.annotations.RealmClass
 
 /**
  * Created by el on 5/7/17.
  */
-data class Faculty(val isFavorite: Boolean = false,
-                   val Adgilebi: Int,
-                   val Gadasaxadi: Int,
-                   val Kreditebi: Int,
-                   val Akreditebuli: Boolean,
-                   val Dafinanseba: Boolean,
-                   val Programa: String,
-                   val Fakulteti: String,
-                   val Kvalifikacia: String,
-                   val Swavlebis_ena: String,
-                   val Universiteti: String,
-                   val Qartuli: Subject,
-                   val Unarebi: Subject,
-                   val UcxoEna: Subject,
-                   val Matematika: Subject,
-                   val Istoria: Subject,
-                   val Geografia: Subject,
-                   val Literatura: Subject,
-                   val Fizika: Subject,
-                   val Qimia: Subject,
-                   val Biologia: Subject,
-                   val Samoqalaqo: Subject,
-                   val Xelovneba: Subject,
-                   val SemoqmedebitiTuri: Subject) :RealmObject()
+@RealmClass
+open class Faculty :RealmObject() {
+    open var isFavorite: Boolean = false
+    open var Adgilebi: Int = 0
+    open var Gadasaxadi: Int = 0
+    open var Kreditebi: Int = 0
+    open var Akreditebuli: Boolean = false
+    open var Dafinanseba: Boolean = false
+    open var Programa: String = ""
+    open var Fakulteti: String = ""
+    open var Kvalifikacia: String = ""
+    open var Swavlebis_ena: String = ""
+    open var Universiteti: String = ""
+    open var Qartuli: Subject = Subject()
+    open var Unarebi: Subject = Subject()
+    open var UcxoEna: Subject = Subject()
+    open var Matematika: Subject = Subject()
+    open var Istoria: Subject = Subject()
+    open var Geografia: Subject = Subject()
+    open var Literatura: Subject = Subject()
+    open var Fizika: Subject = Subject()
+    open var Qimia: Subject = Subject()
+    open var Biologia: Subject = Subject()
+    open var Samoqalaqo: Subject = Subject()
+    open var Xelovneba: Subject = Subject()
+    open var SemoqmedebitiTuri: Subject = Subject()
+}

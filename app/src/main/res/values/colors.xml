@@ -3,4 +3,24 @@
     <color name="colorPrimary">#3F51B5</color>
     <color name="colorPrimaryDark">#303F9F</color>
     <color name="colorAccent">#FF4081</color>
+
+    <color name="black">#000</color>
+    <color name="grass_green">#AED5B0</color>
+    <color name="mint">#17DBA7</color>
+    <color name="aqua_blue">#00A7FF</color>
+
+    <!-- SPINNER GRADIENT COLORS -->
+    <!-- spinner_elective_subject -->
+    <color name="color_elective_start">#F87AA0</color>
+    <color name="color_elective_end">#FBC9C2</color>
+    <!-- spinner_foreign -->
+    <color name="color_foreign_start">#A0D399</color>
+    <color name="color_foreign_end">#9AF05F</color>
+    <!-- spinner_native_georgian -->
+    <color name="color_native__georgian_start">#8CBDFF</color>
+    <color name="color_native_georgian_end">#B2AAFD</color>
+    <!-- spinner_unarebi -->
+    <color name="color_unarebi_start">#4CCAC3</color>
+    <color name="color_unarebi_end">#B2F9C7</color>
+    <!---->
 </resources>

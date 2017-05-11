@@ -1,4 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <item>
+
+        <layer-list>
+
+            <item>
+                <shape>
+                    <gradient android:angle="0" android:endColor="@color/color_native_georgian_end" android:startColor="@color/color_native__georgian_start" />
+
+                    <!--<stroke android:width="0.33dp" android:color="#95B7FE" />-->
+
+                    <corners android:radius="0dp" />
+
+                    <padding android:bottom="3dp" android:left="3dp" android:right="3dp" android:top="3dp" />
+                </shape>
+            </item>
+
+            <item android:right="20dp" android:top="10dp">
+                <bitmap android:gravity="center_vertical|right" android:src="@drawable/ic_arrow_down" />
+            </item>
+
+            <item android:left="10dp">
+                <bitmap android:gravity="center_vertical|left" android:src="@drawable/ic_book" />
+            </item>
+
+        </layer-list>
+
+    </item>
+
 </selector>

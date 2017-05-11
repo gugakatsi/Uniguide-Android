@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    tools:ignore="MissingPrefix"
     tools:context="pimpify.gone.ui.SubjectChooser.SubjectChooser">
 
     <TextView
@@ -14,49 +15,61 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_margin="10dp"
-        android:text="@string/title_choose_subjects" />
+        fontPath="fonts/bpg-web-002-caps-webfont.ttf"
+        android:text="@string/title_choose_subjects"
+        android:textSize="@dimen/font_medium"
+        android:textColor="#000" />
 
-    <com.weiwangcn.betterspinner.library.BetterSpinner
-        android:id="@+id/spinner_georgian_native"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/subject_georgian_hint" />
+    <View
+        android:layout_width="70dp"
+        android:layout_height="1dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="1dp"
+        android:layout_marginBottom="3dp"
+        android:background="@color/grass_green" />
 
-    <com.weiwangcn.betterspinner.library.BetterSpinner
+
+    <Spinner
+        android:id="@+id/spinner_native_georgian"
+        style="@style/subject_spinner"
+        android:background="@drawable/spinner_native_georgian"/>
+
+    <Spinner
         android:id="@+id/spinner_unarebi"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/subject_unarebi_hint" />
+        style="@style/subject_spinner"
+        android:background="@drawable/spinner_unarebi"/>
 
-    <com.weiwangcn.betterspinner.library.BetterSpinner
-        android:id="@+id/spinner_foreign_lang"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/subject_foreign_hint" />
+    <Spinner
+        android:id="@+id/spinner_foreign"
+        style="@style/subject_spinner"
+        android:background="@drawable/spinner_foreign"/>
 
-    <com.weiwangcn.betterspinner.library.BetterSpinner
+    <Spinner
         android:id="@+id/spinner_elective_subject"
-        android:hint="@string/subject_elective_hint"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
-
-    <com.weiwangcn.betterspinner.library.BetterSpinner
-        android:id="@+id/spinner_elective_subject_additional"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        android:hint="@string/subject_elective_hint" />
+        style="@style/subject_spinner"
+        android:background="@drawable/spinner_elective_subject"/>
 
     <Button
         android:id="@+id/button_add_subject"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/action_add_subject" />
+        android:layout_width="240dp"
+        android:layout_height="55dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_margin="10dp"
+        android:background="@color/mint"
+        android:drawableLeft="@drawable/ic_plus_resized"
+        android:drawablePadding="8dip"
+        android:paddingLeft="70dip"
+        android:paddingRight="70dip"
+        android:text="@string/action_add_subject"
+        android:textColor="#fff"/>
 
     <Button
         android:id="@+id/button_submit"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/action_submit_subjects" />
+        android:layout_width="240dp"
+        android:layout_height="55dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@color/aqua_blue"
+        android:text="@string/action_submit_subjects"
+        android:textColor="#fff"/>
 
 </LinearLayout>

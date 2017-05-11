@@ -10,7 +10,7 @@
     <string name="subject_unarebi_hint">აუცილებელი</string>
     <string name="subject_foreign_hint">უცხო ენა</string>
     <string name="subject_elective_hint">არჩევითი საგანი</string>
-    <string name="action_add_subject">საგნის დამატება</string>
+    <string name="action_add_subject">დაამატე</string>
     <string name="action_submit_subjects">შემდეგი</string>
 
     <!-- SubjectChooseResult -->
