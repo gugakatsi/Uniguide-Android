@@ -10,19 +10,23 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".ui.SubjectChooser.SubjectChooser">
+        <activity
+            android:name=".ui.Main.MainActivity"
+            android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".ui.SearchFaculties.SearchFaculty" />
-        <activity android:name=".ui.SubjectChooseResult.SubjectChooseResult" />
-        <activity android:name=".ui.Favorite.Favorite" />
-        <activity android:name=".ui.FacultyDetail.FacultyDetail" />
-        <activity android:name=".ui.ComparePoints.ComparePoints" />
-        <activity android:name=".ui.Filter.Filter"></activity>
+        <activity
+            android:name=".ui.SubjectChooseResult.SubjectChooseResult"
+            android:label="@string/label_subject_choose_result" />
+        <activity
+            android:name=".ui.FacultyDetail.FacultyDetail"
+            android:label="@string/label_faculty_details" />
+        <activity
+            android:name=".ui.Filter.Filter"
+            android:label="@string/label_favorite" />
     </application>
 
 </manifest>

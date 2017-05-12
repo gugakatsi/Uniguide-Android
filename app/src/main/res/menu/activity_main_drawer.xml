@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_subject_chooser"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="საგნების არჩევა" />
+        <item
+            android:id="@+id/nav_favorite"
+            android:icon="@drawable/ic_favorite"
+            android:title="ფავორიტები" />
+        <item
+            android:id="@+id/nav_search_faculties"
+            android:icon="@drawable/ic_menu_slideshow"
+            android:title="ფაკულტეტის ძიება" />
+        <item
+            android:id="@+id/nav_compare_points"
+            android:icon="@drawable/ic_compare_arrows"
+            android:title="შეადარეთ ქულები" />
+    </group>
+
+    <item android:title="სხვანი">
+        <menu>
+            <item
+                android:id="@+id/nav_share"
+                android:icon="@drawable/ic_info"
+                android:title="აპლიკაციის შესახებ" />
+            <item
+                android:id="@+id/nav_send"
+                android:icon="@drawable/ic_menu_send"
+                android:title="ეროვნული გამოცდები" />
+        </menu>
+    </item>
+
+</menu>
