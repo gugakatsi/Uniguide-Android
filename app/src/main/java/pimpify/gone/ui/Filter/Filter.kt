@@ -1,14 +1,14 @@
-package pimpify.gone.ui.MainMenu
+package pimpify.gone.ui.Filter
 
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 
 import pimpify.gone.R
 
-class MainActivity : AppCompatActivity() {
+class Filter : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        setContentView(R.layout.activity_filter)
     }
 }

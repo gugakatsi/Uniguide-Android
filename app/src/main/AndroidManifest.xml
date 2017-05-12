@@ -10,10 +10,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".ui.MainMenu.MainActivity"/>
         <activity android:name=".ui.SubjectChooser.SubjectChooser">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
@@ -21,7 +21,8 @@
         <activity android:name=".ui.SubjectChooseResult.SubjectChooseResult" />
         <activity android:name=".ui.Favorite.Favorite" />
         <activity android:name=".ui.FacultyDetail.FacultyDetail" />
-        <activity android:name=".ui.ComparePoints.ComparePoints"></activity>
+        <activity android:name=".ui.ComparePoints.ComparePoints" />
+        <activity android:name=".ui.Filter.Filter"></activity>
     </application>
 
 </manifest>

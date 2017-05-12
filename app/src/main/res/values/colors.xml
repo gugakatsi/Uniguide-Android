@@ -3,6 +3,9 @@
     <color name="colorPrimary">#3F51B5</color>
     <color name="colorPrimaryDark">#303F9F</color>
     <color name="colorAccent">#FF4081</color>
+    <color name="appbar">#7495DE</color>
+    <color name="statusbar">#5c75b0</color>
+
 
     <color name="black">#000</color>
     <color name="grass_green">#AED5B0</color>

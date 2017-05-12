@@ -28,6 +28,16 @@
         android:layout_marginBottom="3dp"
         android:background="@color/grass_green" />
 
+    <TextView
+        android:id="@+id/text_explain_content"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="10dp"
+        android:gravity="center_horizontal"
+        android:textSize="@dimen/font_small"
+        android:text="@string/explain" />
+
 
     <Spinner
         android:id="@+id/spinner_native_georgian"
