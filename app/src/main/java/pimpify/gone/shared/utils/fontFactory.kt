@@ -7,7 +7,7 @@ import android.graphics.Typeface
  * Created by el on 5/9/17.
  */
 object fontFactory {
-    fun dejavu(context: Context): Typeface = Typeface.createFromAsset(context.assets,"")
+    fun dejavu(context: Context): Typeface = Typeface.createFromAsset(context.assets,"fonts/BPG DejaVuSans-Bold.ttf")
     fun capsHeader(context: Context): Typeface = Typeface.createFromAsset(context.assets,"")
     fun dejavuSans(context: Context): Typeface = Typeface.createFromAsset(context.assets,"")
 }

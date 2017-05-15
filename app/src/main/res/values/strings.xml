@@ -20,11 +20,36 @@
     <string name="action_add_subject">დაამატე</string>
     <string name="action_submit_subjects">შემდეგი</string>
     <string name="explain">თქვენ შეგიძლიათ არიჩიოთ საგენები და გადაანაცვლოთ ისინი ან საჭიროების შემთხვევაში დაამატოთ ნებისმიერი</string>
-    <string name="title_activity_main">MainActivity</string>
 
+    <array name="georgian">
+        <item>ქართული ენა</item>
+    </array>
+    <array name="unarebi">
+        <item>უნარები</item>
+    </array>
+    <array name="foreign">
+        <item>აირჩიე უცხო ენა</item>
+        <item>ინგლისური</item>
+        <item>გერმანული</item>
+        <item>რუსული</item>
+    </array>
+    <array name="elective_subject">
+        <item>აირჩიე საგანი</item>
+        <item>ლიტერატურა</item>
+        <item>მათემატიკა</item>
+        <item>ისტორია</item>
+        <item>ქიმია</item>
+        <item>ფიზიკა</item>
+        <item>სამოქალაქო</item>
+        <item>ბიოლოგია</item>
+        <item>გეოგრაფია</item>
+        <item>ხელოვნება</item>
+    </array>
+
+    <!-- navbar activity -->
+    <string name="title_activity_main">MainActivity</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
-
     <string name="action_settings">Settings</string>
 
     <!-- SubjectChooseResult -->

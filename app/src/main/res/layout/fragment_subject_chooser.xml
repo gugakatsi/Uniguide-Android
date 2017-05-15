@@ -59,6 +59,12 @@
         style="@style/subject_spinner"
         android:background="@drawable/spinner_elective_subject"/>
 
+    <Spinner
+        android:id="@+id/spinner_additional_subject"
+        style="@style/subject_spinner"
+        android:visibility="gone"
+        android:background="@drawable/spinner_elective_subject"/>
+
     <Button
         android:id="@+id/button_add_subject"
         android:layout_width="240dp"
