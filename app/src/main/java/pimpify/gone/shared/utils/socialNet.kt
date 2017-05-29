@@ -2,10 +2,6 @@ package pimpify.gone.shared.utils
 
 import android.app.Activity
 import android.graphics.Bitmap
-import android.support.v4.content.ContextCompat.startActivity
-import android.content.Intent
-import android.R.attr.bitmap
-
 
 
 /**

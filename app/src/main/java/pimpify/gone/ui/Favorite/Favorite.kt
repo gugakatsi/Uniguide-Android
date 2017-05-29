@@ -1,12 +1,11 @@
 package pimpify.gone.ui.Favorite
 
 
-import android.os.Bundle
 import android.app.Fragment
+import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-
 import pimpify.gone.R
 
 

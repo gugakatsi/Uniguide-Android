@@ -3,10 +3,9 @@ package pimpify.gone.data
 import android.content.Context
 import android.util.Log
 import io.realm.Realm
+import io.realm.RealmConfiguration
 import pimpify.gone.data.Models.Faculty.Faculty
 import java.io.IOException
-import io.realm.RealmConfiguration
-
 
 
 /**

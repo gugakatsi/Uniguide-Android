@@ -1,7 +1,5 @@
 package pimpify.gone.ui.SubjectChooser
 
-import pimpify.gone.data.Interactors.DatabaseInteractor
-
 /**
  * Created by el on 5/7/17.
  */

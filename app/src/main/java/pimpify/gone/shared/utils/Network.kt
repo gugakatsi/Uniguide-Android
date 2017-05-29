@@ -1,9 +1,7 @@
 package pimpify.gone.shared.utils
 
 import android.content.Context
-import android.net.NetworkInfo
 import android.net.ConnectivityManager
-
 
 
 /**
