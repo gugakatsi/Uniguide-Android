@@ -5,9 +5,8 @@ import pimpify.gone.data.Interactors.DatabaseInteractor
 /**
  * Created by el on 5/7/17.
  */
-class SubjectChooserPresenter(databaseInteractor: DatabaseInteractor) {
+class SubjectChooserPresenter {
     private var view: SubjectChooserView ? = null
-    private val dbInteractor = databaseInteractor
 
     fun bind(view: SubjectChooserView) {
         this.view = view
@@ -17,25 +16,32 @@ class SubjectChooserPresenter(databaseInteractor: DatabaseInteractor) {
         view = null
     }
 
-    fun validateSubjects(subject: String,additionalSubject: String) {
-        if(subject != "") {
-            view?.showError()
-            return
-        } else if(additionalSubject != null && additionalSubject != "") {
-            view?.showError()
-            return
-        }
-    }
-
-    fun addSubject(isVisible: Boolean) {
-        if(isVisible) {
-            view?.showSpinner()
-        } else {
+    fun addSubject() {
+        if(view!!.isSpinnerVisible()) {
             view?.dismissSpinner()
+        } else {
+            view?.showSpinner()
         }
     }
 
-    fun onSubmit(subject: String,additionalSubject: String) {
+    fun validateSubjects(): Boolean {
+        if(view?.getSubject() == "აირჩიე საგანი") {
+            view?.showError("აირჩიე მეოთხე საგანი")
+            return false
+        } else if(view?.getSubjectAdditional() == "აირჩიე საგანი") {
+            view?.showError("აირჩიე მეხუთე საგანი")
+            return false
+        } else if(view?.getForeignSubject() == "აირჩიე უცხო ენა") {
+            view?.showError("აირჩიე უცხო ენა")
+            return false
+        } else {
+            return true
+        }
+    }
 
+    fun onSubmit() {
+        if(validateSubjects()) {
+            view?.startResultActivity(view!!.getSubject(),view!!.getSubjectAdditional())
+        }
     }
 }

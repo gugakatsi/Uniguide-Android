@@ -9,12 +9,12 @@ import pimpify.gone.R
 
 class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
     private val SUBJECT = "Subject"
-    private val EXTRA_SUBJECT = "Extra_Subject"
+    private val EXTRA_SUBJECT = "additional_Subject"
 
     fun getStartIntent(context: Context,subject: String,additionalSubject: String): Intent {
         return Intent(context,this::class.java)
-                .putExtra(SUBJECT,"")
-                .putExtra(EXTRA_SUBJECT,"")
+                .putExtra(SUBJECT,subject)
+                .putExtra(EXTRA_SUBJECT,additionalSubject)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
