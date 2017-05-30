@@ -6,7 +6,6 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="5dp"
     android:padding="2dp"
-    card_view:cardCornerRadius="4dp"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:card_view="http://schemas.android.com/apk/res-auto"
     xmlns:app="http://schemas.android.com/apk/res-auto">

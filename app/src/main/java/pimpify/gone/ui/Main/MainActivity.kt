@@ -1,6 +1,7 @@
 package pimpify.gone.ui.Main
 
 import android.app.Fragment
+import android.content.Context
 import android.os.Bundle
 import android.support.design.widget.NavigationView
 import android.support.v4.view.GravityCompat
@@ -14,6 +15,7 @@ import kotlinx.android.synthetic.main.app_bar_main.*
 import pimpify.gone.R
 import pimpify.gone.ui.Favorite.Favorite
 import pimpify.gone.ui.SubjectChooser.SubjectChooser
+import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
@@ -32,6 +34,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         nav_view.setNavigationItemSelectedListener(this)
     }
 
+    override fun attachBaseContext(newBase: Context?) {
+        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
+    }
+
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.main, menu)
         return true
@@ -41,7 +47,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         when(item.itemId) {
             R.id.nav_favorite -> setFragment(Favorite())
-            R.id.nav_subject_chooser -> ""
+            R.id.nav_subject_chooser -> setFragment(SubjectChooser())
         }
 
         val drawer = findViewById(R.id.drawer_layout) as DrawerLayout

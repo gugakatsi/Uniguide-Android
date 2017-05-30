@@ -16,7 +16,7 @@ import pimpify.gone.shared.utils.fontFactory
 class SpinnerAdapter(context: Context, resource: Int, items: Int) :
         ArrayAdapter<String>(context, resource,context.resources.getStringArray(items)) {
 
-    private var font = fontFactory.dejavu(getContext())
+    private var font = fontFactory.dejavuBold(getContext())
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View? {
         val view = super.getView(position, convertView, parent) as TextView
