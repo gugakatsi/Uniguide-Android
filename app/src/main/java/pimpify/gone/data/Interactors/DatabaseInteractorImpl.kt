@@ -22,8 +22,8 @@ class DatabaseInteractorImpl : DatabaseInteractor {
                                                                     .findAll()
 
     override fun findFacultiesBySubjects(subject: String, subject5: String): RealmResults<Faculty> {
-        val subjectColumn = Mapper.SubjectMapper?.get(subject)
-        val subject5Column = Mapper.SubjectMapper?.get(subject5)
+        val subjectColumn = Mapper.SubjectMapper.get(subject)
+        val subject5Column = Mapper.SubjectMapper.get(subject5)
 
         return Realm.getDefaultInstance()
                 .where(Faculty::class.java)
@@ -33,7 +33,7 @@ class DatabaseInteractorImpl : DatabaseInteractor {
                 .findAll()
     }
 
-    override fun findFacultiesBySubjects(subject: String, subject5: String, filterValues: HashMap<Object, Object>): RealmResults<Faculty> {
+    override fun findFacultiesBySubjects(subject: String, subject5: String, filterValues: HashMap<Any, Any>): RealmResults<Faculty> {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }
 }

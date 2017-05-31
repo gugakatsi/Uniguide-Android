@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
+import pimpify.gone.ui.BaseView
 
 class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
 

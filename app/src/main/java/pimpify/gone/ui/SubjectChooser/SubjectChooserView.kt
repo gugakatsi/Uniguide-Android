@@ -1,9 +1,11 @@
 package pimpify.gone.ui.SubjectChooser
 
+import pimpify.gone.ui.BaseView
+
 /**
  * Created by el on 5/7/17.
  */
-interface SubjectChooserView {
+interface SubjectChooserView : BaseView {
     fun showError(message: String)
     fun getSubject(): String
     fun getSubjectAdditional(): String
