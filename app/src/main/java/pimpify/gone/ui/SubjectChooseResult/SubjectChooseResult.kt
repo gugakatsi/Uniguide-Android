@@ -10,6 +10,7 @@ import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 import pimpify.gone.shared.Adapters.FacultyListAdapter
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.BaseView
+import pimpify.gone.ui.Filter.Filter
 
 class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
 
@@ -62,11 +63,7 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         additionalSubject = bundle.getString(EXTRA_SUBJECT)
     }
 
-    override fun startDetailActivity() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
-    }
-
     override fun startFilterActivity() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        startActivity(Intent(this,Filter::class.java))
     }
 }

@@ -5,6 +5,5 @@ package pimpify.gone.ui.SubjectChooseResult
  */
 interface SubjectChooseResultView {
     fun getSubjects()
-    fun startDetailActivity()
     fun startFilterActivity()
 }
