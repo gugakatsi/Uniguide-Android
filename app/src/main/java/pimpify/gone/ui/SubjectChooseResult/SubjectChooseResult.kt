@@ -43,7 +43,7 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         presenter.unbind()
     }
 
-    fun setupPresenter() {
+    override fun setupPresenter() {
         val databaseInteractor = DatabaseInteractorImpl()
         presenter = SubjectChooseResultPresenter(databaseInteractor)
         presenter.bind(this)
