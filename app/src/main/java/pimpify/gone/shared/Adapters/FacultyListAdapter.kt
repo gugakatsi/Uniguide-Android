@@ -24,7 +24,7 @@ import pimpify.gone.shared.utils.fontFactory
 /**
  * Created by el on 5/9/17.
  */
-class FacultyListAdapter(internal var activity: Activity, items: RealmResults<Faculty>, internal var mTwoPane: Boolean) : RealmRecyclerViewAdapter<Faculty, FacultyListAdapter.ViewHolder>(activity, items, true) {
+class FacultyListAdapter(val activity: Activity, items: RealmResults<Faculty>,val mTwoPane: Boolean) : RealmRecyclerViewAdapter<Faculty, FacultyListAdapter.ViewHolder>(activity, items, true) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(context).inflate(R.layout.item_faculty, parent, false)

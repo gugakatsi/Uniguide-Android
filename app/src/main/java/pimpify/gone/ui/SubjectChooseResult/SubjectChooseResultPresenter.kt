@@ -1,13 +1,13 @@
 package pimpify.gone.ui.SubjectChooseResult
 
-import pimpify.gone.data.Interactors.DatabaseInteractorImpl
+import pimpify.gone.data.Interactors.DatabaseInteractor
 
 /**
  * Created by el on 5/7/17.
  */
-class SubjectChooseResultPresenter(databaseInteractorImpl: DatabaseInteractorImpl) {
+class SubjectChooseResultPresenter(databaseInteractor: DatabaseInteractor) {
     private var view : SubjectChooseResultView ? = null
-    private val databaseInteractor = databaseInteractorImpl
+    private val databaseInteractor = databaseInteractor
 
     fun bind(subjectChooseResultView: SubjectChooseResultView) {
         view = subjectChooseResultView
