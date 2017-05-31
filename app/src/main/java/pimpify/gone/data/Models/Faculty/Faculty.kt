@@ -32,4 +32,7 @@ open class Faculty :RealmObject() {
     open var Samoqalaqo: Subject = Subject()
     open var Xelovneba: Subject = Subject()
     open var SemoqmedebitiTuri: Subject = Subject()
+
+    fun id(): String = Programa.substring(0,3)
+    fun displayTitle(): String = ""
 }

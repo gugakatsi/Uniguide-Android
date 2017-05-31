@@ -2,6 +2,8 @@ package pimpify.gone
 
 import android.app.Application
 import com.squareup.leakcanary.LeakCanary
+import io.realm.Realm
+import pimpify.gone.data.DatabaseManager
 import uk.co.chrisjenx.calligraphy.CalligraphyConfig
 
 /**
@@ -12,6 +14,9 @@ class MainApplication : Application() {
     override fun onCreate() {
         super.onCreate()
 
+        //init DB
+        Realm.init(this)
+        DatabaseManager(this)
         //font support in xml
         CalligraphyConfig.initDefault(CalligraphyConfig.Builder()
                 .setDefaultFontPath("fonts/BPG DejaVuSans-Oblique.ttf")

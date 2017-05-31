@@ -32,7 +32,7 @@ object viewUtils {
     fun setupRecyclerView(context: Context,facultyListAdapter: FacultyListAdapter,
                           recyclerView: RecyclerView) {
         recyclerView.setLayoutManager(LinearLayoutManager(context));
-        //recyclerView.setAdapter(facultyListAdapter);
+        recyclerView.setAdapter(facultyListAdapter);
         recyclerView.setHasFixedSize(true);
     }
 }

@@ -45,7 +45,7 @@ class SubjectChooser : Fragment(),SubjectChooserView {
         presenter.unbind()
     }
 
-    fun setupPresenter() {
+    override fun setupPresenter() {
         presenter = SubjectChooserPresenter()
         presenter.bind(this)
     }
