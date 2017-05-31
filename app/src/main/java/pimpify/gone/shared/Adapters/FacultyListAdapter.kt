@@ -1,24 +1,20 @@
 package pimpify.gone.shared.Adapters
 
-import android.support.v7.widget.CardView
-import pimpify.gone.R.id.card_view
-import android.widget.TextView
-import android.support.v7.widget.RecyclerView
-import android.support.v4.content.ContextCompat.startActivity
-import android.content.Intent
-import android.os.Bundle
-import android.text.Html
-import android.view.LayoutInflater
-import android.view.ViewGroup
-import io.realm.RealmResults
 import android.app.Activity
+import android.support.v7.widget.CardView
+import android.support.v7.widget.RecyclerView
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.TextView
 import io.realm.RealmRecyclerViewAdapter
+import io.realm.RealmResults
 import pimpify.gone.R
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.shared.utils.fontFactory
+import pimpify.gone.ui.FacultyDetail.FacultyDetail
 
 
 /**
@@ -51,10 +47,7 @@ class FacultyListAdapter(val activity: Activity, items: RealmResults<Faculty>,va
 //                        .replace(R.id.item_detail_container, fragment)
 //                        .commit()
             } else {
-//                val intent = Intent(activity, Detailed::class.java)
-//                        .putExtra("programaID", currentFaculty.getPrograma())
-//                        .putExtra("logoID", currentFaculty.getLogoIndex())
-//                activity.startActivity(intent)
+                activity.startActivity(FacultyDetail().getStartIntent(activity,currentFaculty.Programa))
             }
         }
     }

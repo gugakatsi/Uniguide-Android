@@ -9,24 +9,23 @@ import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 import pimpify.gone.shared.Adapters.FacultyListAdapter
 import pimpify.gone.shared.utils.viewUtils
-import pimpify.gone.ui.BaseView
 import pimpify.gone.ui.Filter.Filter
 
 class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
 
     private lateinit var presenter: SubjectChooseResultPresenter
 
-    private lateinit var subject: String
-    private lateinit var additionalSubject: String
+    private lateinit var bundle_subject: String
+    private lateinit var bundle_additionalSubject: String
 
-    private val SUBJECT = "Subject"
-    private val EXTRA_SUBJECT = "additional_Subject"
+    private val EXTRA_SUBJECT = "Subject"
+    private val EXTRA_ADDITIONAL_SUBJECT = "additional_Subject"
 
 
     fun getStartIntent(context: Context,subject: String,additionalSubject: String): Intent {
         return Intent(context,this::class.java)
-                .putExtra(SUBJECT,subject)
-                .putExtra(EXTRA_SUBJECT,additionalSubject)
+                .putExtra(EXTRA_SUBJECT,subject)
+                .putExtra(EXTRA_ADDITIONAL_SUBJECT,additionalSubject)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,7 +49,7 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
     }
 
     fun setupRecyclerView() {
-        val adapter = FacultyListAdapter(this,presenter.getFaculties(subject,additionalSubject),checkTabletOrPhone())
+        val adapter = FacultyListAdapter(this,presenter.getFaculties(bundle_subject,bundle_additionalSubject),checkTabletOrPhone())
         viewUtils.setupRecyclerView(this,adapter,recyclerview_faculties)
         runOnUiThread { adapter.notifyDataSetChanged() }
     }
@@ -59,8 +58,8 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
 
     override fun getSubjects() {
         val bundle = intent.extras
-        subject = bundle.getString(SUBJECT)
-        additionalSubject = bundle.getString(EXTRA_SUBJECT)
+        bundle_subject = bundle.getString(EXTRA_SUBJECT)
+        bundle_additionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
     }
 
     override fun startFilterActivity() {
