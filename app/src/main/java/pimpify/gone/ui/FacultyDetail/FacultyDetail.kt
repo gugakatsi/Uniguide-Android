@@ -4,7 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
+import android.view.MenuItem
 import pimpify.gone.R
+import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 
 class FacultyDetail : AppCompatActivity(),FacultyDetailView {
 
@@ -20,33 +22,42 @@ class FacultyDetail : AppCompatActivity(),FacultyDetailView {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_faculty_detail)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         setupPresenter()
         setupExpandableListView()
         setupRecyclerView()
     }
 
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        if(item?.itemId == android.R.id.home) finish()
+        return super.onOptionsItemSelected(item)
+    }
+
     override fun onDestroy() {
         super.onDestroy()
+        presenter.unbind()
     }
 
     override fun setupPresenter() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        val databaseInteractor = DatabaseInteractorImpl()
+        presenter = FacultyDetailPresenter(databaseInteractor)
+        presenter.bind(this)
     }
 
     override fun setupExpandableListView() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+
     }
 
     override fun setupRecyclerView() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+
     }
 
     override fun addToFavorites() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+
     }
 
     override fun checkFavoriteButton() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+
     }
 }

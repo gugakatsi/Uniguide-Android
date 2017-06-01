@@ -15,6 +15,7 @@ import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.shared.utils.fontFactory
 import pimpify.gone.ui.FacultyDetail.FacultyDetail
+import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetail_Fragment
 
 
 /**
@@ -35,17 +36,11 @@ class FacultyListAdapter(val activity: Activity, items: RealmResults<Faculty>,va
         //holder.image_university_logo.setImageResource(Mapper.LogoMapper!!.get("001")!!)
         holder.image_university.setImageResource(Mapper.BackgroundImageMapper.get(currentFaculty.id())!!)
 
-        holder.card.setOnClickListener { view ->
+        holder.card.setOnClickListener {
             if (mTwoPane) {
-//                val arguments = Bundle()
-//                arguments.putString(Detail_Fragment.PROGRAMA_ID, currentFaculty.getPrograma())
-//
-//                val fragment = Detail_Fragment()
-//                fragment.setArguments(arguments)
-//
-//                activity.fragmentManager.beginTransaction()
-//                        .replace(R.id.item_detail_container, fragment)
-//                        .commit()
+                activity.fragmentManager.beginTransaction()
+                        .replace(R.id.item_detail_container,FacultyDetail_Fragment().newInstance(currentFaculty.Programa))
+                        .commit()
             } else {
                 activity.startActivity(FacultyDetail().getStartIntent(activity,currentFaculty.Programa))
             }

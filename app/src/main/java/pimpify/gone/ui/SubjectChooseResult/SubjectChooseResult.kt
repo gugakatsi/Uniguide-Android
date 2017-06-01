@@ -58,8 +58,10 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
 
     override fun getSubjects() {
         val bundle = intent.extras
-        bundle_subject = bundle.getString(EXTRA_SUBJECT)
-        bundle_additionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
+        if (bundle.getString(EXTRA_SUBJECT) != null) {
+            bundle_subject = bundle.getString(EXTRA_SUBJECT)
+            bundle_additionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
+        }
     }
 
     override fun startFilterActivity() {
