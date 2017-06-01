@@ -36,4 +36,17 @@ class DatabaseInteractorImpl : DatabaseInteractor {
     override fun findFacultiesBySubjects(subject: String, subject5: String, filterValues: HashMap<Any, Any>): RealmResults<Faculty> {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }
+
+    override fun addToFavorite(id: String) {
+        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+    }
+
+    override fun removeFromFavorite(id: String) {
+        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+    }
+
+    override fun isFavorite(id: String): Boolean = Realm.getDefaultInstance()
+                                                    .where(Faculty::class.java)
+                                                    .equalTo("isFavorite",true)
+                                                    .count() > 0
 }

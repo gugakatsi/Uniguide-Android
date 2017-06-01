@@ -1,19 +1,20 @@
 package pimpify.gone.ui.SubjectChooseResult
 
 import pimpify.gone.data.Interactors.DatabaseInteractor
+import pimpify.gone.ui.BasePresenter
 
 /**
  * Created by el on 5/7/17.
  */
-class SubjectChooseResultPresenter(databaseInteractor: DatabaseInteractor) {
+class SubjectChooseResultPresenter(databaseInteractor: DatabaseInteractor) : BasePresenter<SubjectChooseResultView> {
     private var view : SubjectChooseResultView ? = null
     private val databaseInteractor = databaseInteractor
 
-    fun bind(subjectChooseResultView: SubjectChooseResultView) {
-        view = subjectChooseResultView
+    override fun bind(view: SubjectChooseResultView) {
+        this.view = view
     }
 
-    fun unbind() {
+    override  fun unbind() {
         view = null
     }
 

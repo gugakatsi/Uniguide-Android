@@ -1,16 +1,18 @@
 package pimpify.gone.ui.SubjectChooser
 
+import pimpify.gone.ui.BasePresenter
+
 /**
  * Created by el on 5/7/17.
  */
-class SubjectChooserPresenter  {
+class SubjectChooserPresenter : BasePresenter<SubjectChooserView> {
     private var view: SubjectChooserView ? = null
 
-    fun bind(view: SubjectChooserView) {
+    override fun bind(view: SubjectChooserView) {
         this.view = view
     }
 
-    fun unbind() {
+    override fun unbind() {
         view = null
     }
 

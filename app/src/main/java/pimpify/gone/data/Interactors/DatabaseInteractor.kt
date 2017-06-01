@@ -8,7 +8,16 @@ import pimpify.gone.data.Models.Faculty.Faculty
  */
 interface DatabaseInteractor {
     fun findFaculty(id: String): Faculty
+
     fun findFavoriteFaculties(): RealmResults<Faculty>
+
     fun findFacultiesBySubjects(subject: String,subject5: String): RealmResults<Faculty>
+
     fun findFacultiesBySubjects(subject:String,subject5: String,filterValues: HashMap<Any, Any>): RealmResults<Faculty>
+
+    fun addToFavorite(id: String)
+
+    fun removeFromFavorite(id: String)
+
+    fun isFavorite(id: String): Boolean
 }
