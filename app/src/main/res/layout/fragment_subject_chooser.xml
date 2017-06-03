@@ -18,7 +18,7 @@
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="10dp"
         android:layout_marginBottom="3dp"
-        fontPath="fonts/bpg-web-002-caps-webfont.ttf"
+        fontPath="fonts/caps-head.ttf"
         android:text="@string/title_choose_subjects"
         android:textSize="@dimen/font_medium"
         android:textColor="#000" />
@@ -80,7 +80,8 @@
         android:paddingLeft="70dip"
         android:paddingRight="70dip"
         android:text="@string/action_add_subject"
-        android:textColor="#fff"/>
+        android:textColor="#fff"
+        fontPath="fonts/caps-head-dejavu.ttf"/>
 
     <Button
         android:id="@+id/button_submit"
@@ -89,6 +90,7 @@
         android:layout_gravity="center_horizontal"
         android:background="@color/aqua_blue"
         android:text="@string/action_submit_subjects"
-        android:textColor="#fff"/>
+        android:textColor="#fff"
+        fontPath="fonts/caps-head-dejavu.ttf" />
 
 </LinearLayout>

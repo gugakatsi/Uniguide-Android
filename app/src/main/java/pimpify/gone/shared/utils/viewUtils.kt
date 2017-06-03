@@ -31,8 +31,8 @@ object viewUtils {
 
     fun setupRecyclerView(context: Context,facultyListAdapter: FacultyListAdapter,
                           recyclerView: RecyclerView) {
-        recyclerView.setLayoutManager(LinearLayoutManager(context));
-        recyclerView.setAdapter(facultyListAdapter);
+        recyclerView.layoutManager = LinearLayoutManager(context);
+        recyclerView.adapter = facultyListAdapter;
         recyclerView.setHasFixedSize(true);
     }
 }

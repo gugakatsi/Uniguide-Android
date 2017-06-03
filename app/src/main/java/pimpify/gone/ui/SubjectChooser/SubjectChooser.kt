@@ -72,17 +72,17 @@ class SubjectChooser : Fragment(),SubjectChooserView {
 
     override fun showSpinner() {
         spinner_additional_subject.visibility = View.VISIBLE
-        changeButton(R.string.action_remove_subject,R.drawable.ic_add_circle)
+        changeButton(R.string.action_remove_subject,R.drawable.ic_delete_cross)
     }
 
     override fun dismissSpinner() {
         spinner_additional_subject.visibility = View.GONE
-        changeButton(R.string.action_add_subject,R.drawable.ic_add_circle)
+        changeButton(R.string.action_add_subject,R.drawable.ic_plus_resized)
     }
 
     fun changeButton(title: Int,icon: Int) {
         button_add_subject.text = getString(title)
-        button_add_subject.setCompoundDrawables((ContextCompat.getDrawable(view.context,icon)),null,null,null)
+        button_add_subject.setCompoundDrawablesWithIntrinsicBounds((ContextCompat.getDrawable(view.context,icon)),null,null,null)
     }
 
     override fun showError(message: String) {

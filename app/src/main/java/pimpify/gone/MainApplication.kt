@@ -17,11 +17,8 @@ class MainApplication : Application() {
         //init DB
         Realm.init(this)
         DatabaseManager(this)
-        //font support in xml
-        CalligraphyConfig.initDefault(CalligraphyConfig.Builder()
-                .setDefaultFontPath("fonts/BPG DejaVuSans-Oblique.ttf")
-                .setFontAttrId(R.attr.fontPath)
-                .build())
+        //custom fonts in xml
+        initCalligraphy()
         //Initialize memory leak detection
         if (LeakCanary.isInAnalyzerProcess(this)) return
         LeakCanary.install(this)
@@ -31,5 +28,12 @@ class MainApplication : Application() {
 
     fun initDi(){
 
+    }
+
+    fun initCalligraphy() {
+        CalligraphyConfig.initDefault(CalligraphyConfig.Builder()
+                .setDefaultFontPath("fonts/caps-head-dejavu.ttf")
+                .setFontAttrId(R.attr.fontPath)
+                .build())
     }
 }

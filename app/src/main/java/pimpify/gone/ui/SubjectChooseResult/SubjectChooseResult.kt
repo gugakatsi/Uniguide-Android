@@ -10,6 +10,7 @@ import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 import pimpify.gone.shared.Adapters.FacultyListAdapter
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Filter.Filter
+import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 
 class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
 
@@ -35,6 +36,10 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         getSubjects()
         setupPresenter()
         setupRecyclerView()
+    }
+
+    override fun attachBaseContext(newBase: Context?) {
+        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
     }
 
     override fun onDestroy() {
