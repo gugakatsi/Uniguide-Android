@@ -6,11 +6,9 @@ import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
 import android.view.MenuItem
 import pimpify.gone.R
-import pimpify.gone.data.Interactors.DatabaseInteractorImpl
+import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetail_Fragment
 
-class FacultyDetail : AppCompatActivity(),FacultyDetailView {
-
-    private lateinit var presenter: FacultyDetailPresenter
+class FacultyDetail : AppCompatActivity(),FacultyDetailActivityView {
 
     private val EXTRA_ID = "ID"
 
@@ -24,9 +22,7 @@ class FacultyDetail : AppCompatActivity(),FacultyDetailView {
         setContentView(R.layout.activity_faculty_detail)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        setupPresenter()
-        setupExpandableListView()
-        setupRecyclerView()
+        setFragment(intent.extras.getString(EXTRA_ID))
     }
 
     override fun onOptionsItemSelected(item: MenuItem?): Boolean {
@@ -34,30 +30,9 @@ class FacultyDetail : AppCompatActivity(),FacultyDetailView {
         return super.onOptionsItemSelected(item)
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        presenter.unbind()
-    }
-
-    override fun setupPresenter() {
-        val databaseInteractor = DatabaseInteractorImpl()
-        presenter = FacultyDetailPresenter(databaseInteractor)
-        presenter.bind(this)
-    }
-
-    override fun setupExpandableListView() {
-
-    }
-
-    override fun setupRecyclerView() {
-
-    }
-
-    override fun addToFavorites() {
-
-    }
-
-    override fun checkFavoriteButton() {
-
+    override fun setFragment(id: String) {
+        fragmentManager.beginTransaction()
+                .replace(R.id.item_detail_container,FacultyDetail_Fragment().newInstance(id))
+                .commit()
     }
 }

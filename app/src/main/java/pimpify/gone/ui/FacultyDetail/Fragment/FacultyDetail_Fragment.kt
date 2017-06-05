@@ -24,7 +24,7 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
     fun newInstance(id: String): Fragment {
         val facultyDetail_Fragment = FacultyDetail_Fragment()
         val args = Bundle()
-        args.putString("",id)
+        args.putString(ARGUMENT_ID,id)
         facultyDetail_Fragment.arguments = args
 
         return facultyDetail_Fragment
@@ -37,6 +37,7 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
 
     override fun onDestroy() {
         super.onDestroy()
+        presenter.unbind()
     }
 
     override fun setupPresenter() {

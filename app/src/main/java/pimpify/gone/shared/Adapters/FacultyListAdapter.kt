@@ -1,6 +1,7 @@
 package pimpify.gone.shared.Adapters
 
 import android.app.Activity
+import android.support.design.widget.FloatingActionButton
 import android.support.v7.widget.CardView
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
@@ -33,7 +34,7 @@ class FacultyListAdapter(val activity: Activity, items: RealmResults<Faculty>,va
         val currentFaculty = data!![position]
         holder.text_faculty.text = currentFaculty.Fakulteti
         holder.text_university.text = currentFaculty.Universiteti
-        //holder.image_university_logo.setImageResource(Mapper.LogoMapper!!.get("001")!!)
+        holder.image_university_logo.setImageResource(Mapper.LogoMapper.get("001")!!)
         holder.image_university.setImageResource(Mapper.BackgroundImageMapper.get(currentFaculty.id())!!)
 
         holder.card.setOnClickListener {
@@ -45,10 +46,15 @@ class FacultyListAdapter(val activity: Activity, items: RealmResults<Faculty>,va
                 activity.startActivity(FacultyDetail().getStartIntent(activity,currentFaculty.Programa))
             }
         }
+
+        holder.button_favorite.setOnClickListener {
+            // shared logic xD
+        }
     }
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         var card: CardView
+        var button_favorite: FloatingActionButton
         var image_university: ImageView
         var text_university: TextView
         var image_university_logo: ImageView
@@ -56,6 +62,8 @@ class FacultyListAdapter(val activity: Activity, items: RealmResults<Faculty>,va
 
         init {
             card = itemView.findViewById(R.id.card_view) as CardView
+            button_favorite = itemView.findViewById(R.id.button_add_to_favorite) as FloatingActionButton
+
             image_university = itemView.findViewById(R.id.image_university) as ImageView
             text_university = itemView.findViewById(R.id.text_university) as TextView
             image_university_logo = itemView.findViewById(R.id.image_university_logo) as ImageView
