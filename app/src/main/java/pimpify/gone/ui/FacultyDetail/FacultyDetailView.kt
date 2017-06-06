@@ -1,6 +1,6 @@
 package pimpify.gone.ui.FacultyDetail
 
-import pimpify.gone.ui.BaseView
+import pimpify.gone.ui.Base.BaseView
 
 /**
  * Created by el on 5/7/17.

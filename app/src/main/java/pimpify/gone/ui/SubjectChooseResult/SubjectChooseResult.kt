@@ -8,6 +8,7 @@ import kotlinx.android.synthetic.main.item_list.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 import pimpify.gone.shared.Adapters.FacultyListAdapter
+import pimpify.gone.shared.utils.toolbarUtils
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Filter.Filter
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
@@ -32,6 +33,7 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_subject_choose_result)
+        toolbarUtils.setupToolbarTitle(this,supportActionBar!!)
 
         getSubjects()
         setupPresenter()
@@ -56,7 +58,6 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
     fun setupRecyclerView() {
         val adapter = FacultyListAdapter(this,presenter.getFaculties(bundle_subject,bundle_additionalSubject),checkTabletOrPhone())
         viewUtils.setupRecyclerView(this,adapter,recyclerview_faculties)
-        runOnUiThread { adapter.notifyDataSetChanged() }
     }
 
     fun checkTabletOrPhone(): Boolean = item_detail_container != null

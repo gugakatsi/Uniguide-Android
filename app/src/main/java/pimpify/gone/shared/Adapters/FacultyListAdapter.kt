@@ -34,7 +34,7 @@ class FacultyListAdapter(val activity: Activity, items: RealmResults<Faculty>,va
         val currentFaculty = data!![position]
         holder.text_faculty.text = currentFaculty.Fakulteti
         holder.text_university.text = currentFaculty.Universiteti
-        holder.image_university_logo.setImageResource(Mapper.LogoMapper.get("001")!!)
+        //holder.image_university_logo.setImageResource(Mapper.LogoMapper.get("001")!!)
         holder.image_university.setImageResource(Mapper.BackgroundImageMapper.get(currentFaculty.id())!!)
 
         holder.card.setOnClickListener {

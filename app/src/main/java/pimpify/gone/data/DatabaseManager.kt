@@ -11,8 +11,7 @@ import java.io.IOException
 /**
  * Created by el on 5/7/17.
  */
-class DatabaseManager(context: Context) {
-    private val context = context
+class DatabaseManager(private val context: Context) {
 
     init {
         Realm.setDefaultConfiguration(RealmConfiguration.Builder()

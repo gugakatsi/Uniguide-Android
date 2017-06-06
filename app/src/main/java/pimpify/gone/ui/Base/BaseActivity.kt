@@ -1,4 +1,4 @@
-package pimpify.gone.ui
+package pimpify.gone.ui.Base
 
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity

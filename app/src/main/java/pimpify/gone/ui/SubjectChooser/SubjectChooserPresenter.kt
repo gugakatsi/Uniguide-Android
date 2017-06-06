@@ -1,6 +1,6 @@
 package pimpify.gone.ui.SubjectChooser
 
-import pimpify.gone.ui.BasePresenter
+import pimpify.gone.ui.Base.BasePresenter
 
 /**
  * Created by el on 5/7/17.

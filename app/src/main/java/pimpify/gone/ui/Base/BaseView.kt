@@ -1,4 +1,4 @@
-package pimpify.gone.ui
+package pimpify.gone.ui.Base
 
 /**
  * Created by el on 5/30/17.

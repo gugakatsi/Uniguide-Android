@@ -37,7 +37,7 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
 
     override fun onDestroy() {
         super.onDestroy()
-        presenter.unbind()
+        //presenter.unbind()
     }
 
     override fun setupPresenter() {
