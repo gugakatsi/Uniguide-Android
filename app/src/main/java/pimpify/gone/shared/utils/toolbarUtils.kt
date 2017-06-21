@@ -3,16 +3,15 @@ package pimpify.gone.shared.utils
 import android.app.Activity
 import android.graphics.Color
 import android.support.v7.app.ActionBar
-import android.widget.TextView
 import android.widget.RelativeLayout
-
+import android.widget.TextView
 
 
 /**
  * Created by el on 5/9/17.
  */
 object toolbarUtils {
-    fun setupToolbarTitle(activity: Activity,actionBar: ActionBar){
+    fun setupToolbarTitle(activity: Activity,actionBar: ActionBar) {
         val title = TextView(activity)
         val lp = RelativeLayout.LayoutParams(ActionBar.LayoutParams.WRAP_CONTENT, ActionBar.LayoutParams.WRAP_CONTENT)
         title.layoutParams = lp
