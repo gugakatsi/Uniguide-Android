@@ -22,7 +22,7 @@ class FacultyDetail : AppCompatActivity(),FacultyDetailActivityView {
         setContentView(R.layout.activity_faculty_detail)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        //setFragment(intent.extras.getString(EXTRA_ID))
+        setFragment(intent.extras.getString(EXTRA_ID))
     }
 
     override fun onOptionsItemSelected(item: MenuItem?): Boolean {

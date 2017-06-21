@@ -7,11 +7,10 @@ import pimpify.gone.ui.Base.BaseView
  */
 interface FacultyDetailView : BaseView {
 
-    fun setupExpandableListView()
-
     fun setupRecyclerView()
 
     fun addToFavorites()
 
     fun checkFavoriteButton()
+
 }

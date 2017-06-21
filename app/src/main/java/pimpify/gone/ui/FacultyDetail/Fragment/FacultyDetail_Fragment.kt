@@ -44,10 +44,6 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }
 
-    override fun setupExpandableListView() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
-    }
-
     override fun setupRecyclerView() {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }

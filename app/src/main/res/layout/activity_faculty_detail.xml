@@ -3,14 +3,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <pimpify.gone.ui.customUI.SubtitleView
-        android:layout_marginTop="20dp"
-        android:layout_marginLeft="5dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:title="უნივერსიტეტი"
-        app:subtitle="ივანე ჯავახისვილის სახელობის უნივერსიტეტი"
-        app:iconDrawable="@drawable/ic_info"
-        app:fontName="fonts/caps-head.ttf"/>
+    <FrameLayout
+        android:id="@+id/item_detail_container"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="3" />
 
 </LinearLayout>
