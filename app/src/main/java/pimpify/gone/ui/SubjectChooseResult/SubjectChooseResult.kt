@@ -20,14 +20,15 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
     private lateinit var bundle_subject: String
     private lateinit var bundle_additionalSubject: String
 
-    private val EXTRA_SUBJECT = "Subject"
-    private val EXTRA_ADDITIONAL_SUBJECT = "additional_Subject"
+    companion object {
+        private val EXTRA_SUBJECT = "Subject"
+        private val EXTRA_ADDITIONAL_SUBJECT = "additional_Subject"
 
-
-    fun getStartIntent(context: Context,subject: String,additionalSubject: String): Intent {
-        return Intent(context,this::class.java)
-                .putExtra(EXTRA_SUBJECT,subject)
-                .putExtra(EXTRA_ADDITIONAL_SUBJECT,additionalSubject)
+        fun getStartIntent(context: Context, subject: String, additionalSubject: String): Intent {
+            return Intent(context, this::class.java)
+                    .putExtra(EXTRA_SUBJECT, subject)
+                    .putExtra(EXTRA_ADDITIONAL_SUBJECT, additionalSubject)
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -40,10 +40,10 @@ class FacultyListAdapter(val activity: Activity, items: RealmResults<Faculty>,va
         holder.card.setOnClickListener {
             if (mTwoPane) {
                 activity.fragmentManager.beginTransaction()
-                        .replace(R.id.item_detail_container,FacultyDetail_Fragment().newInstance(currentFaculty.Programa))
+                        .replace(R.id.item_detail_container,FacultyDetail_Fragment.newInstance(currentFaculty.Programa))
                         .commit()
             } else {
-                activity.startActivity(FacultyDetail().getStartIntent(activity,currentFaculty.Programa))
+                activity.startActivity(FacultyDetail.getStartIntent(activity,currentFaculty.Programa))
             }
         }
 

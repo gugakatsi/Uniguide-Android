@@ -10,11 +10,13 @@ import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetail_Fragment
 
 class FacultyDetail : AppCompatActivity(),FacultyDetailActivityView {
 
-    private val EXTRA_ID = "ID"
+    companion object {
+        private val EXTRA_ID = "ID"
 
-    fun getStartIntent(context: Context,id: String): Intent {
-        return Intent(context,this::class.java)
-                .putExtra(EXTRA_ID,id)
+        fun getStartIntent(context: Context, id: String): Intent {
+            return Intent(context, this::class.java)
+                    .putExtra(EXTRA_ID, id)
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,7 +34,7 @@ class FacultyDetail : AppCompatActivity(),FacultyDetailActivityView {
 
     override fun setFragment(id: String) {
         fragmentManager.beginTransaction()
-                .replace(R.id.item_detail_container,FacultyDetail_Fragment().newInstance(id))
+                .replace(R.id.item_detail_container,FacultyDetail_Fragment.newInstance(id))
                 .commit()
     }
 }

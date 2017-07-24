@@ -92,7 +92,7 @@ class SubjectChooser : Fragment(),SubjectChooserView {
     }
 
     override fun startResultActivity(subject: String,additionalSubject: String) {
-        val intent  = SubjectChooseResult().getStartIntent(view.context,subject,additionalSubject)
+        val intent  = SubjectChooseResult.getStartIntent(view.context,subject,additionalSubject)
         startActivity(intent)
     }
 }

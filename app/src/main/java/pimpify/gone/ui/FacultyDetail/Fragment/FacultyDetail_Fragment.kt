@@ -19,15 +19,17 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
 
     private lateinit var presenter: FacultyDetailPresenter
 
-    private val ARGUMENT_ID = "ID"
+    companion object {
+        private val ARGUMENT_ID = "ID"
 
-    fun newInstance(id: String): Fragment {
-        val facultyDetail_Fragment = FacultyDetail_Fragment()
-        val args = Bundle()
-        args.putString(ARGUMENT_ID,id)
-        facultyDetail_Fragment.arguments = args
+        fun newInstance(id: String): Fragment {
+            val facultyDetail_Fragment = FacultyDetail_Fragment()
+            val args = Bundle()
+            args.putString(ARGUMENT_ID, id)
+            facultyDetail_Fragment.arguments = args
 
-        return facultyDetail_Fragment
+            return facultyDetail_Fragment
+        }
     }
 
     override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?,
