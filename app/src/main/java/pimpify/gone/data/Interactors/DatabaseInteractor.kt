@@ -7,6 +7,7 @@ import pimpify.gone.data.Models.Faculty.Faculty
  * Created by el on 5/7/17.
  */
 interface DatabaseInteractor {
+
     fun findFaculty(id: String): Faculty
 
     fun findFavoriteFaculties(): RealmResults<Faculty>
@@ -20,4 +21,5 @@ interface DatabaseInteractor {
     fun removeFromFavorite(id: String)
 
     fun isFavorite(id: String): Boolean
+
 }

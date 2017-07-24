@@ -5,18 +5,5 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context="pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetail_Fragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
-    <pimpify.gone.ui.customUI.SubtitleView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="5dp"
-        app:title="უნივერსიტეტი"
-        app:subtitle="ივანე ჯავახისვილის სახელობის უნივერსიტეტი"
-        app:iconDrawable="@drawable/ic_info"
-        app:fontName="fonts/caps-head.ttf"/>
 
 </FrameLayout>

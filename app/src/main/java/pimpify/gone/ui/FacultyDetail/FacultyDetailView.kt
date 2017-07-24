@@ -7,6 +7,8 @@ import pimpify.gone.ui.Base.BaseView
  */
 interface FacultyDetailView : BaseView {
 
+    fun getBundleData()
+
     fun setupRecyclerView()
 
     fun addToFavorites()

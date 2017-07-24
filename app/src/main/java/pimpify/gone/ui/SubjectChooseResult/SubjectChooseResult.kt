@@ -51,8 +51,7 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
     }
 
     override fun setupPresenter() {
-        val databaseInteractor = DatabaseInteractorImpl()
-        presenter = SubjectChooseResultPresenter(databaseInteractor)
+        presenter = SubjectChooseResultPresenter(DatabaseInteractorImpl())
         presenter.bind(this)
     }
 
@@ -71,7 +70,6 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         }
     }
 
-    override fun startFilterActivity() {
-        startActivity(Intent(this,Filter::class.java))
-    }
+    override fun startFilterActivity() = startActivity(Intent(this,Filter::class.java))
+
 }

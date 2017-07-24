@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 
 import pimpify.gone.R
+import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 import pimpify.gone.ui.FacultyDetail.FacultyDetailPresenter
 import pimpify.gone.ui.FacultyDetail.FacultyDetailView
 
@@ -19,6 +20,10 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
 
     private lateinit var presenter: FacultyDetailPresenter
 
+    /* tracking current faculty's id */
+    private lateinit var facultyId: String
+
+    /* */
     companion object {
         private val ARGUMENT_ID = "ID"
 
@@ -32,27 +37,37 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?,
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        return inflater?.inflate(R.layout.fragment_faculty_detail_, container, false)
+        val view = inflater.inflate(R.layout.fragment_faculty_detail_, container, false)
+
+        setupPresenter()
+        getBundleData()
+        setupRecyclerView()
+        checkFavoriteButton()
+
+        return view
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        //presenter.unbind()
+        presenter.unbind()
     }
 
     override fun setupPresenter() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        presenter = FacultyDetailPresenter(DatabaseInteractorImpl())
+        presenter.bind(this)
+    }
+
+    override fun getBundleData() {
+        facultyId = arguments.getString(ARGUMENT_ID)
     }
 
     override fun setupRecyclerView() {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }
 
-    override fun addToFavorites() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
-    }
+    override fun addToFavorites() = presenter.addOrRemoveFromFavorites(facultyId)
 
     override fun checkFavoriteButton() {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.

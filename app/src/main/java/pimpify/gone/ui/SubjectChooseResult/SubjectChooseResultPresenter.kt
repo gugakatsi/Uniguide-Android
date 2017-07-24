@@ -6,9 +6,8 @@ import pimpify.gone.ui.Base.BasePresenter
 /**
  * Created by el on 5/7/17.
  */
-class SubjectChooseResultPresenter(databaseInteractor: DatabaseInteractor) : BasePresenter<SubjectChooseResultView> {
+class SubjectChooseResultPresenter(private val databaseInteractor: DatabaseInteractor) : BasePresenter<SubjectChooseResultView> {
     private var view : SubjectChooseResultView ? = null
-    private val databaseInteractor = databaseInteractor
 
     override fun bind(view: SubjectChooseResultView) {
         this.view = view

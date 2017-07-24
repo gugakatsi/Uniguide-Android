@@ -6,9 +6,8 @@ import pimpify.gone.ui.Base.BasePresenter
 /**
  * Created by el on 5/7/17.
  */
-class FacultyDetailPresenter(databaseInteractor: DatabaseInteractor) : BasePresenter<FacultyDetailView> {
+class FacultyDetailPresenter(val databaseInteractor: DatabaseInteractor) : BasePresenter<FacultyDetailView> {
     var view: FacultyDetailView ? = null
-    val databaseInteractor = databaseInteractor
 
     override fun bind(view: FacultyDetailView) {
         this.view = view
@@ -18,17 +17,14 @@ class FacultyDetailPresenter(databaseInteractor: DatabaseInteractor) : BasePrese
         view = null
     }
 
-    fun getFacultyDetails(id: String) = databaseInteractor.findFaculty(id)
+    fun getFacultyDetails(facultyId: String) = databaseInteractor.findFaculty(facultyId)
 
-    fun getFacultyScores(id: String) {
+    fun getFacultyScores(facultyId: String) { /* TODO fetch data from Firebase */}
 
+    fun addOrRemoveFromFavorites(facultyId: String) = when (databaseInteractor.isFavorite(facultyId)) {
+        true  -> databaseInteractor.removeFromFavorite(facultyId)
+        false -> databaseInteractor.addToFavorite(facultyId)
     }
 
-    fun addOrRemoveFromFavorites(id: String) {
-        if (databaseInteractor.isFavorite(id)) {
-
-        } else {
-
-        }
-    }
+    fun isFavorite(facultyID: String) = databaseInteractor.isFavorite(facultyID)
 }
