@@ -43,13 +43,15 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
                               savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_faculty_detail_, container, false)
 
-        /* */
+        /* TODO move this to activity */
         view.toolbar.setNavigationOnClickListener {  activity.onBackPressed() }
 
         setupPresenter()
         getBundleData()
 //        setupRecyclerView()
-//        checkFavoriteButton()
+
+//        presenter.checkFavoriteButton(facultyId)
+        displayFacultyInfo(view)
 
         return view
     }
@@ -64,18 +66,22 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
         presenter.bind(this)
     }
 
+    override fun displayFacultyInfo(view: View) {
+        /* TODO just tested , it will not be local here */
+        view.info_faculty.setSubTitle(presenter.getFacultyDetails(facultyId).Fakulteti)
+    }
+
     override fun getBundleData() {
         facultyId = arguments.getString(ARGUMENT_ID)
     }
 
     override fun setupRecyclerView() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        TODO("not implemented")
     }
 
     override fun addToFavorites() = presenter.addOrRemoveFromFavorites(facultyId)
 
-    override fun checkFavoriteButton() = when(presenter.isFavorite(facultyId)) {
-        true  -> button_add_to_favorite.setImageResource(R.drawable.ic_add_circle)
-        false -> button_add_to_favorite.setImageResource(R.drawable.ic_add_circle)
-    }
+    override fun setAddButton() = button_add_to_favorite.setImageResource(R.drawable.ic_add_circle)
+
+    override fun setRemoveButton() = button_add_to_favorite.setImageResource(R.drawable.ic_delete_cross)
 }

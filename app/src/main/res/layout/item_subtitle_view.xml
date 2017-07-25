@@ -23,13 +23,15 @@
             android:layout_marginBottom="5dp"
             android:text="Hello, I am a TextView"
             android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:textColor="#000"/>
 
         <TextView android:id="@+id/subtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Subtitle yo"
-            android:textSize="14sp"/>
+            android:textSize="14sp"
+            android:fontFamily="serif"/>
 
     </LinearLayout>
 

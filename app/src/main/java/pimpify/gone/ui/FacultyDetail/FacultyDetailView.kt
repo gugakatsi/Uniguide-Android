@@ -1,5 +1,6 @@
 package pimpify.gone.ui.FacultyDetail
 
+import android.view.View
 import pimpify.gone.ui.Base.BaseView
 
 /**
@@ -7,12 +8,16 @@ import pimpify.gone.ui.Base.BaseView
  */
 interface FacultyDetailView : BaseView {
 
+    fun displayFacultyInfo(view: View)
+
     fun getBundleData()
 
     fun setupRecyclerView()
 
     fun addToFavorites()
 
-    fun checkFavoriteButton()
+    fun setRemoveButton()
+
+    fun setAddButton()
 
 }

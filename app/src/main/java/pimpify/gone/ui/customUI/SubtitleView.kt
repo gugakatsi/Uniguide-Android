@@ -88,8 +88,8 @@ class SubtitleView : LinearLayout {
         this.title.text = title
     }
 
-    fun setSubTitle() {
-
+    fun setSubTitle(subtitle: String) {
+        subTitle.text = subtitle
     }
 
     fun setIcon() {

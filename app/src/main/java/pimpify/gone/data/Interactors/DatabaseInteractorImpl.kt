@@ -35,9 +35,9 @@ class DatabaseInteractorImpl : DatabaseInteractor {
                 .findAll()
     }
 
-    override fun findFacultiesBySubjects(subject: String, subject5: String, filterValues: HashMap<Any, Any>): RealmResults<Faculty> {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
-    }
+    override fun findFacultiesBySubjects(subject: String,
+                                         subject5: String,
+                                         filterValues: HashMap<Any, Any>): RealmResults<Faculty> { TODO("not implemented") }
 
     /* TODO strings -> ,  i do not like mapping way right now */
     override fun getAvailableSubjects(faculty: Faculty) =  hashMapOf("მათემატიკა" to faculty.Matematika,

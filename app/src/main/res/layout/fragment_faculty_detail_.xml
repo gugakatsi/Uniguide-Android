@@ -53,13 +53,14 @@
             android:orientation="vertical">
             <!-- Overall Info -->
             <pimpify.detailview.SubtitleView
+                android:id="@+id/info_faculty"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:iconDrawableId="@drawable/ic_info"
                 app:typeface="fonts/caps-head.ttf"
-                app:title="უნივერსიტეტი"
+                app:title="ფაკულტეტი"
                 app:subtitle="ივანე ჯავახიშვილის სახელობის უნი"/>
-
+            <!-- subjects -->
             <android.support.v7.widget.RecyclerView
                 android:id="@+id/recyclerview_subjects"
                 android:layout_width="wrap_content"

@@ -26,5 +26,8 @@ class FacultyDetailPresenter(val databaseInteractor: DatabaseInteractor) : BaseP
         false -> databaseInteractor.addToFavorite(facultyId)
     }
 
-    fun isFavorite(facultyID: String) = databaseInteractor.isFavorite(facultyID)
+    fun checkFavoriteButton(facultyID: String) = when(databaseInteractor.isFavorite(facultyID)) {
+        true  -> view?.setRemoveButton()
+        false -> view?.setAddButton()
+    }
 }
