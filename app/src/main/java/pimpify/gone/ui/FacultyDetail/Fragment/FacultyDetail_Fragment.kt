@@ -6,6 +6,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import kotlinx.android.synthetic.main.fragment_faculty_detail_.*
+import kotlinx.android.synthetic.main.fragment_faculty_detail_.view.*
 
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
@@ -41,10 +43,13 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
                               savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_faculty_detail_, container, false)
 
+        /* */
+        view.toolbar.setNavigationOnClickListener {  activity.onBackPressed() }
+
         setupPresenter()
         getBundleData()
-        setupRecyclerView()
-        checkFavoriteButton()
+//        setupRecyclerView()
+//        checkFavoriteButton()
 
         return view
     }
@@ -69,7 +74,8 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
 
     override fun addToFavorites() = presenter.addOrRemoveFromFavorites(facultyId)
 
-    override fun checkFavoriteButton() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+    override fun checkFavoriteButton() = when(presenter.isFavorite(facultyId)) {
+        true  -> button_add_to_favorite.setImageResource(R.drawable.ic_add_circle)
+        false -> button_add_to_favorite.setImageResource(R.drawable.ic_add_circle)
     }
 }

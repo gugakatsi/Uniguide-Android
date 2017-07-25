@@ -1,92 +1,113 @@
-package pimpify.gone.ui.customUI
+package pimpify.detailview
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.Color
 import android.graphics.Typeface
-import android.graphics.drawable.BitmapDrawable
-import android.graphics.drawable.Drawable
-import android.text.SpannableString
-import android.text.style.ForegroundColorSpan
-import android.text.style.RelativeSizeSpan
 import android.util.AttributeSet
+import android.view.View
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
 import pimpify.gone.R
 
-class SubtitleView  : android.support.v7.widget.AppCompatTextView {
-    private lateinit var mTitle: String
+
+/**
+ * TODO: document your custom view class.
+ */
+class SubtitleView : LinearLayout {
+
+    private var mTitle: String = "Title yo"
     private var mSubtitle: String ? = null
     private lateinit var mTypeface: Typeface
     private var fontName: String ? = null
     private var iconDrawableId: Int ? = null
 
-    constructor(context: Context) : super(context) {
-        init(null)
-    }
+    lateinit var title: TextView
+    lateinit var subTitle: TextView
+    lateinit var imageView: ImageView
+
+
+    /* Constructors */
+    constructor(context: Context) : super(context)
 
     constructor(context: Context, attrs: AttributeSet) : super(context, attrs) {
         init(attrs)
     }
 
-    private fun init(attrs: AttributeSet?) {
-
-        if (attrs != null) {
-            val a = context.theme.obtainStyledAttributes(
-                    attrs,
-                    R.styleable.SubtitleView,
-                    0, 0)
-
-            mTitle = a.getString(R.styleable.SubtitleView_title)
-            mSubtitle = a.getString(R.styleable.SubtitleView_subtitle)
-            iconDrawableId = a.getResourceId(R.styleable.SubtitleView_iconDrawable, -1)
-            fontName = a.getString(R.styleable.SubtitleView_fontName)
-
-            a.recycle()
-            invalidateTextPaintAndMeasurements()
-            setupView()
-        }
-
+    constructor(context: Context, attrs: AttributeSet,defStyleAttr: Int) : super(context, attrs,defStyleAttr) {
+        init(attrs)
     }
 
-    private fun invalidateTextPaintAndMeasurements() {
-        if (iconDrawableId!! < 0) iconDrawableId = R.drawable.leak_canary_icon
-        if (mSubtitle == null) mSubtitle = ""
-        mTypeface = if (fontName == null) Typeface.DEFAULT else Typeface.createFromAsset(context.assets, fontName)
+    /* setting up view */
+
+    private fun init(attrs: AttributeSet) {
+        /* getting values from attributes */
+        val a = context.theme.obtainStyledAttributes(
+                attrs,
+                R.styleable.SubtitleView,
+                0, 0)
+
+        fontName = a.getString(R.styleable.SubtitleView_typeface)
+        mTitle = a.getString(R.styleable.SubtitleView_title)
+        mSubtitle = a.getString(R.styleable.SubtitleView_subtitle)
+        iconDrawableId = a.getResourceId(R.styleable.SubtitleView_iconDrawableId,-1)
+
+
+        /* setting up view stuff */
+        setupView()
     }
 
-
-    /*
-        todo : decouple this
-     */
     private fun setupView() {
-        val text = SpannableString(mTitle + "\n" + mSubtitle)
-        //make mTitle thicker font than subtitle
-        text.setSpan(RelativeSizeSpan(1.4f), 0, mTitle.length, 0)
-        text.setSpan(ForegroundColorSpan(Color.BLACK), 0, mTitle.length, 0)
+        /* inflate view item layout - see res folder */
+        View.inflate(context,R.layout.item_subtitle_view,this)
 
-        //setPadding(10,10,10,10)
+        /* setting up views textfields etc */
+        title = findViewById(R.id.titleFor) as TextView
+        subTitle = findViewById(R.id.subtitle) as TextView
+        imageView = findViewById(R.id.imageView) as ImageView
 
-        setText(text)
-        textSize = 10f
-        typeface = mTypeface
-        setLineSpacing(10f, 1f)
-        setCompoundDrawablesWithIntrinsicBounds(resources.getDrawable(iconDrawableId!!), null, null, null)
-        compoundDrawablePadding = 50
+        /* Setting icon*/
+        imageView.setImageDrawable(resources.getDrawable(iconDrawableId!!))
+
+        /* setting default values to views */
+        title.text = mTitle
+        title.typeface = Typeface.createFromAsset(context.assets,fontName)
+
+        subTitle.text = "ივანე ჯავახიშვილის სახელობის უნი"
+        subTitle.typeface = Typeface.createFromAsset(context.assets,fontName)
     }
 
-    private fun resizeIcon(icon: Drawable): BitmapDrawable {
-        val b = (icon as BitmapDrawable).bitmap
-        val bitmapResized = Bitmap.createScaledBitmap(b, 48, 48, false)
-        return BitmapDrawable(resources, bitmapResized)
+
+    /* view properties
+    *  Setters */
+
+    fun setTypeFace(fontName: String) {
+
     }
 
-    /*
-        Properties
-     */
+    fun setTitle(title: String) {
+        this.title.text = title
+    }
 
-    fun setmSubtitle(subtitle: String) {
-        mSubtitle = subtitle
-        invalidate()
-        requestLayout()
+    fun setSubTitle() {
+
+    }
+
+    fun setIcon() {
+
+    }
+
+    /* Getters */
+
+    fun getTitle() {
+
+    }
+
+    fun getSubTitle() {
+
+    }
+
+    fun getIconId() {
+
     }
 
 }

@@ -25,7 +25,7 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         private val EXTRA_ADDITIONAL_SUBJECT = "additional_Subject"
 
         fun getStartIntent(context: Context, subject: String, additionalSubject: String): Intent {
-            return Intent(context, this::class.java)
+            return Intent(context, SubjectChooseResult::class.java)
                     .putExtra(EXTRA_SUBJECT, subject)
                     .putExtra(EXTRA_ADDITIONAL_SUBJECT, additionalSubject)
         }

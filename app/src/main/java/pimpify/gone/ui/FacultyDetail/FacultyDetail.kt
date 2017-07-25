@@ -4,7 +4,10 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
+import android.support.v7.widget.Toolbar
 import android.view.MenuItem
+import kotlinx.android.synthetic.main.fragment_faculty_detail_.*
+import kotlinx.android.synthetic.main.fragment_faculty_detail_.view.*
 import pimpify.gone.R
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetail_Fragment
 
@@ -14,7 +17,7 @@ class FacultyDetail : AppCompatActivity(),FacultyDetailActivityView {
         private val EXTRA_ID = "ID"
 
         fun getStartIntent(context: Context, id: String): Intent {
-            return Intent(context, this::class.java)
+            return Intent(context, FacultyDetail::class.java)
                     .putExtra(EXTRA_ID, id)
         }
     }
@@ -22,8 +25,8 @@ class FacultyDetail : AppCompatActivity(),FacultyDetailActivityView {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_faculty_detail)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
+        /* */
         setFragment(intent.extras.getString(EXTRA_ID))
     }
 
@@ -34,7 +37,7 @@ class FacultyDetail : AppCompatActivity(),FacultyDetailActivityView {
 
     override fun setFragment(id: String) {
         fragmentManager.beginTransaction()
-                .replace(R.id.item_detail_container,FacultyDetail_Fragment.newInstance(id))
+                .replace(R.id.item_detail_container, FacultyDetail_Fragment.newInstance(id))
                 .commit()
     }
 }

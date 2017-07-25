@@ -24,6 +24,7 @@
             android:label="@string/label_subject_choose_result" />
         <activity
             android:name=".ui.FacultyDetail.FacultyDetail"
+            android:theme="@style/AppTheme.NoActionBar"
             android:label="@string/label_faculty_details" />
         <activity
             android:name=".ui.Filter.Filter"
