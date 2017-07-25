@@ -1,6 +1,7 @@
 package pimpify.gone.ui.FacultyDetail
 
 import pimpify.gone.data.Interactors.DatabaseInteractor
+import pimpify.gone.data.Models.Faculty.Subject
 import pimpify.gone.ui.Base.BasePresenter
 
 /**
@@ -17,7 +18,17 @@ class FacultyDetailPresenter(val databaseInteractor: DatabaseInteractor) : BaseP
         view = null
     }
 
-    fun getFacultyDetails(facultyId: String) = databaseInteractor.findFaculty(facultyId)
+    fun getFaculty(facultyId: String) = databaseInteractor.findFaculty(facultyId)
+
+    /* TODO  */
+    fun getFacultySubjects(facultyId: String) = databaseInteractor.getAvailableSubjects(databaseInteractor.findFaculty(facultyId))
+
+    /* TODO */
+    fun getFacultyKeys(items: Map<String, Subject>): ArrayList<String> {
+        val keys = ArrayList<String>()
+        for((key,value) in items) { keys.add(key) }
+        return keys
+    }
 
     fun getFacultyScores(facultyId: String) { /* TODO fetch data from Firebase */}
 

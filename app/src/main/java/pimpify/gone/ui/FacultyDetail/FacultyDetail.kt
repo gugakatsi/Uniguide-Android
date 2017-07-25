@@ -10,6 +10,7 @@ import kotlinx.android.synthetic.main.fragment_faculty_detail_.*
 import kotlinx.android.synthetic.main.fragment_faculty_detail_.view.*
 import pimpify.gone.R
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetail_Fragment
+import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 
 class FacultyDetail : AppCompatActivity(),FacultyDetailActivityView {
 
@@ -28,6 +29,10 @@ class FacultyDetail : AppCompatActivity(),FacultyDetailActivityView {
 
         /* */
         setFragment(intent.extras.getString(EXTRA_ID))
+    }
+
+    override fun attachBaseContext(newBase: Context?) {
+        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
     }
 
     override fun onOptionsItemSelected(item: MenuItem?): Boolean {

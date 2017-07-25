@@ -11,6 +11,10 @@ import kotlinx.android.synthetic.main.fragment_faculty_detail_.view.*
 
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
+import pimpify.gone.data.Models.Faculty.Faculty
+import pimpify.gone.shared.Adapters.SubjectListAdapter
+import pimpify.gone.shared.mappers.Mapper
+import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.FacultyDetail.FacultyDetailPresenter
 import pimpify.gone.ui.FacultyDetail.FacultyDetailView
 
@@ -24,6 +28,7 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
 
     /* tracking current faculty's id */
     private lateinit var facultyId: String
+    private lateinit var currentFaculty: Faculty
 
     /* */
     companion object {
@@ -48,9 +53,9 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
 
         setupPresenter()
         getBundleData()
-//        setupRecyclerView()
 
-//        presenter.checkFavoriteButton(facultyId)
+        setupRecyclerView(view)
+        //presenter.checkFavoriteButton(facultyId)
         displayFacultyInfo(view)
 
         return view
@@ -67,21 +72,34 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
     }
 
     override fun displayFacultyInfo(view: View) {
-        /* TODO just tested , it will not be local here */
-        view.info_faculty.setSubTitle(presenter.getFacultyDetails(facultyId).Fakulteti)
+        /* TODO deprecated! */
+        view.collapsingToolbar.title = currentFaculty.Universiteti
+        view.image_university.setImageResource(Mapper.BackgroundImageMapper.get(currentFaculty.id())!!)
+
+        view.info_faculty.setSubTitle(currentFaculty.Fakulteti)
+        view.info_id.setSubTitle(currentFaculty.Programa)
+        view.info_qualification.setSubTitle(currentFaculty.Kvalifikacia)
+        view.info_finance.setSubTitle(if(currentFaculty.Dafinanseba) "დიახ" else "არა")
+        view.info_teaching_lang.setSubTitle(currentFaculty.Swavlebis_ena)
+        view.info_credits.setSubTitle(currentFaculty.Kreditebi.toString())
+        view.info_places.setSubTitle(currentFaculty.Adgilebi.toString())
+        view.info_price.setSubTitle(currentFaculty.Gadasaxadi.toString())
     }
 
     override fun getBundleData() {
         facultyId = arguments.getString(ARGUMENT_ID)
+        currentFaculty = presenter.getFaculty(facultyId)
     }
 
-    override fun setupRecyclerView() {
-        TODO("not implemented")
+    override fun setupRecyclerView(view: View) {
+        val subjects = presenter.getFacultySubjects(facultyId)
+        val adapter = SubjectListAdapter(activity,subjects,presenter.getFacultyKeys(subjects))
+        viewUtils.setupRecyclerView(activity,adapter,view.recyclerview_subjects)
     }
 
     override fun addToFavorites() = presenter.addOrRemoveFromFavorites(facultyId)
 
-    override fun setAddButton() = button_add_to_favorite.setImageResource(R.drawable.ic_add_circle)
+    override fun setAddButton() = view.button_add_to_favorite.setImageResource(R.drawable.ic_add_circle)
 
-    override fun setRemoveButton() = button_add_to_favorite.setImageResource(R.drawable.ic_delete_cross)
+    override fun setRemoveButton() = view.button_add_to_favorite.setImageResource(R.drawable.ic_delete_cross)
 }
