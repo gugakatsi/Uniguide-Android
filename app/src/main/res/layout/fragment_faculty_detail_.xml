@@ -60,6 +60,13 @@
                 app:title="უნივერსიტეტი"
                 app:subtitle="ივანე ჯავახიშვილის სახელობის უნი"/>
 
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/recyclerview_subjects"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="20dp"
+                app:layoutManager="LinearLayoutManager" />
+
         </LinearLayout>
     </android.support.v4.widget.NestedScrollView>
 

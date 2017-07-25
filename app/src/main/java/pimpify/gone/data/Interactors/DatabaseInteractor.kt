@@ -2,6 +2,7 @@ package pimpify.gone.data.Interactors
 
 import io.realm.RealmResults
 import pimpify.gone.data.Models.Faculty.Faculty
+import pimpify.gone.data.Models.Faculty.Subject
 
 /**
  * Created by el on 5/7/17.
@@ -21,5 +22,7 @@ interface DatabaseInteractor {
     fun removeFromFavorite(id: String)
 
     fun isFavorite(id: String): Boolean
+
+    fun getAvailableSubjects(faculty: Faculty): Map<String,Subject>
 
 }

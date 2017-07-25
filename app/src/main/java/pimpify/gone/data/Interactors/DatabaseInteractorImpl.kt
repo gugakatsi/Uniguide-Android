@@ -3,6 +3,8 @@ package pimpify.gone.data.Interactors
 import io.realm.Realm
 import io.realm.RealmResults
 import pimpify.gone.data.Models.Faculty.Faculty
+import pimpify.gone.data.Models.Faculty.Subject
+import pimpify.gone.data.Models.Subject.StandartSubject
 import pimpify.gone.shared.mappers.Mapper
 
 
@@ -36,6 +38,18 @@ class DatabaseInteractorImpl : DatabaseInteractor {
     override fun findFacultiesBySubjects(subject: String, subject5: String, filterValues: HashMap<Any, Any>): RealmResults<Faculty> {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }
+
+    /* TODO strings -> ,  i do not like mapping way right now */
+    override fun getAvailableSubjects(faculty: Faculty) =  hashMapOf("მათემატიკა" to faculty.Matematika,
+                                                                     "ისტორია" to faculty.Istoria,
+                                                                     "გეოგრაფია" to faculty.Geografia,
+                                                                     "ლიტერატურა" to faculty.Literatura,
+                                                                     "ფიზიკა" to faculty.Fizika,
+                                                                     "ქიმია" to faculty.Qimia,
+                                                                     "ბიოლოგია" to faculty.Biologia,
+                                                                     "სამოქალაქო" to faculty.Samoqalaqo,
+                                                                     "ხელოვნება" to faculty.Xelovneba,
+                                                                     "შემ. ტური" to faculty.SemoqmedebitiTuri).filter { it.value.Koeficienti > 0 }
 
     override fun addToFavorite(id: String) {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
