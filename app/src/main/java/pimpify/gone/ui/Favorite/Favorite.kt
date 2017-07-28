@@ -8,7 +8,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import kotlinx.android.synthetic.main.fragment_favorite.*
-import kotlinx.android.synthetic.main.fragment_favorite.view.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 import pimpify.gone.shared.Adapters.FacultyListAdapter

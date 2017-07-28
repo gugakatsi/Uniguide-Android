@@ -14,6 +14,7 @@ import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.app_bar_main.*
 import pimpify.gone.R
 import pimpify.gone.ui.Favorite.Favorite
+import pimpify.gone.ui.SearchFaculties.SearchFaculty
 import pimpify.gone.ui.SubjectChooser.SubjectChooser
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 
@@ -38,15 +39,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.main, menu)
-        return true
-    }
-
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
 
         when(item.itemId) {
-            R.id.nav_favorite -> setFragment(Favorite())
+            R.id.nav_favorite -> setFragment(SearchFaculty())
             R.id.nav_subject_chooser -> setFragment(SubjectChooser())
         }
 
