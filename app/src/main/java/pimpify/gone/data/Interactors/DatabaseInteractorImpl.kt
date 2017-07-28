@@ -52,15 +52,26 @@ class DatabaseInteractorImpl : DatabaseInteractor {
                                                                      "შემ. ტური" to faculty.SemoqmedebitiTuri).filter { it.value.Koeficienti > 0 }
 
     override fun addToFavorite(id: String) {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        Realm.getDefaultInstance().executeTransaction { realm1 ->
+            val faculty = realm1.where(Faculty::class.java)
+                                .equalTo("Programa",id)
+                                .findFirst()
+            faculty.isFavorite = true
+        }
     }
 
     override fun removeFromFavorite(id: String) {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        Realm.getDefaultInstance().executeTransaction { realm1 ->
+            val faculty = realm1.where(Faculty::class.java)
+                                .equalTo("Programa",id)
+                                .findFirst()
+            faculty.isFavorite = false
+        }
     }
 
     override fun isFavorite(id: String): Boolean = Realm.getDefaultInstance()
                                                     .where(Faculty::class.java)
+                                                    .equalTo("Programa",id)
                                                     .equalTo("isFavorite",true)
                                                     .count() > 0
 }

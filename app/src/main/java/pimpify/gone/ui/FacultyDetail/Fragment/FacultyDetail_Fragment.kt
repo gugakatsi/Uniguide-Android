@@ -48,15 +48,18 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
                               savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_faculty_detail_, container, false)
 
-        /* TODO move this to activity */
-        view.toolbar.setNavigationOnClickListener {  activity.onBackPressed() }
-
         setupPresenter()
         getBundleData()
 
         setupRecyclerView(view)
         //presenter.checkFavoriteButton(facultyId)
         displayFacultyInfo(view)
+
+
+        /* TODO move this to activity */
+        view.toolbar.setNavigationOnClickListener {  activity.onBackPressed() }
+        /* TODO */
+        view.button_add_to_favorite.setOnClickListener {  presenter.addOrRemoveFromFavorites(facultyId) }
 
         return view
     }
