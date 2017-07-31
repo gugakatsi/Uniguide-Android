@@ -65,9 +65,9 @@ class SubjectChooser : Fragment(),SubjectChooserView {
 
     override fun getSubject(): String = spinner_elective_subject.selectedItem.toString()
 
-    override fun getSubjectAdditional(): String = spinner_additional_subject.selectedItem.toString()
+    override fun getSubjectAdditional(): String = view?.spinner_additional_subject?.selectedItem.toString()
 
-    override fun getForeignSubject(): String = spinner_foreign.selectedItem.toString()
+    override fun getForeignSubject(): String = view?.spinner_foreign?.selectedItem.toString()
 
     override fun isSpinnerVisible(): Boolean = spinner_additional_subject.visibility == View.VISIBLE
 
