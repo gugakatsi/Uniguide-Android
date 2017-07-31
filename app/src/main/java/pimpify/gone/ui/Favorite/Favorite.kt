@@ -27,18 +27,13 @@ class Favorite : Fragment(),FavoriteView {
     lateinit var socialUtils: socialNet
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
-        val view =  inflater.inflate(R.layout.fragment_favorite, container, false)
-
-        setupPresenter()
-        socialUtils = socialNet(activity)
-
-        return view
-    }
+                              savedInstanceState: Bundle?): View? = inflater.inflate(R.layout.fragment_favorite, container, false)
 
     override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        setupPresenter()
+        socialUtils = socialNet(activity)
         setupRecyclerView()
         button_share.setOnClickListener { presenter.share(recyclerview_favorite_faculties.adapter.itemCount) }
     }
