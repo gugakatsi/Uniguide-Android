@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import kotlinx.android.synthetic.main.fragment_faculty_detail_.*
 import kotlinx.android.synthetic.main.fragment_faculty_detail_.view.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
@@ -43,23 +44,24 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
-        val view = inflater.inflate(R.layout.fragment_faculty_detail_, container, false)
+                              savedInstanceState: Bundle?): View? = inflater.inflate(R.layout.fragment_faculty_detail_, container, false)
+
+
+    override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
 
         setupPresenter()
         getBundleData()
 
-        setupRecyclerView(view)
-        //presenter.checkFavoriteButton(facultyId)
-        displayFacultyInfo(view)
+        setupRecyclerView()
+        presenter.checkFavoriteButton(facultyId)
+        displayFacultyInfo()
 
 
         /* TODO move this to activity */
-        view.toolbar.setNavigationOnClickListener {  activity.onBackPressed() }
+        toolbar.setNavigationOnClickListener {  activity.onBackPressed() }
         /* TODO */
-        view.button_add_to_favorite.setOnClickListener {  presenter.addOrRemoveFromFavorites(facultyId) }
-
-        return view
+        button_add_to_favorite.setOnClickListener {  presenter.addOrRemoveFromFavorites(facultyId) }
     }
 
     override fun onDestroy() {
@@ -72,19 +74,18 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
         presenter.bind(this)
     }
 
-    override fun displayFacultyInfo(view: View) {
-        /* TODO deprecated! */
-        view.collapsingToolbar.title = currentFaculty.Universiteti
-        view.image_university.setImageResource(Mapper.BackgroundImageMapper.get(currentFaculty.id())!!)
+    override fun displayFacultyInfo() {
+        collapsingToolbar.title = currentFaculty.Universiteti
+        image_university.setImageResource(Mapper.BackgroundImageMapper.get(currentFaculty.id())!!)
 
-        view.info_faculty.setSubTitle(currentFaculty.Fakulteti)
-        view.info_id.setSubTitle(currentFaculty.Programa)
-        view.info_qualification.setSubTitle(currentFaculty.Kvalifikacia)
-        view.info_finance.setSubTitle(if(currentFaculty.Dafinanseba) "დიახ" else "არა")
-        view.info_teaching_lang.setSubTitle(currentFaculty.Swavlebis_ena)
-        view.info_credits.setSubTitle(currentFaculty.Kreditebi.toString())
-        view.info_places.setSubTitle(currentFaculty.Adgilebi.toString())
-        view.info_price.setSubTitle(currentFaculty.Gadasaxadi.toString())
+        info_faculty.setSubTitle(currentFaculty.Fakulteti)
+        info_id.setSubTitle(currentFaculty.Programa)
+        info_qualification.setSubTitle(currentFaculty.Kvalifikacia)
+        info_finance.setSubTitle(if(currentFaculty.Dafinanseba) "დიახ" else "არა")
+        info_teaching_lang.setSubTitle(currentFaculty.Swavlebis_ena)
+        info_credits.setSubTitle(currentFaculty.Kreditebi.toString())
+        info_places.setSubTitle(currentFaculty.Adgilebi.toString())
+        info_price.setSubTitle(currentFaculty.Gadasaxadi.toString())
     }
 
     override fun getBundleData() {
@@ -92,15 +93,15 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
         currentFaculty = presenter.getFaculty(facultyId)
     }
 
-    override fun setupRecyclerView(view: View) {
+    override fun setupRecyclerView() {
         val subjects = presenter.getFacultySubjects(facultyId)
         val adapter = SubjectListAdapter(activity,subjects,presenter.getFacultyKeys(subjects))
-        viewUtils.setupRecyclerView(activity,adapter,view.recyclerview_subjects)
+        viewUtils.setupRecyclerView(activity,adapter,recyclerview_subjects)
     }
 
     override fun addToFavorites() = presenter.addOrRemoveFromFavorites(facultyId)
 
-    override fun setAddButton() = view.button_add_to_favorite.setImageResource(R.drawable.ic_add_circle)
+    override fun setAddButton() = button_add_to_favorite.setImageResource(R.drawable.ic_favorite_border)
 
-    override fun setRemoveButton() = view.button_add_to_favorite.setImageResource(R.drawable.ic_delete_cross)
+    override fun setRemoveButton() = button_add_to_favorite.setImageResource(R.drawable.ic_delete_cross)
 }
