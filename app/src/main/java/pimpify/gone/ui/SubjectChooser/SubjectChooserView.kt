@@ -9,6 +9,10 @@ interface SubjectChooserView : BaseView {
 
     fun showError(message: String)
 
+    fun setupSpinners()
+
+    fun changeButton(title: Int,icon: Int)
+
     fun getSubject(): String
 
     fun getSubjectAdditional(): String
