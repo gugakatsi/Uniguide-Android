@@ -15,14 +15,14 @@ import pimpify.gone.R
  */
 class SubtitleView : LinearLayout {
 
-    private var mTitle: String = "Title yo"
-    private var mSubtitle: String ? = null
-    private lateinit var mTypeface: Typeface
+    private var title: String = "Title yo"
+    private var subTitle: String ? = null
+    private lateinit var typeface: Typeface
     private var fontName: String ? = null
     private var iconDrawableId: Int ? = null
 
-    lateinit var title: TextView
-    lateinit var subTitle: TextView
+    lateinit var titleTextView: TextView
+    lateinit var subtitleTextView: TextView
     lateinit var imageView: ImageView
 
 
@@ -47,8 +47,8 @@ class SubtitleView : LinearLayout {
                 0, 0)
 
         fontName = a.getString(R.styleable.SubtitleView_typeface)
-        mTitle = a.getString(R.styleable.SubtitleView_title)
-        mSubtitle = a.getString(R.styleable.SubtitleView_subtitle)
+        title = a.getString(R.styleable.SubtitleView_title)
+        subTitle = a.getString(R.styleable.SubtitleView_subtitle)
         iconDrawableId = a.getResourceId(R.styleable.SubtitleView_iconDrawableId,-1)
 
 
@@ -61,35 +61,31 @@ class SubtitleView : LinearLayout {
         View.inflate(context,R.layout.item_subtitle_view,this)
 
         /* setting up views textfields etc */
-        title = findViewById(R.id.titleFor) as TextView
-        subTitle = findViewById(R.id.subtitle) as TextView
-        imageView = findViewById(R.id.imageView) as ImageView
+        titleTextView = findViewById(R.id.textview_title) as TextView
+        subtitleTextView = findViewById(R.id.textview_subtitle) as TextView
+        imageView = findViewById(R.id.imageview_hint_logo) as ImageView
 
         /* Setting icon*/
         imageView.setImageDrawable(resources.getDrawable(iconDrawableId!!))
 
         /* setting default values to views */
-        title.text = mTitle
-        title.typeface = Typeface.createFromAsset(context.assets,fontName)
-
-        subTitle.text = "ივანე ჯავახიშვილის სახელობის უნი"
-        subTitle.typeface = Typeface.createFromAsset(context.assets,fontName)
+        titleTextView.text = title
+        titleTextView.typeface = Typeface.createFromAsset(context.assets,fontName)
+        subtitleTextView.typeface = Typeface.createFromAsset(context.assets,fontName)
     }
 
 
     /* view properties
     *  Setters */
 
-    fun setTypeFace(fontName: String) {
-
-    }
 
     fun setTitle(title: String) {
-        this.title.text = title
+        titleTextView.text = title
     }
 
+
     fun setSubTitle(subtitle: String) {
-        subTitle.text = subtitle
+        subtitleTextView.text = subtitle
     }
 
     fun setIcon() {

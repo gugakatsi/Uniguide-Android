@@ -69,14 +69,6 @@ object viewUtils {
     }
 
     /* */
-    fun Int.setFragment(fragmentManager: FragmentManager,fragment: Fragment) {
-        fragmentManager.beginTransaction()
-                .replace(this,fragment)
-                .commit()
-    }
-
-
-    /* */
     fun setupRecyclerView(context: Context,facultyListAdapter: FacultyListAdapter,
                           recyclerView: RecyclerView) {
         recyclerView.layoutManager = LinearLayoutManager(context);

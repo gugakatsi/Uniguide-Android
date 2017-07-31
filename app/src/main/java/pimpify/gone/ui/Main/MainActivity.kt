@@ -14,7 +14,6 @@ import kotlinx.android.synthetic.main.app_bar_main.*
 import pimpify.gone.R
 import pimpify.gone.ui.Favorite.Favorite
 import pimpify.gone.ui.SubjectChooser.SubjectChooser
-import pimpify.gone.shared.utils.viewUtils.setFragment
 import pimpify.gone.ui.Base.BaseActivity
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 
