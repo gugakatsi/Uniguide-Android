@@ -4,17 +4,8 @@ package pimpify.gone.ui.SearchFaculties
 import android.app.Fragment
 import android.os.Bundle
 import android.view.*
-
 import pimpify.gone.R
-import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetail_Fragment
-import android.support.v4.widget.SearchViewCompat.setSearchableInfo
-import android.support.v4.view.MenuItemCompat.getActionView
-import android.content.Context.SEARCH_SERVICE
-import android.app.SearchManager
-import android.content.Context
-import android.view.MenuInflater
-import android.widget.SearchView
 
 
 /**

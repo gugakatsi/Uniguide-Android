@@ -3,8 +3,6 @@ package pimpify.gone.data.Interactors
 import io.realm.Realm
 import io.realm.RealmResults
 import pimpify.gone.data.Models.Faculty.Faculty
-import pimpify.gone.data.Models.Faculty.Subject
-import pimpify.gone.data.Models.Subject.StandartSubject
 import pimpify.gone.shared.mappers.Mapper
 
 

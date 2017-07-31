@@ -1,25 +1,14 @@
 package pimpify.gone.shared.Adapters
 
 import android.app.Activity
-import android.support.design.widget.FloatingActionButton
-import android.support.v7.widget.CardView
 import android.support.v7.widget.RecyclerView
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.TextView
-import io.realm.RealmRecyclerViewAdapter
-import io.realm.RealmResults
-import org.w3c.dom.Text
 import pimpify.gone.R
-import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.Faculty.Subject
-import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.shared.utils.fontFactory
-import pimpify.gone.ui.FacultyDetail.FacultyDetail
-import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetail_Fragment
 
 
 /**

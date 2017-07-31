@@ -4,15 +4,13 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.Toolbar
 import android.view.MenuItem
-import kotlinx.android.synthetic.main.fragment_faculty_detail_.*
-import kotlinx.android.synthetic.main.fragment_faculty_detail_.view.*
 import pimpify.gone.R
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetail_Fragment
+import pimpify.gone.ui.Base.BaseActivity
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 
-class FacultyDetail : AppCompatActivity(),FacultyDetailActivityView {
+class FacultyDetail : BaseActivity(R.id.item_detail_container),FacultyDetailActivityView {
 
     companion object {
         private val EXTRA_ID = "ID"
@@ -27,22 +25,14 @@ class FacultyDetail : AppCompatActivity(),FacultyDetailActivityView {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_faculty_detail)
 
-        /* */
-        setFragment(intent.extras.getString(EXTRA_ID))
-    }
-
-    override fun attachBaseContext(newBase: Context?) {
-        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
+        setFragment(
+                FacultyDetail_Fragment
+                        .newInstance(intent.extras.getString(EXTRA_ID))
+        )
     }
 
     override fun onOptionsItemSelected(item: MenuItem?): Boolean {
         if(item?.itemId == android.R.id.home) finish()
         return super.onOptionsItemSelected(item)
-    }
-
-    override fun setFragment(id: String) {
-        fragmentManager.beginTransaction()
-                .replace(R.id.item_detail_container, FacultyDetail_Fragment.newInstance(id))
-                .commit()
     }
 }
