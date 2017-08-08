@@ -53,7 +53,7 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
         setupPresenter()
         getBundleData()
 
-        setupRecyclerView()
+        setupGridView()
         presenter.checkFavoriteButton(facultyId)
         displayFacultyInfo()
 

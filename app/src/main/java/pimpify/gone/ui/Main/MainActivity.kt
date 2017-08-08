@@ -15,6 +15,7 @@ import pimpify.gone.R
 import pimpify.gone.ui.Favorite.Favorite
 import pimpify.gone.ui.SubjectChooser.SubjectChooser
 import pimpify.gone.ui.Base.BaseActivity
+import pimpify.gone.ui.ComparePoints.ComparePoints
 import pimpify.gone.ui.SearchFaculties.SearchFaculty
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 
@@ -44,8 +45,10 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
 
         when(item.itemId) {
-            R.id.nav_favorite -> setFragment(SearchFaculty())
             R.id.nav_subject_chooser -> setFragment(SubjectChooser())
+            R.id.nav_favorite -> setFragment(Favorite())
+            R.id.nav_search_faculties -> setFragment(SearchFaculty())
+            R.id.nav_compare_points -> setFragment(ComparePoints())
         }
 
         val drawer = findViewById(R.id.drawer_layout) as DrawerLayout
