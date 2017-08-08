@@ -15,6 +15,7 @@ import pimpify.gone.R
 import pimpify.gone.ui.Favorite.Favorite
 import pimpify.gone.ui.SubjectChooser.SubjectChooser
 import pimpify.gone.ui.Base.BaseActivity
+import pimpify.gone.ui.SearchFaculties.SearchFaculty
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 
 class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigationItemSelectedListener {
@@ -43,7 +44,7 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
 
         when(item.itemId) {
-            R.id.nav_favorite -> setFragment(Favorite())
+            R.id.nav_favorite -> setFragment(SearchFaculty())
             R.id.nav_subject_chooser -> setFragment(SubjectChooser())
         }
 

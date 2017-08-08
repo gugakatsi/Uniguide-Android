@@ -93,10 +93,10 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
         currentFaculty = presenter.getFaculty(facultyId)
     }
 
-    override fun setupRecyclerView() {
+    override fun setupGridView() {
         val subjects = presenter.getFacultySubjects(facultyId)
         val adapter = SubjectListAdapter(activity,subjects,presenter.getFacultyKeys(subjects))
-        viewUtils.setupRecyclerView(activity,adapter,recyclerview_subjects)
+        gridview_subjects.adapter = adapter
     }
 
     override fun addToFavorites() = presenter.addOrRemoveFromFavorites(facultyId)

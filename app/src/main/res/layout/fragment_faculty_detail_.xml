@@ -161,13 +161,16 @@
                 android:layout_marginLeft="25dp"
                 android:background="#000" />
 
-            <android.support.v7.widget.RecyclerView
-                android:id="@+id/recyclerview_subjects"
-                android:layout_width="wrap_content"
+            <GridView
+                android:id="@+id/gridview_subjects"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="15dp"
                 android:layout_marginBottom="10dp"
-                app:layoutManager="LinearLayoutManager" />
+                android:numColumns="auto_fit"
+                android:verticalSpacing="10dp"
+                android:horizontalSpacing="10dp"
+                android:stretchMode="columnWidth" />
 
         </LinearLayout>
     </android.support.v4.widget.NestedScrollView>

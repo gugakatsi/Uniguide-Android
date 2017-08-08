@@ -76,11 +76,4 @@ object viewUtils {
         recyclerView.setHasFixedSize(true);
     }
 
-    /* TODO */
-    fun setupRecyclerView(context: Context,facultyListAdapter: SubjectListAdapter,
-                          recyclerView: RecyclerView) {
-        recyclerView.layoutManager = LinearLayoutManager(context);
-        recyclerView.adapter = facultyListAdapter;
-        recyclerView.setHasFixedSize(true);
-    }
 }

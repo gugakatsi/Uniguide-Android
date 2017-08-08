@@ -12,7 +12,7 @@ interface FacultyDetailView : BaseView {
 
     fun getBundleData()
 
-    fun setupRecyclerView()
+    fun setupGridView()
 
     fun addToFavorites()
 

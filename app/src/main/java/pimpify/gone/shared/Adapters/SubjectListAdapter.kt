@@ -1,10 +1,12 @@
 package pimpify.gone.shared.Adapters
 
 import android.app.Activity
+import android.content.Context
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.BaseAdapter
 import android.widget.TextView
 import pimpify.gone.R
 import pimpify.gone.data.Models.Faculty.Subject
@@ -14,48 +16,38 @@ import pimpify.gone.shared.utils.fontFactory
 /**
  * Created by el on 5/9/17.
  */
-class SubjectListAdapter(val activity: Activity,val items: Map<String,Subject>,val keys: ArrayList<String>)
-    : RecyclerView.Adapter<SubjectListAdapter.ViewHolder>() {
+class SubjectListAdapter(val context: Context,
+                         val subjects: Map<String,Subject>,
+                         val keys: ArrayList<String>) : BaseAdapter() {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val view = LayoutInflater.from(activity).inflate(R.layout.item_list_subject, parent, false)
-        val viewHolder = ViewHolder(view)
-        return viewHolder
+
+    override fun getView(position: Int, p1: View?, p2: ViewGroup?): View {
+        val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+        val rowView = inflater.inflate(R.layout.item_list_subject,null)
+
+        val currentSubjectName = keys[position]
+        val currentSubject = subjects[keys[position]]
+
+        val textSubject = rowView.findViewById(R.id.text_subject) as TextView
+        val textKoeficienti = rowView.findViewById(R.id.text_subject_koeficienti) as TextView
+        val textQvota = rowView.findViewById(R.id.text_subject_qvota) as TextView
+        val textZgvari = rowView.findViewById(R.id.text_subject_zgvari) as TextView
+        val textShezgudva = rowView.findViewById(R.id.text_subject_shezgudva) as TextView
+
+        textSubject.setText(currentSubjectName)
+        textKoeficienti.text = "კოეფიციენტი ${currentSubject?.Koeficienti}"
+        textQvota.text = "ქვოტა ${currentSubject?.Qvota}"
+        textZgvari.text = "ზღვარი ${currentSubject?.Zgvari}"
+        textShezgudva.text = "შეზღუდვა ${currentSubject?.Shezgudva}"
+
+
+        return rowView
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val subject_name = keys[position]
-        val subject = items.get(subject_name)
+    override fun getItem(p0: Int) = null
 
-        holder.text_subject.text = subject_name
-        holder.text_subject_koeficienti.text = "კოეფიციენტი ${subject?.Qvota.toString()}"
-        holder.text_subject_qvota.text = "ქვოტა ${subject?.Qvota.toString()}"
-        holder.text_subject_zgvari.text = "ზღვარი ${subject?.Zgvari.toString()}"
-        holder.text_subject_shezgudva.text = "შეზღუდვა ${subject?.Shezgudva}"
-    }
+    override fun getItemId(p0: Int): Long = 0
 
-    override fun getItemCount() = items.size
+    override fun getCount() = subjects.size
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val text_subject: TextView
-        val text_subject_koeficienti: TextView
-        val text_subject_qvota: TextView
-        val text_subject_zgvari: TextView
-        val text_subject_shezgudva: TextView
-
-        init {
-            text_subject = itemView.findViewById(R.id.text_subject) as TextView
-            text_subject_koeficienti = itemView.findViewById(R.id.text_subject_koeficienti) as TextView
-            text_subject_qvota = itemView.findViewById(R.id.text_subject_qvota) as TextView
-            text_subject_zgvari = itemView.findViewById(R.id.text_subject_zgvari) as TextView
-            text_subject_shezgudva = itemView.findViewById(R.id.text_subject_shezgudva) as TextView
-
-            /* TODO replace with caligraphy */
-            text_subject.typeface = fontFactory.capsHeader(activity)
-            text_subject_koeficienti.typeface = fontFactory.dejavuBold(activity)
-            text_subject_qvota.typeface = fontFactory.dejavuBold(activity)
-            text_subject_zgvari.typeface = fontFactory.dejavuBold(activity)
-            text_subject_shezgudva.typeface = fontFactory.dejavuBold(activity)
-        }
-    }
 }
