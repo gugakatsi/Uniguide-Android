@@ -1,0 +1,99 @@
+{
+  "project_info": {
+    "project_number": "1011085149499",
+    "firebase_url": "https://edusolution-79653.firebaseio.com",
+    "project_id": "edusolution-79653",
+    "storage_bucket": "edusolution-79653.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1011085149499:android:2c9121c5eb3e9e12",
+        "android_client_info": {
+          "package_name": "com.example.stewiesh.uniguide"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1011085149499-ongqevcqroj8391jbcb7tbf4jgkuu3dd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.stewiesh.uniguide",
+            "certificate_hash": "d289dbf23a92a858bed5bc17f92601a426d37cca"
+          }
+        },
+        {
+          "client_id": "1011085149499-32ap6kjn2k9u1irrnv66nn3flacd6pim.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXFOjNGHSKTWYbHG8EGpoVwS_dAKqQYbA"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 2,
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1011085149499-32ap6kjn2k9u1irrnv66nn3flacd6pim.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1011085149499:android:5515f09f4fe0ffc6",
+        "android_client_info": {
+          "package_name": "pimpify.gone"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1011085149499-76iteq5hf2cc939k7q2k6mpftr7vgp1k.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "pimpify.gone",
+            "certificate_hash": "3b5244c21a4aa1b4bbff047867ca9c6e994c7f9c"
+          }
+        },
+        {
+          "client_id": "1011085149499-32ap6kjn2k9u1irrnv66nn3flacd6pim.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXFOjNGHSKTWYbHG8EGpoVwS_dAKqQYbA"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 2,
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1011085149499-32ap6kjn2k9u1irrnv66nn3flacd6pim.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

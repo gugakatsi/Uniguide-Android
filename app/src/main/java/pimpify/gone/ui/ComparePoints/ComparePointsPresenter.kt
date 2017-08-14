@@ -20,11 +20,11 @@ class ComparePointsPresenter(val firebaseInteractor: FirebaseInteractor) : BaseP
 
     fun fetchScores(id: String) {
         val data = firebaseInteractor.fetchScoresById(id)
-        if(data != null) {
-            view?.setupRecyclerView()
-        } else {
-            view?.showError()
+        data?.let {
+            print("git gud")
         }
+
+        view?.showError()
     }
 
 }
