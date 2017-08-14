@@ -13,12 +13,11 @@ import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 class FacultyDetail : BaseActivity(R.id.item_detail_container),FacultyDetailActivityView {
 
     companion object {
-        private val EXTRA_ID = "ID"
+        private const val EXTRA_ID = "ID"
 
-        fun getStartIntent(context: Context, id: String): Intent {
-            return Intent(context, FacultyDetail::class.java)
-                    .putExtra(EXTRA_ID, id)
-        }
+        fun getStartIntent(context: Context, id: String)
+                = Intent(context, FacultyDetail::class.java).putExtra(EXTRA_ID, id)
+
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

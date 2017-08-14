@@ -22,7 +22,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="5dp"
             android:text="Hello, I am a TextView"
-            android:textSize="16sp"
+            android:textSize="15sp"
             android:textStyle="bold"
             android:textColor="#000"/>
 
@@ -30,7 +30,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Subtitle yo"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:fontFamily="serif"/>
 
     </LinearLayout>

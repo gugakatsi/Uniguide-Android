@@ -21,8 +21,8 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
     private lateinit var bundle_additionalSubject: String
 
     companion object {
-        private val EXTRA_SUBJECT = "Subject"
-        private val EXTRA_ADDITIONAL_SUBJECT = "additional_Subject"
+        private const val EXTRA_SUBJECT = "Subject"
+        private const val EXTRA_ADDITIONAL_SUBJECT = "additional_Subject"
 
         fun getStartIntent(context: Context, subject: String, additionalSubject: String): Intent {
             return Intent(context, SubjectChooseResult::class.java)

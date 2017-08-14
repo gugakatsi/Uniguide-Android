@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import kotlinx.android.synthetic.main.fragment_faculty_detail_.*
 import kotlinx.android.synthetic.main.fragment_faculty_detail_.view.*
+import kotlinx.android.synthetic.main.layout_faculty_details.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
@@ -31,7 +32,7 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
 
     /* */
     companion object {
-        private val ARGUMENT_ID = "ID"
+        private const val ARGUMENT_ID = "ID"
 
         fun newInstance(id: String): Fragment {
             val facultyDetail_Fragment = FacultyDetail_Fragment()
@@ -76,7 +77,7 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
 
     override fun displayFacultyInfo() {
         collapsingToolbar.title = currentFaculty.Universiteti
-        image_university.setImageResource(Mapper.BackgroundImageMapper.get(currentFaculty.id())!!)
+        image_university.setImageResource(Mapper.BackgroundImageMapper[currentFaculty.id()]!!)
 
         info_faculty.setSubTitle(currentFaculty.Fakulteti)
         info_id.setSubTitle(currentFaculty.Programa)

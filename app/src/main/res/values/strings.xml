@@ -64,5 +64,7 @@
     <!-- ComparePoints -->
 
     <!-- SearchFaculties -->
+    <string name="searchable_hint">მაგ: 0010101</string>
+    <string name="searchable_label">search id</string>
 
 </resources>

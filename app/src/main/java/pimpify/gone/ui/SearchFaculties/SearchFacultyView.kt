@@ -1,5 +1,6 @@
 package pimpify.gone.ui.SearchFaculties
 
+import android.app.Fragment
 import pimpify.gone.ui.Base.BaseView
 
 /**
@@ -7,7 +8,7 @@ import pimpify.gone.ui.Base.BaseView
  */
 interface SearchFacultyView : BaseView {
 
-    fun setFragment(facultyId: String)
+    fun setFacultyFragment(id: String)
 
     fun showError(message: String)
 

@@ -2,6 +2,7 @@ package pimpify.gone.ui.Main
 
 import android.app.Fragment
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.NavigationView
 import android.support.v4.view.GravityCompat
@@ -47,8 +48,7 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
         when(item.itemId) {
             R.id.nav_subject_chooser -> setFragment(SubjectChooser())
             R.id.nav_favorite -> setFragment(Favorite())
-            R.id.nav_search_faculties -> setFragment(SearchFaculty())
-            R.id.nav_compare_points -> setFragment(ComparePoints())
+            R.id.nav_search_faculties -> startActivity(SearchFaculty.getStartIntent(this))
         }
 
         val drawer = findViewById(R.id.drawer_layout) as DrawerLayout

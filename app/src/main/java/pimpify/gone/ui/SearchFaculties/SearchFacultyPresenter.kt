@@ -18,7 +18,7 @@ class SearchFacultyPresenter : BasePresenter<SearchFacultyView> {
     }
 
     fun findFaculty(facultyId: String) = when(facultyId.length) {
-        7 -> view?.setFragment(facultyId)
+        7 -> view?.setFacultyFragment(facultyId)
         else -> view?.showError("პროგრამის ნომერი უნდა იყოს 7 ნიშნა")
     }
 }
