@@ -14,10 +14,6 @@
             android:id="@+id/nav_search_faculties"
             android:icon="@drawable/ic_menu_slideshow"
             android:title="ფაკულტეტის ძიება" />
-        <item
-            android:id="@+id/nav_compare_points"
-            android:icon="@drawable/ic_compare_arrows"
-            android:title="შეადარეთ ქულები" />
     </group>
 
     <item android:title="სხვანი">

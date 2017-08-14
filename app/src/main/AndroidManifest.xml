@@ -26,9 +26,15 @@
             android:name=".ui.FacultyDetail.FacultyDetail"
             android:theme="@style/AppTheme.NoActionBar"
             android:label="@string/label_faculty_details" />
+
+        <activity
+            android:name=".ui.ComparePoints.ComparePoints"
+            android:label="@string/label_compare_points" />
+
         <activity
             android:name=".ui.Filter.Filter"
             android:label="@string/label_favorite" />
+
         <activity
             android:name=".ui.SearchFaculties.SearchFaculty"
             android:label="@string/label_search_faculties"

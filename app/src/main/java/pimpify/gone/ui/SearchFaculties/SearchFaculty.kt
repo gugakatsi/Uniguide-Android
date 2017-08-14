@@ -46,22 +46,6 @@ class SearchFaculty : BaseActivity(R.id.container),SearchFacultyView {
         handleIntent(intent)
     }
 
-    override fun onNewIntent(intent: Intent) = handleIntent(intent)
-
-    private fun handleIntent(intent: Intent) {
-        Log.d("Action : ","| "+intent.action)
-        when(intent.action) {
-            Intent.ACTION_SEARCH -> {
-                Log.d("action ","search")
-                val query = intent.getStringExtra(SearchManager.QUERY)
-                presenter.findFaculty(query)
-            }
-            Intent.ACTION_VIEW -> {
-                Log.d("action ","view")
-            }
-        }
-    }
-
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         val inflater = menuInflater
         inflater.inflate(R.menu.search, menu)
@@ -81,6 +65,18 @@ class SearchFaculty : BaseActivity(R.id.container),SearchFacultyView {
     override fun onDestroy() {
         super.onDestroy()
         presenter.unbind()
+    }
+
+    override fun onNewIntent(intent: Intent) = handleIntent(intent)
+
+    private fun handleIntent(intent: Intent) {
+        when(intent.action) {
+            Intent.ACTION_SEARCH -> {
+                val query = intent.getStringExtra(SearchManager.QUERY)
+                presenter.findFaculty(query)
+            }
+            Intent.ACTION_VIEW -> { }
+        }
     }
 
     override fun setupPresenter() {
