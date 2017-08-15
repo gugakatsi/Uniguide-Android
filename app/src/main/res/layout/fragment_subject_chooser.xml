@@ -72,7 +72,7 @@
         android:layout_height="55dp"
         android:layout_gravity="center_horizontal"
         android:layout_margin="10dp"
-        android:background="@color/mint"
+        android:background="@drawable/btn_add"
         android:drawableLeft="@drawable/ic_plus_resized"
         android:drawablePadding="8dip"
         android:paddingLeft="70dip"
@@ -86,7 +86,7 @@
         android:layout_width="240dp"
         android:layout_height="55dp"
         android:layout_gravity="center_horizontal"
-        android:background="@color/aqua_blue"
+        android:background="@drawable/btn_submit"
         android:text="@string/action_submit_subjects"
         android:textColor="#fff"
         fontPath="fonts/caps-head-dejavu.ttf" />
