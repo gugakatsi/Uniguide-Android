@@ -34,7 +34,7 @@ class SearchFaculty : BaseActivity(R.id.container),SearchFacultyView {
     lateinit var presenter: SearchFacultyPresenter
 
     companion object {
-        fun getStartIntent(context: Context)
+        fun getStartIntent(context: Context): Intent
                 = Intent(context,SearchFaculty::class.java).setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     }
 

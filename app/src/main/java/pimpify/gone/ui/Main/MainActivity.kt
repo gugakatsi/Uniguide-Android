@@ -51,8 +51,7 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
             R.id.nav_search_faculties -> startActivity(SearchFaculty.getStartIntent(this))
         }
 
-        val drawer = findViewById(R.id.drawer_layout) as DrawerLayout
-        drawer.closeDrawer(GravityCompat.START)
+        drawer_layout.closeDrawer(GravityCompat.START)
         return true
     }
 

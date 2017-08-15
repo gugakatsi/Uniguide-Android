@@ -21,11 +21,11 @@ class FirebaseInteractorImpl : FirebaseInteractor {
     }
 
     override fun fetchScoresById(id: String): ArrayList<Score>? {
-        val scores: ArrayList<Score> ? = null
+        val scores: ArrayList<Score> = ArrayList()
 
         databaseReference.equalTo(id).addListenerForSingleValueEvent(object: ValueEventListener {
-            override fun onDataChange(databaseSnapshot: DataSnapshot) {
-               databaseSnapshot.children.forEach { score -> scores?.add(score.getValue(Score::class.java)) }
+            override fun onDataChange(databaseSnapshot: DataSnapshot?) {
+               databaseSnapshot?.children?.forEach { scores.add(it.getValue<Score>(Score::class.java)) }
             }
 
             override fun onCancelled(databaseError: DatabaseError) {}

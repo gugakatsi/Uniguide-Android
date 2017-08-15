@@ -128,6 +128,14 @@
                 android:horizontalSpacing="10dp"
                 android:stretchMode="columnWidth" />
 
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="25dp"
+                android:text="@string/label_compare_points"
+                android:background="@drawable/btn_compare_scores"
+                />
+
         </LinearLayout>
     </android.support.v4.widget.NestedScrollView>
 </merge>

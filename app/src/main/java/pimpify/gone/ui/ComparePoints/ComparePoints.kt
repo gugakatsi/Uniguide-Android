@@ -5,12 +5,10 @@ import android.app.Fragment
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.Menu
-import android.view.View
-import android.view.ViewGroup
+import android.util.Log
 
 import pimpify.gone.R
+import pimpify.gone.data.Interactors.FirebaseInteractorImpl
 import pimpify.gone.ui.Base.BaseActivity
 
 
@@ -22,30 +20,35 @@ class ComparePoints : BaseActivity(R.id.container),ComparePointsView {
     private lateinit var presenter: ComparePointsPresenter
 
     companion object {
-        fun getStartIntent(context: Context)
-                = Intent(context,ComparePoints::class.java).setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        private const val EXTRA_ID = "id"
+
+        fun getStartIntent(context: Context,id: String): Intent
+                = Intent(context,ComparePoints::class.java).putExtra(EXTRA_ID,id)
 
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_compare_points)
+
+        setupPresenter()
+        presenter.fetchScores(intent.getStringExtra(EXTRA_ID))
     }
 
     override fun onDestroy() {
         super.onDestroy()
+        presenter.unbind()
     }
 
     override fun setupPresenter() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        presenter = ComparePointsPresenter(FirebaseInteractorImpl())
+        presenter.bind(this)
     }
 
     override fun setupRecyclerView() {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }
 
-    override fun showError() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
-    }
+    override fun showError() { Log.d("Error","404") }
 
 }
