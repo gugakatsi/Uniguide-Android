@@ -42,7 +42,6 @@ dependencies {
 
     // adapters , custom views ,calligraphy
     compile 'io.realm:android-adapters:1.4.0'
-    compile 'com.github.kaedea:Android-Cloud-TagView-Plus:b546a5f073'
     compile 'com.afollestad.material-dialogs:core:0.9.0.2'
     compile 'uk.co.chrisjenx:calligraphy:2.2.0'
 

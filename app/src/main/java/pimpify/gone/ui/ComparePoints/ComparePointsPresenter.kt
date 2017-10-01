@@ -1,6 +1,7 @@
 package pimpify.gone.ui.ComparePoints
 
 import pimpify.gone.data.Interactors.FirebaseInteractor
+import pimpify.gone.data.Models.Score.Score
 import pimpify.gone.ui.Base.BasePresenter
 
 /**
@@ -19,12 +20,17 @@ class ComparePointsPresenter(val firebaseInteractor: FirebaseInteractor) : BaseP
     }
 
     fun fetchScores(id: String) {
-        val data = firebaseInteractor.fetchScoresById(id)
-        data?.let {
-            print("git gud")
-        }
-
-        view?.showError()
+        firebaseInteractor.fetchScoresById(
+                id,
+                { data ->
+                    val scores = data.children.map { data.getValue<Score>(Score::class.java) }
+                    if(scores.isEmpty()) view?.showEmptyError()
+                    view?.setupRecyclerView(scores as ArrayList<Score>)
+                },
+                { error ->
+                    view?.showError(error.message)
+                }
+        )
     }
 
 }

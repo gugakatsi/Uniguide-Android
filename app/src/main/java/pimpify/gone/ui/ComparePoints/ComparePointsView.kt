@@ -1,5 +1,6 @@
 package pimpify.gone.ui.ComparePoints
 
+import pimpify.gone.data.Models.Score.Score
 import pimpify.gone.ui.Base.BaseView
 
 /**
@@ -7,8 +8,10 @@ import pimpify.gone.ui.Base.BaseView
  */
 interface ComparePointsView : BaseView {
 
-    fun showError()
+    fun showError(error: String)
 
-    fun setupRecyclerView()
+    fun showEmptyError()
+
+    fun setupRecyclerView(scores: ArrayList<Score>)
 
 }

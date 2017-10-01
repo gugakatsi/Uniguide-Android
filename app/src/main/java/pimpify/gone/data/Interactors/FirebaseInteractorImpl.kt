@@ -8,6 +8,9 @@ import pimpify.gone.data.Models.Score.Score
 
 /**
  * Created by el on 7/25/17.
+ *
+ * CHECK FirebaseInteractor.kt interface for more desciption
+ *
  */
 class FirebaseInteractorImpl : FirebaseInteractor {
 
@@ -15,23 +18,17 @@ class FirebaseInteractorImpl : FirebaseInteractor {
                                             .child("Qulebi")
                                             .orderByChild("Programa")
 
+    override fun fetchScoresByFaculty(facultyName: String, onDataReceived: () -> Unit, onError: () -> Unit) = TODO("not implemented")
 
-    override fun fetchScoresByFaculty(faculty: String): ArrayList<Score> {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
-    }
-
-    override fun fetchScoresById(id: String): ArrayList<Score>? {
-        val scores: ArrayList<Score> = ArrayList()
+    override fun fetchScoresById(id: String,
+                                 onDataReceived: (dataSnapShot: DataSnapshot) -> Unit,
+                                 onError: (error: DatabaseError) -> Unit) {
 
         databaseReference.equalTo(id).addListenerForSingleValueEvent(object: ValueEventListener {
-            override fun onDataChange(databaseSnapshot: DataSnapshot?) {
-               databaseSnapshot?.children?.forEach { scores.add(it.getValue<Score>(Score::class.java)) }
-            }
-
-            override fun onCancelled(databaseError: DatabaseError) {}
+            override fun onDataChange(databaseSnapshot: DataSnapshot) = onDataReceived(databaseSnapshot)
+            override fun onCancelled(databaseError: DatabaseError) = onError(databaseError)
         })
 
-        return scores
     }
 
 }

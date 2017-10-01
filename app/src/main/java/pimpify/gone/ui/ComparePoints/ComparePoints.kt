@@ -9,6 +9,7 @@ import android.util.Log
 
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.FirebaseInteractorImpl
+import pimpify.gone.data.Models.Score.Score
 import pimpify.gone.ui.Base.BaseActivity
 
 
@@ -45,10 +46,12 @@ class ComparePoints : BaseActivity(R.id.container),ComparePointsView {
         presenter.bind(this)
     }
 
-    override fun setupRecyclerView() {
+    override fun setupRecyclerView(scores: ArrayList<Score>) {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }
 
-    override fun showError() { Log.d("Error","404") }
+    override fun showError(error: String) { Log.d("Error during fetching",error) }
+
+    override fun showEmptyError()  = TODO()
 
 }
