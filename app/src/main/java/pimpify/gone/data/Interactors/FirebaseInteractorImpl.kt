@@ -18,7 +18,9 @@ class FirebaseInteractorImpl : FirebaseInteractor {
                                             .child("Qulebi")
                                             .orderByChild("Programa")
 
-    override fun fetchScoresByFaculty(facultyName: String, onDataReceived: () -> Unit, onError: () -> Unit) = TODO("not implemented")
+    override fun fetchScoresByFaculty(facultyName: String,
+                                      onDataReceived: () -> Unit,
+                                      onError: () -> Unit) = TODO("not implemented")
 
     override fun fetchScoresById(id: String,
                                  onDataReceived: (dataSnapShot: DataSnapshot) -> Unit,

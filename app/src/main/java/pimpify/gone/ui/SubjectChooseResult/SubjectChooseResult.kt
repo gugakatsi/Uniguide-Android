@@ -55,12 +55,12 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         presenter.bind(this)
     }
 
-    fun setupRecyclerView() {
+    private fun setupRecyclerView() {
         val adapter = FacultyListAdapter(this, presenter.getFaculties(bundle_subject, bundle_additionalSubject), checkTabletOrPhone())
         viewUtils.setupRecyclerView(this,adapter,recyclerview_faculties)
     }
 
-    fun checkTabletOrPhone(): Boolean = item_detail_container != null
+    private fun checkTabletOrPhone(): Boolean = item_detail_container != null
 
     override fun getSubjects() {
         val bundle = intent.extras
