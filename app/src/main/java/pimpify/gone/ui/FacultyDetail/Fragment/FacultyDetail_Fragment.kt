@@ -15,6 +15,7 @@ import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.shared.Adapters.SubjectListAdapter
 import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.shared.utils.viewUtils
+import pimpify.gone.ui.ComparePoints.ComparePoints
 import pimpify.gone.ui.FacultyDetail.FacultyDetailPresenter
 import pimpify.gone.ui.FacultyDetail.FacultyDetailView
 
@@ -61,6 +62,10 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
 
         /* TODO move this to activity */
         toolbar.setNavigationOnClickListener {  activity.onBackPressed() }
+
+        /* */
+        button_compareScores.setOnClickListener { startActivity(ComparePoints.getStartIntent(activity,facultyId))}
+
         /* TODO */
         button_add_to_favorite.setOnClickListener {  presenter.addOrRemoveFromFavorites(facultyId) }
     }

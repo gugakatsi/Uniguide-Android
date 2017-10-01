@@ -23,7 +23,7 @@ class ComparePointsPresenter(val firebaseInteractor: FirebaseInteractor) : BaseP
         firebaseInteractor.fetchScoresById(
                 id,
                 { data ->
-                    val scores = data.children.map { data.getValue<Score>(Score::class.java) }
+                    val scores = data.children.map { it.getValue<Score>(Score::class.java) }
                     if(scores.isEmpty()) view?.showEmptyError()
                     view?.setupRecyclerView(scores as ArrayList<Score>)
                 },
