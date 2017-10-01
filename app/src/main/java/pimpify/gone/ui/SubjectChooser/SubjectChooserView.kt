@@ -26,4 +26,5 @@ interface SubjectChooserView : BaseView {
     fun dismissSpinner()
 
     fun startResultActivity(subject: String,additionalSubject: String)
+
 }

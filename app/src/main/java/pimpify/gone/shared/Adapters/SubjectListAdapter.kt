@@ -34,7 +34,7 @@ class SubjectListAdapter(val context: Context,
         val textZgvari = rowView.findViewById(R.id.text_subject_zgvari) as TextView
         val textShezgudva = rowView.findViewById(R.id.text_subject_shezgudva) as TextView
 
-        textSubject.setText(currentSubjectName)
+        textSubject.text = currentSubjectName
         textKoeficienti.text = "კოეფიციენტი ${currentSubject?.Koeficienti}"
         textQvota.text = "ქვოტა ${currentSubject?.Qvota}"
         textZgvari.text = "ზღვარი ${currentSubject?.Zgvari}"
