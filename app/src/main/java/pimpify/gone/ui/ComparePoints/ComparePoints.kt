@@ -5,11 +5,15 @@ import android.app.Fragment
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.support.v7.widget.LinearLayoutManager
 import android.util.Log
+import kotlinx.android.synthetic.main.activity_compare_points.*
 
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.FirebaseInteractorImpl
 import pimpify.gone.data.Models.Score.Score
+import pimpify.gone.shared.Adapters.ScoreAdapter.ScoreAdapterPresenter
+import pimpify.gone.shared.Adapters.ScoreAdapter.ScoreListAdapter
 import pimpify.gone.ui.Base.BaseActivity
 
 
@@ -47,7 +51,18 @@ class ComparePoints : BaseActivity(R.id.container),ComparePointsView {
     }
 
     override fun setupRecyclerView(scores: ArrayList<Score>) {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        val listAdapter = ScoreListAdapter(this, ScoreAdapterPresenter(scores))
+
+        recyclerview_scores.apply {
+            adapter = listAdapter
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+        }
+
+        runOnUiThread {
+            listAdapter.notifyDataSetChanged()
+        }
+
     }
 
     override fun showError(error: String) { Log.d("Error during fetching",error) }

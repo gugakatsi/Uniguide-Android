@@ -1,4 +1,4 @@
-package pimpify.gone.shared.Adapters
+package pimpify.gone.shared.Adapters.FacultyAdapter
 
 import android.app.Activity
 import android.support.design.widget.FloatingActionButton
@@ -22,7 +22,8 @@ import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetail_Fragment
 /**
  * Created by el on 5/9/17.
  */
-class FacultyListAdapter(val activity: Activity, items: RealmResults<Faculty>,val mTwoPane: Boolean) : RealmRecyclerViewAdapter<Faculty, FacultyListAdapter.ViewHolder>(activity, items, true) {
+class FacultyListAdapter(val activity: Activity, items: RealmResults<Faculty>,val mTwoPane: Boolean)
+    : RealmRecyclerViewAdapter<Faculty, FacultyListAdapter.ViewHolder>(activity, items, true) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(context).inflate(R.layout.item_faculty, parent, false)
