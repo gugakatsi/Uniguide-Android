@@ -2,6 +2,7 @@ package pimpify.gone.ui.ComparePoints
 
 
 import android.app.Fragment
+import android.app.ProgressDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -14,6 +15,8 @@ import pimpify.gone.data.Interactors.FirebaseInteractorImpl
 import pimpify.gone.data.Models.Score.Score
 import pimpify.gone.shared.Adapters.ScoreAdapter.ScoreAdapterPresenter
 import pimpify.gone.shared.Adapters.ScoreAdapter.ScoreListAdapter
+import pimpify.gone.shared.utils.Network
+import pimpify.gone.shared.utils.dialogFactory
 import pimpify.gone.ui.Base.BaseActivity
 
 
@@ -23,6 +26,8 @@ import pimpify.gone.ui.Base.BaseActivity
 class ComparePoints : BaseActivity(R.id.container),ComparePointsView {
 
     private lateinit var presenter: ComparePointsPresenter
+
+    private lateinit var progressDialog: ProgressDialog
 
     companion object {
         private const val EXTRA_ID = "id"
@@ -37,7 +42,7 @@ class ComparePoints : BaseActivity(R.id.container),ComparePointsView {
         setContentView(R.layout.activity_compare_points)
 
         setupPresenter()
-        presenter.fetchScores(intent.getStringExtra(EXTRA_ID))
+        if(presenter.checkNetworkConnection()) fetchScores()
     }
 
     override fun onDestroy() {
@@ -65,8 +70,29 @@ class ComparePoints : BaseActivity(R.id.container),ComparePointsView {
 
     }
 
-    override fun showError(error: String) { Log.d("Error during fetching",error) }
+    private fun fetchScores() = presenter.fetchScores(intent.getStringExtra(EXTRA_ID))
 
-    override fun showEmptyError()  = TODO()
+    override fun isNetwork() = Network.isNetworkConnection(this)
+
+    override fun showError(error: String) {
+        dialogFactory.confirmationDialog(this,error)
+                .positiveText("კიდევ სცადეთ")
+                .negativeText("გამოსვლა")
+                .onPositive { _,_ ->  fetchScores() }
+                .onNegative { _,_ -> finish()  }
+                .show()
+    }
+
+    override fun showEmptyError() {
+        dialogFactory.errorDialog(this,"ქულები ამ ფაკულტეტისთვის არ არის ბაზაში",{ finish() }).show()
+    }
+
+    override fun showProgressDialog(title: String) {
+        progressDialog = ProgressDialog(this)
+        progressDialog.setMessage(title)
+        progressDialog.show()
+    }
+
+    override fun dismissProgressDialog() = progressDialog.dismiss()
 
 }

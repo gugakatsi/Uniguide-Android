@@ -19,15 +19,24 @@ class ComparePointsPresenter(val firebaseInteractor: FirebaseInteractor) : BaseP
         view = null
     }
 
+    fun checkNetworkConnection(): Boolean {
+        if(view?.isNetwork()!!) return true
+        view?.showError("ინტერნეტთან კავშირი არ არის")
+        return false
+    }
+
     fun fetchScores(id: String) {
+        view?.showProgressDialog("იტვირთება ქულები...")
         firebaseInteractor.fetchScoresById(
                 id,
                 { data ->
+                    view?.dismissProgressDialog()
                     val scores = data.children.map { it.getValue<Score>(Score::class.java) }
                     if(scores.isEmpty()) view?.showEmptyError()
                     view?.setupRecyclerView(scores as ArrayList<Score>)
                 },
                 { error ->
+                    view?.dismissProgressDialog()
                     view?.showError(error.message)
                 }
         )

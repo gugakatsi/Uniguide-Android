@@ -32,7 +32,7 @@ class FacultyListAdapter(val activity: Activity, items: RealmResults<Faculty>,va
         holder.text_faculty.text = currentFaculty.Fakulteti
         holder.text_university.text = currentFaculty.Universiteti
         //holder.image_university_logo.setImageResource(Mapper.LogoMapper.get("001")!!)
-        holder.image_university.setImageResource(Mapper.BackgroundImageMapper[currentFaculty.id()]!!)
+        holder.image_university.setImageResource(Mapper.getBackgroundImage(currentFaculty.id()))
 
         holder.card.setOnClickListener {
             if (isTwoPane) {

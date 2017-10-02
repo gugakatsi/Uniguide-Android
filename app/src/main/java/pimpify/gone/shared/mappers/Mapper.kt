@@ -1,11 +1,16 @@
 package pimpify.gone.shared.mappers
 
+import android.support.annotation.DrawableRes
 import pimpify.gone.R
 
 /**
  * Created by el on 5/9/17.
+ *
+ *
+ *
  */
 object Mapper {
+
     val SubjectMapper = hashMapOf<String,String>(
             "ლიტერატურა" to "Literatura",
             "მათემატიკა" to "Matematika",
@@ -19,7 +24,7 @@ object Mapper {
             "სახვითი ხელოვნება" to "SemoqmedebitiTuri"
     )
 
-    val BackgroundImageMapper = hashMapOf<String,Int>(
+    private val BackgroundImageMapper = hashMapOf<String,Int>(
             "001" to R.drawable.image_ivane_javakhishvilis_sakhelobis_tbilisis_sakhelmtsipo_universiteti,
             "006" to R.drawable.image_tbilisis_sakhelmtsipo_sameditsino_universiteti,
             "010" to R.drawable.image_ilias_sakhelmtsipo_universiteti,
@@ -89,5 +94,23 @@ object Mapper {
             //"191" to R.drawable.
     )
 
-    val LogoMapper = hashMapOf<String,Int>()
+    private val LogoMapper = hashMapOf<String,Int>(
+
+    )
+
+    /*
+        methods to find logo or background image
+        if there is no image or logo returns default stock photo,logo
+     */
+
+    fun getLogo() {
+
+    }
+
+    fun getBackgroundImage(index: String) : Int {
+        if(BackgroundImageMapper[index] != null) return BackgroundImageMapper[index]!!
+        return BackgroundImageMapper["181"]!!
+    }
+
+
 }

@@ -90,6 +90,6 @@ class SearchFaculty : BaseActivity(R.id.container),SearchFacultyView {
 
     /* TODO DRY THIS TOO */
     override fun showError(message: String) {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        dialogFactory.errorDialog(this,message).show()
     }
 }
