@@ -1,11 +1,12 @@
 package pimpify.gone.ui.SearchFaculties
 
+import pimpify.gone.data.Interactors.DatabaseInteractor
 import pimpify.gone.ui.Base.BasePresenter
 
 /**
  * Created by el on 5/7/17.
  */
-class SearchFacultyPresenter : BasePresenter<SearchFacultyView> {
+class SearchFacultyPresenter(private val databaseInteractor: DatabaseInteractor) : BasePresenter<SearchFacultyView> {
 
     var view: SearchFacultyView? = null
 
@@ -18,7 +19,7 @@ class SearchFacultyPresenter : BasePresenter<SearchFacultyView> {
     }
 
     fun findFaculty(facultyId: String) = when(facultyId.length) {
-        7 -> view?.setFacultyFragment(facultyId)
+        7 -> if(databaseInteractor.isFacultyInDb(facultyId))  view?.setFacultyFragment(facultyId) else view?.showError("მსგავსი ნომრით ფაკულტეტი ვერ მოიძებნა")
         else -> view?.showError("პროგრამის ნომერი უნდა იყოს 7 ნიშნა")
     }
 }

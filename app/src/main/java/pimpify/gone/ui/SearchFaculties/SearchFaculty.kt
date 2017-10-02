@@ -22,8 +22,7 @@ import android.util.Log
 import android.view.MenuInflater
 import android.content.ComponentName
 import android.support.v4.widget.SearchViewCompat.setSearchableInfo
-
-
+import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 
 
 /**
@@ -80,7 +79,7 @@ class SearchFaculty : BaseActivity(R.id.container),SearchFacultyView {
     }
 
     override fun setupPresenter() {
-        presenter = SearchFacultyPresenter()
+        presenter = SearchFacultyPresenter(DatabaseInteractorImpl())
         presenter.bind(this)
     }
 

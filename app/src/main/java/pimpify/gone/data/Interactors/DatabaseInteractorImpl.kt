@@ -72,4 +72,10 @@ class DatabaseInteractorImpl : DatabaseInteractor {
                                                     .equalTo("Programa",id)
                                                     .equalTo("isFavorite",true)
                                                     .count() > 0
+
+
+    override fun isFacultyInDb(id: String): Boolean =  Realm.getDefaultInstance()
+                                                        .where(Faculty::class.java)
+                                                        .equalTo("Programa", id)
+                                                        .count() > 0
 }

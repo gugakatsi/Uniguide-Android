@@ -23,6 +23,8 @@ interface DatabaseInteractor {
 
     fun isFavorite(id: String): Boolean
 
+    fun isFacultyInDb(id: String): Boolean
+
     fun getAvailableSubjects(faculty: Faculty): Map<String,Subject>
 
 }
