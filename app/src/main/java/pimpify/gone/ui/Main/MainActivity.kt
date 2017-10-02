@@ -13,6 +13,7 @@ import android.view.MenuItem
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.app_bar_main.*
 import pimpify.gone.R
+import pimpify.gone.shared.utils.preferenceManager
 import pimpify.gone.ui.Favorite.Favorite
 import pimpify.gone.ui.SubjectChooser.SubjectChooser
 import pimpify.gone.ui.Base.BaseActivity
@@ -22,13 +23,19 @@ import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 
 class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigationItemSelectedListener {
 
+    private val PREF_NAME = "FRAGMENT_ID"
+    private lateinit var preferenceManager: preferenceManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         setSupportActionBar(toolbar)
 
+        /**/
+        preferenceManager = preferenceManager(this,PREF_NAME)
+
         /* setting default fragment argument */
-        setFragment(SubjectChooser())
+        setActiveFragment(getLastFragmentId())
 
         val toggle = ActionBarDrawerToggle(
                 this,
@@ -44,15 +51,32 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
-
-        when(item.itemId) {
-            R.id.nav_subject_chooser -> setFragment(SubjectChooser())
-            R.id.nav_favorite -> setFragment(Favorite())
-            R.id.nav_search_faculties -> startActivity(SearchFaculty.getStartIntent(this))
-        }
-
+        setActiveFragment(item.itemId)
         drawer_layout.closeDrawer(GravityCompat.START)
         return true
+    }
+
+    /* TODO dry out this with high order functions */
+    private fun setActiveFragment(fragmentId: Int) {
+        when(fragmentId) {
+            R.id.nav_subject_chooser -> {
+                setFragment(SubjectChooser())
+                preferenceManager.saveKeyValue(fragmentId)
+            }
+            R.id.nav_favorite -> {
+                setFragment(Favorite())
+                preferenceManager.saveKeyValue(fragmentId)
+            }
+            R.id.nav_search_faculties -> {
+                startActivity(SearchFaculty.getStartIntent(this))
+            }
+        }
+    }
+
+    private fun getLastFragmentId(): Int {
+        val lastFragmentId = preferenceManager.retrieveValue()
+        if(lastFragmentId == -1) return R.id.nav_subject_chooser
+        return lastFragmentId
     }
 
 }

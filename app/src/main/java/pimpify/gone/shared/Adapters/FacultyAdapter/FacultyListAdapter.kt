@@ -22,7 +22,7 @@ import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetail_Fragment
 /**
  * Created by el on 5/9/17.
  */
-class FacultyListAdapter(val activity: Activity, items: RealmResults<Faculty>,val isTwoPane: Boolean)
+class FacultyListAdapter(private val activity: Activity, items: RealmResults<Faculty>,private val isTwoPane: Boolean)
     : RealmRecyclerViewAdapter<Faculty, FacultyListAdapter.ViewHolder>(activity, items, true) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ViewHolder(LayoutInflater.from(context).inflate(R.layout.item_faculty, parent, false))

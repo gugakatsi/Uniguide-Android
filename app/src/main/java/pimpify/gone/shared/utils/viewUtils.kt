@@ -35,9 +35,11 @@ object viewUtils {
                 View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
         holder.itemView.layout(0, 0, holder.itemView.measuredWidth, holder.itemView.measuredHeight)
 
-        val bigBitmap = Bitmap.createBitmap(recyclerView.measuredWidth,
+        val bigBitmap = Bitmap.createBitmap(
+                recyclerView.measuredWidth,
                 holder.itemView.measuredHeight * size,
-                Bitmap.Config.ARGB_8888)
+                Bitmap.Config.ARGB_8888
+        )
 
         val bigCanvas = Canvas(bigBitmap)
         bigCanvas.drawColor(Color.WHITE)
@@ -66,11 +68,14 @@ object viewUtils {
     }
 
     /* */
-    fun setupRecyclerView(context: Context, facultyListAdapter: FacultyListAdapter,
+    fun setupRecyclerView(context: Context,
+                          facultyListAdapter: FacultyListAdapter,
                           recyclerView: RecyclerView) {
-        recyclerView.layoutManager = LinearLayoutManager(context);
-        recyclerView.adapter = facultyListAdapter;
-        recyclerView.setHasFixedSize(true);
+        recyclerView.apply {
+            layoutManager = LinearLayoutManager(context)
+            adapter = facultyListAdapter
+            setHasFixedSize(true)
+        }
     }
 
 }
