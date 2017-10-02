@@ -1,9 +1,13 @@
 package pimpify.gone.ui.Favorite
 
 
+import android.Manifest
 import android.app.Fragment
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
+import android.support.v4.app.ActivityCompat
+import android.support.v4.content.ContextCompat
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -22,6 +26,9 @@ class Favorite : Fragment(),FavoriteView {
 
     /* */
     private lateinit var presenter: FavoritePresenter
+
+    /* request code for write_external_storage permission */
+    private val REQUEST_CODE = 69
 
     /* helper for social media share */
     lateinit var socialUtils: socialNet
@@ -56,5 +63,11 @@ class Favorite : Fragment(),FavoriteView {
     override fun startShareIntent(image: Bitmap) = socialUtils.shareOnSocialMedia(image)
 
     override fun takeSnapShot() = viewUtils.getScreenShot(recyclerview_favorite_faculties)
+
+    override fun isUriPermission() = ContextCompat.checkSelfPermission(activity,Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+
+    override fun shouldShowExplanation() = ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+
+    override fun requestUriPermission() = ActivityCompat.requestPermissions(activity,arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),REQUEST_CODE)
 
 }

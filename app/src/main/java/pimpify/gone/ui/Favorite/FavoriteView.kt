@@ -14,4 +14,10 @@ interface FavoriteView : BaseView {
 
     fun startShareIntent(image: Bitmap)
 
+    fun isUriPermission(): Boolean
+
+    fun shouldShowExplanation(): Boolean
+
+    fun requestUriPermission()
+
 }
