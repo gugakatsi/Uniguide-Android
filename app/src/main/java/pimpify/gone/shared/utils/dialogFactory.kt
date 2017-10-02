@@ -27,12 +27,12 @@ object dialogFactory {
                                                                                     .typeface(fontFactory.dejavuBold(context),fontFactory.dejavuBold(context))
 
     fun errorDialog(context: Context,title: String,onPositiveClick: () -> Unit = {}): MaterialDialog.Builder = MaterialDialog.Builder(context)
-                                                                                                            .title(title)
-                                                                                                            .titleColor(Color.RED)
-                                                                                                            .positiveColor(Color.BLACK)
-                                                                                                            .negativeColor(Color.BLACK)
-                                                                                                            .positiveText(POSITIVE_ANSWER)
-                                                                                                            .onPositive { _, _ ->  onPositiveClick }
+                                                                                                                .title(title)
+                                                                                                                .titleColor(Color.RED)
+                                                                                                                .positiveColor(Color.BLACK)
+                                                                                                                .negativeColor(Color.BLACK)
+                                                                                                                .positiveText(POSITIVE_ANSWER)
+                                                                                                                .onPositive { _, _ ->  onPositiveClick }
 
     fun confirmationDialog(context: Context,title: String): MaterialDialog.Builder = MaterialDialog.Builder(context)
                                                                                         .title(title)
@@ -41,10 +41,10 @@ object dialogFactory {
 
     fun inputDialog(context: Context,
                     title: String,
-                    inputType: Int) = MaterialDialog.Builder(context)
-                                            .title(title)
-                                            .inputType(inputType)
+                    inputType: Int): MaterialDialog.Builder = MaterialDialog.Builder(context)
+                                                                .title(title)
+                                                                .inputType(inputType)
 
-    fun progressDialog(context: Context,title: String) = ProgressDialog.show(context, "dialog title", "dialog message", true)
+    fun progressDialog(context: Context,title: String): ProgressDialog = ProgressDialog.show(context, "dialog title", "dialog message", true)
 
 }

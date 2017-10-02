@@ -110,4 +110,5 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
     override fun setAddButton() = button_add_to_favorite.setImageResource(R.drawable.ic_favorite_border)
 
     override fun setRemoveButton() = button_add_to_favorite.setImageResource(R.drawable.ic_delete_cross)
+
 }

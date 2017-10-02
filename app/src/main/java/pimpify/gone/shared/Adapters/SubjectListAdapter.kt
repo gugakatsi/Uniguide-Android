@@ -18,7 +18,7 @@ import pimpify.gone.shared.utils.fontFactory
  */
 class SubjectListAdapter(val context: Context,
                          val subjects: Map<String,Subject>,
-                         val keys: ArrayList<String>) : BaseAdapter() {
+                         val keys: List<String>) : BaseAdapter() {
 
 
     override fun getView(position: Int, p1: View?, p2: ViewGroup?): View {
