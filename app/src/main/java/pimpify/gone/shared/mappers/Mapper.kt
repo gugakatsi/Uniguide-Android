@@ -98,6 +98,12 @@ object Mapper {
 
     )
 
+    /* TODO move this to string res .xml */
+    val titleMapper = hashMapOf<Int,String>(
+            R.id.nav_favorite to "ფავორიტები",
+            R.id.nav_subject_chooser to "არჩეული საგნები"
+    )
+
     /*
         methods to find logo or background image
         if there is no image or logo returns default stock photo,logo

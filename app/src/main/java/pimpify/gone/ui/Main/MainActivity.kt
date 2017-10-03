@@ -13,7 +13,9 @@ import android.view.MenuItem
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.app_bar_main.*
 import pimpify.gone.R
+import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.shared.utils.preferenceManager
+import pimpify.gone.shared.utils.toolbarUtils
 import pimpify.gone.ui.Favorite.Favorite
 import pimpify.gone.ui.SubjectChooser.SubjectChooser
 import pimpify.gone.ui.Base.BaseActivity
@@ -61,10 +63,12 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
         when(fragmentId) {
             R.id.nav_subject_chooser -> {
                 setFragment(SubjectChooser())
+                toolbarUtils.setupToolbarTitle(this,supportActionBar!!,fragmentId)
                 preferenceManager.saveKeyValue(fragmentId)
             }
             R.id.nav_favorite -> {
                 setFragment(Favorite())
+                toolbarUtils.setupToolbarTitle(this,supportActionBar!!,fragmentId)
                 preferenceManager.saveKeyValue(fragmentId)
             }
             R.id.nav_search_faculties -> {

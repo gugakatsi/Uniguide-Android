@@ -35,6 +35,7 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_subject_choose_result)
         toolbarUtils.setupToolbarTitle(this,supportActionBar!!)
+        supportActionBar!!.setDisplayHomeAsUpEnabled(true)
 
         getSubjects()
         setupPresenter()
