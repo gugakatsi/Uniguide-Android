@@ -28,9 +28,9 @@ object dialogFactory {
 
     fun errorDialog(context: Context,title: String,onPositiveClick: () -> Unit = {}): MaterialDialog.Builder = MaterialDialog.Builder(context)
                                                                                                                 .title(title)
-                                                                                                                .titleColor(Color.RED)
-                                                                                                                .positiveColor(Color.BLACK)
-                                                                                                                .negativeColor(Color.BLACK)
+                                                                                                                .titleColor(Color.BLACK)
+                                                                                                                .positiveColor(Color.rgb(33,200,255))
+                                                                                                                .negativeColor(Color.BLUE)
                                                                                                                 .positiveText(POSITIVE_ANSWER)
                                                                                                                 .onPositive { _, _ ->  onPositiveClick }
 
