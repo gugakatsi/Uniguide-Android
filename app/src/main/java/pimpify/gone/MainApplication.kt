@@ -31,9 +31,9 @@ class MainApplication : Application() {
     }
 
     fun initCalligraphy() {
-        CalligraphyConfig.initDefault(CalligraphyConfig.Builder()
-                .setDefaultFontPath("fonts/caps-head-dejavu.ttf")
-                .setFontAttrId(R.attr.fontPath)
-                .build())
+//        CalligraphyConfig.initDefault(CalligraphyConfig.Builder()
+//                .setDefaultFontPath("fonts/caps-head-dejavu.ttf")
+//                .setFontAttrId(R.attr.fontPath)
+//                .build())
     }
 }

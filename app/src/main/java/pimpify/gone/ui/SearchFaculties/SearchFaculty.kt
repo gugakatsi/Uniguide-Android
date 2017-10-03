@@ -84,7 +84,7 @@ class SearchFaculty : BaseActivity(R.id.container),SearchFacultyView {
     }
 
     override fun setFacultyFragment(id: String) {
-        setFragment(FacultyDetail_Fragment.newInstance(id))
+        setFragment(FacultyDetail_Fragment.newInstance(id,false))
     }
 
     /* TODO DRY THIS TOO */

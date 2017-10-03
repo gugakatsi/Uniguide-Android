@@ -15,7 +15,7 @@ class FacultyDetail : BaseActivity(R.id.item_detail_container),FacultyDetailActi
     companion object {
         private const val EXTRA_ID = "ID"
 
-        fun getStartIntent(context: Context, id: String)
+        fun getStartIntent(context: Context, id: String): Intent
                 = Intent(context, FacultyDetail::class.java).putExtra(EXTRA_ID, id)
 
     }

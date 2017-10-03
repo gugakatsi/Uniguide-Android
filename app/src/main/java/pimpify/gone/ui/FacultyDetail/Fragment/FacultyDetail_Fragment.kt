@@ -2,6 +2,7 @@ package pimpify.gone.ui.FacultyDetail.Fragment
 
 
 import android.app.Fragment
+import android.opengl.Visibility
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -31,14 +32,20 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
     private lateinit var facultyId: String
     private lateinit var currentFaculty: Faculty
 
+    /* determines whether fragment is launched from activity or not */
+    private var launchedFromActivity: Boolean = false
+
     /* */
     companion object {
         private const val ARGUMENT_ID = "ID"
+        private const val ARGUMENT_LAUNCHEDFROM = "LAUCNHED_FROM_ACTIVITY"
 
-        fun newInstance(id: String): Fragment {
+        /* TODO can be replaced with apply */
+        fun newInstance(id: String,launchedFromActivity: Boolean = true): Fragment {
             val facultyDetail_Fragment = FacultyDetail_Fragment()
             val args = Bundle()
             args.putString(ARGUMENT_ID, id)
+            args.putBoolean(ARGUMENT_LAUNCHEDFROM,launchedFromActivity)
             facultyDetail_Fragment.arguments = args
 
             return facultyDetail_Fragment
@@ -59,6 +66,8 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
         presenter.checkFavoriteButton(facultyId)
         displayFacultyInfo()
 
+        /* if it's launched from activity Toolbar should be displayed otherwise not */
+        toolbar.visibility = if(launchedFromActivity) View.VISIBLE else View.GONE
 
         /* TODO move this to activity */
         toolbar.setNavigationOnClickListener {  activity.onBackPressed() }
@@ -95,6 +104,7 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
     }
 
     override fun getBundleData() {
+        launchedFromActivity = arguments.getBoolean(ARGUMENT_LAUNCHEDFROM)
         facultyId = arguments.getString(ARGUMENT_ID)
         currentFaculty = presenter.getFaculty(facultyId)
     }

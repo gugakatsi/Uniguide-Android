@@ -24,11 +24,9 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         private const val EXTRA_SUBJECT = "Subject"
         private const val EXTRA_ADDITIONAL_SUBJECT = "additional_Subject"
 
-        fun getStartIntent(context: Context, subject: String, additionalSubject: String): Intent {
-            return Intent(context, SubjectChooseResult::class.java)
-                    .putExtra(EXTRA_SUBJECT, subject)
-                    .putExtra(EXTRA_ADDITIONAL_SUBJECT, additionalSubject)
-        }
+        fun getStartIntent(context: Context, subject: String, additionalSubject: String): Intent = Intent(context, SubjectChooseResult::class.java)
+                                                                                                        .putExtra(EXTRA_SUBJECT, subject)
+                                                                                                        .putExtra(EXTRA_ADDITIONAL_SUBJECT, additionalSubject)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
