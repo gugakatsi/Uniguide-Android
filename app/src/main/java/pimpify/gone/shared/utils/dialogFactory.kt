@@ -11,15 +11,15 @@ import com.afollestad.materialdialogs.MaterialDialog
  */
 object dialogFactory {
     /* TODO extract to R.string */
-    private val POSITIVE_ANSWER = "OK"
-    private val NEGATIVE_ANSWER = ""
-    private val CONFIRMATION_ANSWER = "კი"
-    private val REFUSING_ANSWER = "არა"
+    private const val POSITIVE_ANSWER = "OK"
+    private const val NEGATIVE_ANSWER = ""
+    private const val CONFIRMATION_ANSWER = "კი"
+    private const val REFUSING_ANSWER = "არა"
 
-    private val NETWORK_ERROR_TITLE = ""
-    private val TRY_AGAIN = ""
+    private const val NETWORK_ERROR_TITLE = ""
+    private const val TRY_AGAIN = ""
 
-    private val DELETE_TITLE = ""
+    private const val DELETE_TITLE = ""
 
     fun successDialog(context: Context,title: String): MaterialDialog.Builder =  MaterialDialog.Builder(context)
                                                                                     .title(title)

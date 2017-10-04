@@ -30,7 +30,7 @@ import pimpify.gone.data.Interactors.DatabaseInteractorImpl
  */
 class SearchFaculty : BaseActivity(R.id.container),SearchFacultyView {
 
-    lateinit var presenter: SearchFacultyPresenter
+    private lateinit var presenter: SearchFacultyPresenter
 
     companion object {
         fun getStartIntent(context: Context): Intent
