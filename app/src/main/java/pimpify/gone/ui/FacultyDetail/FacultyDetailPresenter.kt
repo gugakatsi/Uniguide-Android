@@ -20,10 +20,8 @@ class FacultyDetailPresenter(private val databaseInteractor: DatabaseInteractor)
 
     fun getFaculty(facultyId: String) = databaseInteractor.findFaculty(facultyId)
 
-    /* TODO  */
     fun getFacultySubjects(facultyId: String) = databaseInteractor.getAvailableSubjects(databaseInteractor.findFaculty(facultyId))
 
-    /* TODO */
     fun getFacultyKeys(items: Map<String, Subject>) = items.map { it.key }
 
     fun addOrRemoveFromFavorites(facultyId: String) = when (databaseInteractor.isFavorite(facultyId)) {

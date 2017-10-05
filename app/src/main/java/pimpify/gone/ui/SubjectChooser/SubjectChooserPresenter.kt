@@ -24,7 +24,7 @@ class SubjectChooserPresenter : BasePresenter<SubjectChooserView> {
         }
     }
 
-    fun validateSubjects(): Boolean {
+    private fun validateSubjects(): Boolean {
         if(view?.getSubject() == "აირჩიე საგანი") {
             view?.showError("აირჩიე მეოთხე საგანი")
             return false
