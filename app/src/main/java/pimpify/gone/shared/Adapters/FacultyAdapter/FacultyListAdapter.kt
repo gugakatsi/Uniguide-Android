@@ -45,6 +45,12 @@ class FacultyListAdapter(private val activity: Activity,
 
     override fun getItemCount(): Int = presenter.getFacultiesRowCount()
 
+    /* Filtering data with various filters , see FacultyAdapterPresenter.kt */
+    fun filterData() {
+        presenter.filterResults()
+        notifyDataSetChanged()
+    }
+
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView),FacultyAdapterView {
 
         /* TODO this is shit again i know */
@@ -69,6 +75,8 @@ class FacultyListAdapter(private val activity: Activity,
         }
 
         override fun launchFacultyDetailActivity(facultyId: String) = activity.startActivity(FacultyDetail.getStartIntent(activity,facultyId))
+
+        override fun notifyDataUpdate() = notifyDataSetChanged()
 
         init {
             itemView.text_university.typeface = fontFactory.dejavuBold(activity)

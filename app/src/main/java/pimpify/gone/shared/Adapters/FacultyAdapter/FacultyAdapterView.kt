@@ -17,4 +17,6 @@ interface FacultyAdapterView {
 
     fun launchFacultyDetailActivity(facultyId: String)
 
+    fun notifyDataUpdate()
+
 }

@@ -4,15 +4,19 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
+import kotlinx.android.synthetic.main.activity_subject_choose_result.*
 import kotlinx.android.synthetic.main.item_list.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
+import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.utils.toolbarUtils
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Filter.Filter
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
+import java.util.*
+import kotlin.collections.ArrayList
 
 class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
 
@@ -20,6 +24,8 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
 
     private lateinit var bundle_subject: String
     private lateinit var bundle_additionalSubject: String
+
+    private lateinit var facultyListAdapter: FacultyListAdapter
 
     companion object {
         private const val EXTRA_SUBJECT = "Subject"
@@ -39,6 +45,8 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         getSubjects()
         setupPresenter()
         setupRecyclerView()
+
+        button_filter.setOnClickListener { facultyListAdapter.filterData() }
     }
 
     override fun attachBaseContext(newBase: Context?) {
@@ -55,10 +63,12 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         presenter.bind(this)
     }
 
+    /* realm-s moutyan dedis muteli */
     private fun setupRecyclerView() {
-        val facultiesData = presenter.getFaculties(bundle_subject,bundle_additionalSubject)
-        val adapter = FacultyListAdapter(this,checkTabletOrPhone(), FacultyAdapterPresenter(facultiesData))
-        viewUtils.setupRecyclerView(this,adapter,recyclerview_faculties)
+        val facultiesData =
+                presenter.getFaculties(bundle_subject,bundle_additionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
+        facultyListAdapter = FacultyListAdapter(this,checkTabletOrPhone(), FacultyAdapterPresenter(facultiesData))
+        viewUtils.setupRecyclerView(this,facultyListAdapter,recyclerview_faculties)
     }
 
     private fun checkTabletOrPhone(): Boolean = item_detail_container != null

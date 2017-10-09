@@ -1,13 +1,12 @@
 package pimpify.gone.shared.Adapters.FacultyAdapter
 
-import io.realm.RealmResults
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.shared.mappers.Mapper
 
 /**
  * Created by zoolander on 10/10/17.
  */
-class FacultyAdapterPresenter(val faculties: RealmResults<Faculty>) {
+class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
     /* TODO this is fucked up :D */
     private lateinit var view: FacultyAdapterView
     private lateinit var currentFaculty: Faculty
@@ -22,6 +21,13 @@ class FacultyAdapterPresenter(val faculties: RealmResults<Faculty>) {
         view.setUniversityName(currentFaculty.Universiteti)
         view.setUniversityImage(Mapper.getBackgroundImage(currentFaculty.id()))
         //view.setUniversityLogo(Mapper.getLogo())
+    }
+
+    fun filterResults() {
+        val filteredData = faculties.filter { it.Adgilebi < 20 }
+        faculties.clear()
+        faculties.addAll(filteredData)
+        view.notifyDataUpdate()
     }
 
     fun getFacultiesRowCount() = faculties.size
