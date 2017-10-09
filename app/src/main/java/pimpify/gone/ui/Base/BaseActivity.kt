@@ -3,7 +3,6 @@ package pimpify.gone.ui.Base
 import android.app.Fragment
 import android.content.Context
 import android.os.Bundle
-import android.support.annotation.DrawableRes
 import android.support.v7.app.AppCompatActivity
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 

@@ -5,8 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import pimpify.gone.R
-import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 import pimpify.gone.ui.Base.BaseActivity
+import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 
 class FacultyDetail : BaseActivity(R.id.item_detail_container),FacultyDetailActivityView {
 

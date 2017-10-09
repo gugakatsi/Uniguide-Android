@@ -3,7 +3,6 @@ package pimpify.gone.shared.utils
 import android.app.ProgressDialog
 import android.content.Context
 import android.graphics.Color
-import android.text.InputType
 import com.afollestad.materialdialogs.MaterialDialog
 
 /**

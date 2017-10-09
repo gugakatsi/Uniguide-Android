@@ -2,17 +2,17 @@ package pimpify.gone.ui.SearchFaculties
 
 
 import android.app.Fragment
-import android.os.Bundle
-import android.view.*
-import pimpify.gone.R
-import pimpify.gone.shared.utils.dialogFactory
-import pimpify.gone.ui.Base.BaseActivity
-import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 import android.app.SearchManager
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import android.support.v7.widget.SearchView
+import android.view.Menu
+import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
+import pimpify.gone.shared.utils.dialogFactory
+import pimpify.gone.ui.Base.BaseActivity
+import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 
 
 /**

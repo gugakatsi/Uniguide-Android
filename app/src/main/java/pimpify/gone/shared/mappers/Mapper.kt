@@ -1,6 +1,5 @@
 package pimpify.gone.shared.mappers
 
-import android.support.annotation.DrawableRes
 import pimpify.gone.R
 
 /**

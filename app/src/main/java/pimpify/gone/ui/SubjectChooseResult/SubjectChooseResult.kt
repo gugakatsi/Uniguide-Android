@@ -15,8 +15,6 @@ import pimpify.gone.shared.utils.toolbarUtils
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Filter.Filter
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
-import java.util.*
-import kotlin.collections.ArrayList
 
 class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
 

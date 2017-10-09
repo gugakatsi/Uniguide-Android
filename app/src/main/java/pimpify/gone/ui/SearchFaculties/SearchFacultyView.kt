@@ -1,6 +1,5 @@
 package pimpify.gone.ui.SearchFaculties
 
-import android.app.Fragment
 import pimpify.gone.ui.Base.BaseView
 
 /**

@@ -4,7 +4,6 @@ import android.app.Application
 import com.squareup.leakcanary.LeakCanary
 import io.realm.Realm
 import pimpify.gone.data.DatabaseManager
-import uk.co.chrisjenx.calligraphy.CalligraphyConfig
 
 /**
  * Created by el on 5/7/17.

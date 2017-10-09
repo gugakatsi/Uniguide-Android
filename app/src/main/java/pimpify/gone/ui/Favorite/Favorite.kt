@@ -19,8 +19,6 @@ import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.utils.socialNet
 import pimpify.gone.shared.utils.viewUtils
-import java.util.*
-import kotlin.collections.ArrayList
 
 
 /**

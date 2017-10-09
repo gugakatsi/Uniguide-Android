@@ -2,12 +2,11 @@ package pimpify.gone.shared.Adapters.ScoreAdapter
 
 import android.content.Context
 import android.support.v7.widget.RecyclerView
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import pimpify.gone.data.Models.Score.Score
-import android.view.LayoutInflater
-import pimpify.gone.R
 import kotlinx.android.synthetic.main.item_score.view.*
+import pimpify.gone.R
 
 
 /**
