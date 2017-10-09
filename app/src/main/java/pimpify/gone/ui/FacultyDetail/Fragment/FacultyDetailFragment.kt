@@ -2,20 +2,17 @@ package pimpify.gone.ui.FacultyDetail.Fragment
 
 
 import android.app.Fragment
-import android.opengl.Visibility
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import kotlinx.android.synthetic.main.fragment_faculty_detail_.*
-import kotlinx.android.synthetic.main.fragment_faculty_detail_.view.*
 import kotlinx.android.synthetic.main.layout_faculty_details.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.shared.Adapters.SubjectListAdapter
 import pimpify.gone.shared.mappers.Mapper
-import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.ComparePoints.ComparePoints
 import pimpify.gone.ui.FacultyDetail.FacultyDetailPresenter
 import pimpify.gone.ui.FacultyDetail.FacultyDetailView
@@ -24,7 +21,7 @@ import pimpify.gone.ui.FacultyDetail.FacultyDetailView
 /**
  * slam shot
  */
-class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
+class FacultyDetailFragment : Fragment(),FacultyDetailView {
 
     private lateinit var presenter: FacultyDetailPresenter
 
@@ -42,13 +39,13 @@ class FacultyDetail_Fragment : Fragment(),FacultyDetailView {
 
         /* TODO can be replaced with apply */
         fun newInstance(id: String,launchedFromActivity: Boolean = true): Fragment {
-            val facultyDetail_Fragment = FacultyDetail_Fragment()
+            val facultyDetailFragment = FacultyDetailFragment()
             val args = Bundle()
             args.putString(ARGUMENT_ID, id)
             args.putBoolean(ARGUMENT_LAUNCHEDFROM,launchedFromActivity)
-            facultyDetail_Fragment.arguments = args
+            facultyDetailFragment.arguments = args
 
-            return facultyDetail_Fragment
+            return facultyDetailFragment
         }
     }
 

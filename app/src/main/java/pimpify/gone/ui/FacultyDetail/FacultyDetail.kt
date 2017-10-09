@@ -3,12 +3,10 @@ package pimpify.gone.ui.FacultyDetail
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
 import android.view.MenuItem
 import pimpify.gone.R
-import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetail_Fragment
+import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 import pimpify.gone.ui.Base.BaseActivity
-import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 
 class FacultyDetail : BaseActivity(R.id.item_detail_container),FacultyDetailActivityView {
 
@@ -25,7 +23,7 @@ class FacultyDetail : BaseActivity(R.id.item_detail_container),FacultyDetailActi
         setContentView(R.layout.activity_faculty_detail)
 
         setFragment(
-                FacultyDetail_Fragment
+                FacultyDetailFragment
                         .newInstance(intent.extras.getString(EXTRA_ID))
         )
     }

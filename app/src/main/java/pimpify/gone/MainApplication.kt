@@ -26,11 +26,11 @@ class MainApplication : Application() {
         initDi()
     }
 
-    fun initDi(){
+    private fun initDi(){
 
     }
 
-    fun initCalligraphy() {
+    private fun initCalligraphy() {
 //        CalligraphyConfig.initDefault(CalligraphyConfig.Builder()
 //                .setDefaultFontPath("fonts/caps-head-dejavu.ttf")
 //                .setFontAttrId(R.attr.fontPath)

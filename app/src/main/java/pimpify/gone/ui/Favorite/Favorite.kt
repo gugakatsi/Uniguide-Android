@@ -14,6 +14,7 @@ import android.view.ViewGroup
 import kotlinx.android.synthetic.main.fragment_favorite.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
+import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.utils.socialNet
 import pimpify.gone.shared.utils.viewUtils
@@ -56,7 +57,7 @@ class Favorite : Fragment(),FavoriteView {
     }
 
     override fun setupRecyclerView() {
-        val adapter = FacultyListAdapter(activity, presenter.getFavoriteFaculties(), false)
+        val adapter = FacultyListAdapter(activity,false, FacultyAdapterPresenter(presenter.getFavoriteFaculties()))
         viewUtils.setupRecyclerView(activity,adapter,recyclerview_favorite_faculties)
     }
 

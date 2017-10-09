@@ -7,6 +7,7 @@ import android.support.v7.app.AppCompatActivity
 import kotlinx.android.synthetic.main.item_list.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
+import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.utils.toolbarUtils
 import pimpify.gone.shared.utils.viewUtils
@@ -55,7 +56,8 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
     }
 
     private fun setupRecyclerView() {
-        val adapter = FacultyListAdapter(this, presenter.getFaculties(bundle_subject, bundle_additionalSubject), checkTabletOrPhone())
+        val facultiesData = presenter.getFaculties(bundle_subject,bundle_additionalSubject)
+        val adapter = FacultyListAdapter(this,checkTabletOrPhone(), FacultyAdapterPresenter(facultiesData))
         viewUtils.setupRecyclerView(this,adapter,recyclerview_faculties)
     }
 

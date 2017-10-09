@@ -1,0 +1,37 @@
+package pimpify.gone.shared.Adapters.FacultyAdapter
+
+import io.realm.RealmResults
+import pimpify.gone.data.Models.Faculty.Faculty
+import pimpify.gone.shared.mappers.Mapper
+
+/**
+ * Created by zoolander on 10/10/17.
+ */
+class FacultyAdapterPresenter(val faculties: RealmResults<Faculty>) {
+    /* TODO this is fucked up :D */
+    private lateinit var view: FacultyAdapterView
+    private lateinit var currentFaculty: Faculty
+
+    fun bind(view: FacultyAdapterView) {
+        this.view = view
+    }
+
+    fun onBindViewHolder(position: Int) {
+        currentFaculty = faculties[position]
+        view.setFacultyName(currentFaculty.Fakulteti)
+        view.setUniversityName(currentFaculty.Universiteti)
+        view.setUniversityImage(Mapper.getBackgroundImage(currentFaculty.id()))
+        //view.setUniversityLogo(Mapper.getLogo())
+    }
+
+    fun getFacultiesRowCount() = faculties.size
+
+    fun onFacultyCardClick(isTwoPane: Boolean) = when(isTwoPane) {
+        true -> view.addFacultyFragment(currentFaculty.Programa)
+        false -> view.launchFacultyDetailActivity(currentFaculty.Programa)
+    }
+
+    fun onFavoriteButtonClick() {
+
+    }
+}
