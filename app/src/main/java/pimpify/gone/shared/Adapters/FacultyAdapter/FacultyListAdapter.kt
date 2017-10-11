@@ -1,6 +1,8 @@
 package pimpify.gone.shared.Adapters.FacultyAdapter
 
 import android.app.Activity
+import android.support.design.widget.FloatingActionButton
+import android.support.v7.widget.CardView
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
@@ -20,7 +22,8 @@ class FacultyListAdapter(private val activity: Activity,
                          val presenter: FacultyAdapterPresenter)
     : RecyclerView.Adapter<FacultyListAdapter.ViewHolder>() {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ViewHolder(LayoutInflater.from(activity).inflate(R.layout.item_faculty, parent, false))
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int)
+            = ViewHolder(LayoutInflater.from(activity).inflate(R.layout.item_faculty, parent, false))
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         presenter.bind(holder)
@@ -37,6 +40,8 @@ class FacultyListAdapter(private val activity: Activity,
 
     override fun getItemCount(): Int = presenter.getFacultiesRowCount()
 
+    fun getCurrentData() = presenter.getCurrentData()
+
     /* Filtering data with various filters , see FacultyAdapterPresenter.kt */
     fun filterData() {
         presenter.filterResults()
@@ -46,8 +51,8 @@ class FacultyListAdapter(private val activity: Activity,
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView),FacultyAdapterView {
 
         /* TODO this is shit again i know */
-        val buttonFavorite = itemView.button_add_to_favorite
-        val facultyCard = itemView.card_view
+        val buttonFavorite: FloatingActionButton = itemView.button_add_to_favorite
+        val facultyCard: CardView = itemView.card_view
 
         /* implemeting view members*/
 
@@ -66,7 +71,8 @@ class FacultyListAdapter(private val activity: Activity,
                     .commit()
         }
 
-        override fun launchFacultyDetailActivity(facultyId: String) = activity.startActivity(FacultyDetail.getStartIntent(activity,facultyId))
+        override fun launchFacultyDetailActivity(facultyId: String)
+                = activity.startActivity(FacultyDetail.getStartIntent(activity,facultyId))
 
         override fun notifyDataUpdate() = notifyDataSetChanged()
 

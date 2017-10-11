@@ -32,6 +32,8 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
 
     fun getFacultiesRowCount() = faculties.size
 
+    fun getCurrentData() = faculties
+
     fun onFacultyCardClick(isTwoPane: Boolean) = when(isTwoPane) {
         true -> view.addFacultyFragment(currentFaculty.Programa)
         false -> view.launchFacultyDetailActivity(currentFaculty.Programa)

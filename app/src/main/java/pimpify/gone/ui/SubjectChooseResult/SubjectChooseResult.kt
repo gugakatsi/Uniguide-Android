@@ -3,6 +3,8 @@ package pimpify.gone.ui.SubjectChooseResult
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Parcelable
+import android.os.PersistableBundle
 import android.support.v7.app.AppCompatActivity
 import kotlinx.android.synthetic.main.activity_subject_choose_result.*
 import kotlinx.android.synthetic.main.item_list.*
@@ -24,6 +26,7 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
     private lateinit var bundle_additionalSubject: String
 
     private lateinit var facultyListAdapter: FacultyListAdapter
+    private var facultiesData: ArrayList<Faculty> ? = null
 
     companion object {
         private const val EXTRA_SUBJECT = "Subject"
@@ -34,6 +37,34 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
                                                                                                         .putExtra(EXTRA_ADDITIONAL_SUBJECT, additionalSubject)
     }
 
+    /*
+        Boilerplate to save state of recyclerview alongside with data
+        in case of android config changes
+     */
+
+    private val LIST_STATE_KEY = "LIST_STATE_KEY"
+    private val LIST_DATA_KEY = "LIST_DATA_KEY"
+    private var listState: Parcelable ? = null
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        listState = recyclerview_faculties.layoutManager.onSaveInstanceState()
+        outState.putParcelable(LIST_STATE_KEY,listState)
+        outState.putParcelableArrayList(LIST_DATA_KEY,facultyListAdapter.getCurrentData())
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle?) {
+        super.onRestoreInstanceState(savedInstanceState)
+        listState = savedInstanceState?.getParcelable(LIST_STATE_KEY)
+        facultiesData = savedInstanceState?.getParcelableArrayList(LIST_DATA_KEY)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if(listState != null)
+            recyclerview_faculties.layoutManager.onRestoreInstanceState(listState)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_subject_choose_result)
@@ -42,13 +73,13 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
 
         getSubjects()
         setupPresenter()
-        setupRecyclerView()
+        setupRecyclerView(savedInstanceState)
 
         button_filter.setOnClickListener { facultyListAdapter.filterData() }
     }
 
     override fun attachBaseContext(newBase: Context?) {
-        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
+        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase))
     }
 
     override fun onDestroy() {
@@ -62,10 +93,13 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
     }
 
     /* realm-s moutyan dedis muteli */
-    private fun setupRecyclerView() {
-        val facultiesData =
-                presenter.getFaculties(bundle_subject,bundle_additionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
-        facultyListAdapter = FacultyListAdapter(this,checkTabletOrPhone(), FacultyAdapterPresenter(facultiesData))
+    private fun setupRecyclerView(savedInstanceState: Bundle?) {
+        facultiesData = when(savedInstanceState) {
+            null -> presenter.getFaculties(bundle_subject, bundle_additionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
+            else -> savedInstanceState.getParcelableArrayList(LIST_DATA_KEY)
+        }
+
+        facultyListAdapter = FacultyListAdapter(this,checkTabletOrPhone(), FacultyAdapterPresenter(facultiesData!!))
         viewUtils.setupRecyclerView(this,facultyListAdapter,recyclerview_faculties)
     }
 
@@ -73,12 +107,10 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
 
     override fun getSubjects() {
         val bundle = intent.extras
-        if (bundle.getString(EXTRA_SUBJECT) != null) {
+        bundle.getString(EXTRA_SUBJECT)?.run {
             bundle_subject = bundle.getString(EXTRA_SUBJECT)
             bundle_additionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
         }
     }
-
-    override fun startFilterActivity() = startActivity(Intent(this,Filter::class.java))
 
 }

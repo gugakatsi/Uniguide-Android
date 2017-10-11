@@ -1,5 +1,7 @@
 package pimpify.gone.data.Models.Faculty
 
+import android.os.Parcel
+import android.os.Parcelable
 import io.realm.RealmObject
 import io.realm.annotations.RealmClass
 
@@ -7,7 +9,7 @@ import io.realm.annotations.RealmClass
  * Created by el on 5/7/17.
  */
 @RealmClass
-open class Faculty :RealmObject() {
+open class Faculty() :RealmObject(), Parcelable{
     open var isFavorite: Boolean = false
     open var Adgilebi: Int = 0
     open var Gadasaxadi: Int = 0
@@ -33,6 +35,40 @@ open class Faculty :RealmObject() {
     open var Xelovneba: Subject = Subject()
     open var SemoqmedebitiTuri: Subject = Subject()
 
+    constructor(parcel: Parcel) : this() {
+        isFavorite = parcel.readByte() != 0.toByte()
+        Adgilebi = parcel.readInt()
+        Gadasaxadi = parcel.readInt()
+        Kreditebi = parcel.readInt()
+        Akreditebuli = parcel.readByte() != 0.toByte()
+        Dafinanseba = parcel.readByte() != 0.toByte()
+        Programa = parcel.readString()
+        Fakulteti = parcel.readString()
+        Kvalifikacia = parcel.readString()
+        Swavlebis_ena = parcel.readString()
+        Universiteti = parcel.readString()
+    }
+
     fun id(): String = Programa.substring(0,3)
-    fun displayTitle(): String = ""
+
+    override fun writeToParcel(parcel: Parcel, flags: Int) {
+        parcel.writeByte(if (isFavorite) 1 else 0)
+        parcel.writeInt(Adgilebi)
+        parcel.writeInt(Gadasaxadi)
+        parcel.writeInt(Kreditebi)
+        parcel.writeByte(if (Akreditebuli) 1 else 0)
+        parcel.writeByte(if (Dafinanseba) 1 else 0)
+        parcel.writeString(Programa)
+        parcel.writeString(Fakulteti)
+        parcel.writeString(Kvalifikacia)
+        parcel.writeString(Swavlebis_ena)
+        parcel.writeString(Universiteti)
+    }
+
+    override fun describeContents(): Int = 0
+
+    companion object CREATOR : Parcelable.Creator<Faculty> {
+        override fun createFromParcel(parcel: Parcel): Faculty = Faculty(parcel)
+        override fun newArray(size: Int): Array<Faculty?> = arrayOfNulls(size)
+    }
 }
