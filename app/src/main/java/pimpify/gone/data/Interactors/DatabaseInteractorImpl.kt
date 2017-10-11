@@ -7,7 +7,7 @@ import pimpify.gone.shared.mappers.Mapper
 
 
 /**
- * Created by el on 5/7/17.
+ * Realm Database Interactor  - class for interacting with (realm) database
  */
 class DatabaseInteractorImpl : DatabaseInteractor {
     override fun findFaculty(id: String): Faculty = Realm.getDefaultInstance()

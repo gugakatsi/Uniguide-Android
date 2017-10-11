@@ -4,12 +4,9 @@ import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 
 /**
- * Created by el on 7/25/17.
  * class to interact with Firebase Database
- *
- * HANDLING CALLBACKS WITH HIGH ORDER FUNCTIONS:
- *
- *
+ * We're handling async callbacks with high order functions
+ * instead of sending callback back from fb , we're sending high order function
  */
 interface FirebaseInteractor {
 

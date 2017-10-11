@@ -5,11 +5,8 @@ import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 
-/**
- * Created by el on 7/25/17.
- *
- * CHECK FirebaseInteractor.kt interface for more desciption
- *
+/*
+ * CHECK FirebaseInteractor.kt interface for more description
  */
 class FirebaseInteractorImpl : FirebaseInteractor {
 

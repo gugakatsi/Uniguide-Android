@@ -19,6 +19,9 @@ import pimpify.gone.ui.Filter.Filter
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 
 class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
+    // Key-s for saving data while configure changes or whateretete
+    private val LIST_STATE_KEY = "LIST_STATE_KEY"
+    private val LIST_DATA_KEY = "LIST_DATA_KEY"
 
     private lateinit var presenter: SubjectChooseResultPresenter
 
@@ -28,23 +31,26 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
     private lateinit var facultyListAdapter: FacultyListAdapter
     private var facultiesData: ArrayList<Faculty> ? = null
 
+    // var to save state of recyclerview ( scroll position )
+    private var listState: Parcelable ? = null
+
     companion object {
         private const val EXTRA_SUBJECT = "Subject"
         private const val EXTRA_ADDITIONAL_SUBJECT = "additional_Subject"
 
+        /**
+            @param subject - მეოთხე სავალდებულო საგანი
+            @param additionalSubject - მეხუთე საგანი , არასავალდებულო
+        */
         fun getStartIntent(context: Context, subject: String, additionalSubject: String): Intent = Intent(context, SubjectChooseResult::class.java)
                                                                                                         .putExtra(EXTRA_SUBJECT, subject)
                                                                                                         .putExtra(EXTRA_ADDITIONAL_SUBJECT, additionalSubject)
     }
 
     /*
-        Boilerplate to save state of recyclerview alongside with data
-        in case of android config changes
+        Boilerplate to save state of recyclerview alongside with data in case of android config changes
+        მაგ: ორიენტაციის ცვლილების დროს თავიდან არ წამოიღოს ბაზიდან დატა და ასევე შეინარჩუნოს სკროლ პოზიცია
      */
-
-    private val LIST_STATE_KEY = "LIST_STATE_KEY"
-    private val LIST_DATA_KEY = "LIST_DATA_KEY"
-    private var listState: Parcelable ? = null
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)

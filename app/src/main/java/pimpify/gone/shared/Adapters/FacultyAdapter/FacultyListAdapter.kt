@@ -67,8 +67,8 @@ class FacultyListAdapter(private val activity: Activity,
 
         override fun addFacultyFragment(facultyId: String) {
             activity.fragmentManager.beginTransaction()
-                    .replace(R.id.item_detail_container,FacultyDetailFragment.newInstance(facultyId))
-                    .commit()
+                                    .replace(R.id.item_detail_container,FacultyDetailFragment.newInstance(facultyId))
+                                    .commit()
         }
 
         override fun launchFacultyDetailActivity(facultyId: String)

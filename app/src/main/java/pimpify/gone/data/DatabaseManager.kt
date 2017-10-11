@@ -8,8 +8,9 @@ import pimpify.gone.data.Models.Faculty.Faculty
 import java.io.IOException
 
 
-/**
- * Created by el on 5/7/17.
+/*
+ * DB manager class - creates initiates realm database first time
+ * checks if there is already populated db , if not populates from local json file
  */
 class DatabaseManager(private val context: Context) {
 
