@@ -86,7 +86,7 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         setupPresenter()
         setupRecyclerView(savedInstanceState)
 
-        button_filter.setOnClickListener { BottomSheetBehavior.from(sheet_filter).state = BottomSheetBehavior.STATE_EXPANDED }
+        button_filter.setOnClickListener { BottomSheetBehavior.from(bottom_sheet).state = BottomSheetBehavior.STATE_EXPANDED }
     }
 
     override fun attachBaseContext(newBase: Context?) {
