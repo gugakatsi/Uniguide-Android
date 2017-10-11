@@ -5,9 +5,11 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
 import android.os.PersistableBundle
+import android.support.design.widget.BottomSheetBehavior
 import android.support.v7.app.AppCompatActivity
 import kotlinx.android.synthetic.main.activity_subject_choose_result.*
 import kotlinx.android.synthetic.main.item_list.*
+import kotlinx.android.synthetic.main.layout_filter_sheet.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
@@ -19,19 +21,22 @@ import pimpify.gone.ui.Filter.Filter
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 
 class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
-    // Key-s for saving data while configure changes or whateretete
+    /* Key-s for saving data while configure changes or whateretete */
     private val LIST_STATE_KEY = "LIST_STATE_KEY"
     private val LIST_DATA_KEY = "LIST_DATA_KEY"
 
     private lateinit var presenter: SubjectChooseResultPresenter
 
+    /* vars to store extracted data from bundle */
     private lateinit var bundle_subject: String
     private lateinit var bundle_additionalSubject: String
 
+    /* having instance of recyclerview componenets ,
+       adapter - for getting current data ,
+       arraylist for persisting during orientation change etc. */
     private lateinit var facultyListAdapter: FacultyListAdapter
     private var facultiesData: ArrayList<Faculty> ? = null
-
-    // var to save state of recyclerview ( scroll position )
+    /* var to save state of recyclerview ( scroll position ) */
     private var listState: Parcelable ? = null
 
     companion object {
@@ -81,7 +86,7 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         setupPresenter()
         setupRecyclerView(savedInstanceState)
 
-        button_filter.setOnClickListener { facultyListAdapter.filterData() }
+        button_filter.setOnClickListener { BottomSheetBehavior.from(sheet_filter).state = BottomSheetBehavior.STATE_EXPANDED }
     }
 
     override fun attachBaseContext(newBase: Context?) {
