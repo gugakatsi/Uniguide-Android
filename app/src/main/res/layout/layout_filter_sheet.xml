@@ -1,59 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/sheet_filter"
-    android:orientation="vertical"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bottom_sheet"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_gravity="bottom"
-    android:background="@color/aqua_blue"
-    android:clickable="true"
-    android:focusable="true"
-    android:focusableInTouchMode="true">
+    android:layout_height="300dp"
+    android:background="#00B7F2"
+    android:orientation="vertical"
+    app:behavior_hideable="true"
+    app:behavior_peekHeight="0dp"
+    app:layout_behavior="android.support.design.widget.BottomSheetBehavior">
 
-    <LinearLayout
-        android:orientation="horizontal"
+    <TextView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp">
+        android:layout_height="50dp"
+        android:gravity="center"
+        android:text="ფილტრი"
+        android:textColor="@android:color/white" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="3dp"
+        android:background="#fff" />
+
+    <!-- -->
+    <LinearLayout
+        style="@style/filter_linear_layout">
 
         <TextView
-            android:textSize="15sp"
-            android:text="სწავლების ენა"
+            style="@style/filter_textview"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_marginTop="10dp"
+            android:text="სწავლების ენა"/>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
         <Spinner
+            style="@style/filter_textview"
+            android:id="@+id/spinner_teaching_lang"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
-
+            android:layout_marginTop="10dp"/>
     </LinearLayout>
 
-    <LinearLayout
-        android:orientation="horizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp">
-
+    <!-- -->
+    <LinearLayout style="@style/filter_linear_layout">
         <TextView
-            android:textSize="15sp"
-            android:text="მდებარეობა"
+            style="@style/filter_textview"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:text="ადგილმდებარეობა"/>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
         <Spinner
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
-
+            style="@style/filter_textview"
+            android:id="@+id/spinner_location"
+            android:layout_width="wrap_content" />
     </LinearLayout>
 
-    <AutoCompleteTextView
-        android:textSize="15sp"
-        android:layout_margin="10dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+    <!-- -->
+    <LinearLayout style="@style/filter_linear_layout">
+        <TextView
+            style="@style/filter_textview"
+            android:layout_width="wrap_content"
+            android:text="უნივერსიტეტი"/>
 
-    <Button
-        android:text="ფილტრის გაუქმება"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <AutoCompleteTextView
+            style="@style/filter_autocomplete"
+            android:id="@+id/textview_university" />
+    </LinearLayout>
+
+    <!-- -->
+    <LinearLayout style="@style/filter_linear_layout">
+        <TextView
+            style="@style/filter_textview"
+            android:layout_width="wrap_content"
+            android:text="მაქს. გადასახადი"/>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <AutoCompleteTextView
+            style="@style/filter_autocomplete"
+            android:id="@+id/textview_price" />
+    </LinearLayout>
+
+    <!-- -->
+    <LinearLayout style="@style/filter_linear_layout">
+        <TextView
+            style="@style/filter_textview"
+            android:layout_width="wrap_content"
+            android:text="მინ. ადგილები"/>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <android.support.v7.widget.AppCompatAutoCompleteTextView
+            android:id="@+id/textview_space"
+            style="@style/filter_autocomplete" />
+    </LinearLayout>
 </LinearLayout>
