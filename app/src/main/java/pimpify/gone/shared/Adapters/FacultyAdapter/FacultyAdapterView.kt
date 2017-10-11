@@ -1,22 +1,14 @@
 package pimpify.gone.shared.Adapters.FacultyAdapter
 
+import pimpify.gone.data.Models.Faculty.Faculty
+
 /**
- * Created by zoolander on 10/10/17.
+ * Created by zoolander on 10/12/17.
  */
 interface FacultyAdapterView {
 
-    fun setFacultyName(facultyName: String)
+    fun filterData()
 
-    fun setUniversityName(universityName: String)
-
-    fun setUniversityImage(universityImage: Int)
-
-    fun setUniversityLogo(universityLogo: Int)
-
-    fun addFacultyFragment(facultyId: String)
-
-    fun launchFacultyDetailActivity(facultyId: String)
-
-    fun notifyDataUpdate()
+    fun getCurrentData(): ArrayList<Faculty>
 
 }

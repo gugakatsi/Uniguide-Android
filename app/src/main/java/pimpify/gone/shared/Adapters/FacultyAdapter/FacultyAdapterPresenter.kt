@@ -8,10 +8,10 @@ import pimpify.gone.shared.mappers.Mapper
  */
 class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
     /* TODO this is fucked up :D */
-    private lateinit var view: FacultyAdapterView
+    private lateinit var view: FacultyAdapterHolderView
     private lateinit var currentFaculty: Faculty
 
-    fun bind(view: FacultyAdapterView) {
+    fun bind(view: FacultyAdapterHolderView) {
         this.view = view
     }
 

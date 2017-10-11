@@ -20,7 +20,7 @@ import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 class FacultyListAdapter(private val activity: Activity,
                          val isTwoPane: Boolean,
                          val presenter: FacultyAdapterPresenter)
-    : RecyclerView.Adapter<FacultyListAdapter.ViewHolder>() {
+    : RecyclerView.Adapter<FacultyListAdapter.ViewHolder>() ,FacultyAdapterView {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int)
             = ViewHolder(LayoutInflater.from(activity).inflate(R.layout.item_faculty, parent, false))
@@ -40,22 +40,22 @@ class FacultyListAdapter(private val activity: Activity,
 
     override fun getItemCount(): Int = presenter.getFacultiesRowCount()
 
-    fun getCurrentData() = presenter.getCurrentData()
+    /* returns current data in recyclerview ( e.x after fitlering it ) */
+    override fun getCurrentData() = presenter.getCurrentData()
 
     /* Filtering data with various filters , see FacultyAdapterPresenter.kt */
-    fun filterData() {
+    override fun filterData() {
         presenter.filterResults()
         notifyDataSetChanged()
     }
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView),FacultyAdapterView {
+    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView), FacultyAdapterHolderView {
 
         /* TODO this is shit again i know */
         val buttonFavorite: FloatingActionButton = itemView.button_add_to_favorite
         val facultyCard: CardView = itemView.card_view
 
-        /* implemeting view members*/
-
+        /* implemeting view members */
         override fun setFacultyName(facultyName: String) = itemView.text_faculty.setText(facultyName)
 
         override fun setUniversityName(universityName: String) = itemView.text_university.setText(universityName)
