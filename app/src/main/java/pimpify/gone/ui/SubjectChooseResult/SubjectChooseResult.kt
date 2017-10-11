@@ -109,8 +109,14 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         viewUtils.setupRecyclerView(this,facultyListAdapter,recyclerview_faculties)
     }
 
+    /*
+     checks if user's device is tablet or mobile
+    */
     private fun checkTabletOrPhone(): Boolean = item_detail_container != null
 
+    /*
+        gets bundle data from another activity ( subject ,additionalSubject )
+     */
     override fun getSubjects() {
         val bundle = intent.extras
         bundle.getString(EXTRA_SUBJECT)?.run {

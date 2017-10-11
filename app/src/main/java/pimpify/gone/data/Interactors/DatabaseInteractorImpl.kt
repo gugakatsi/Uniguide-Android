@@ -11,15 +11,15 @@ import pimpify.gone.shared.mappers.Mapper
  */
 class DatabaseInteractorImpl : DatabaseInteractor {
     override fun findFaculty(id: String): Faculty = Realm.getDefaultInstance()
-                                                      .where(Faculty::class.java)
-                                                      .equalTo("Programa", id)
-                                                      .findFirst()
+                                                          .where(Faculty::class.java)
+                                                          .equalTo("Programa", id)
+                                                          .findFirst()
 
 
     override fun findFavoriteFaculties(): RealmResults<Faculty> = Realm.getDefaultInstance()
-                                                                    .where(Faculty::class.java)
-                                                                    .equalTo("isFavorite", true)
-                                                                    .findAll()
+                                                                        .where(Faculty::class.java)
+                                                                        .equalTo("isFavorite", true)
+                                                                        .findAll()
 
     override fun findFacultiesBySubjects(subject: String, subject5: String): RealmResults<Faculty> {
         val subjectColumn = Mapper.SubjectMapper.get(subject)
@@ -68,14 +68,14 @@ class DatabaseInteractorImpl : DatabaseInteractor {
     }
 
     override fun isFavorite(id: String): Boolean = Realm.getDefaultInstance()
-                                                    .where(Faculty::class.java)
-                                                    .equalTo("Programa",id)
-                                                    .equalTo("isFavorite",true)
-                                                    .count() > 0
+                                                        .where(Faculty::class.java)
+                                                        .equalTo("Programa",id)
+                                                        .equalTo("isFavorite",true)
+                                                        .count() > 0
 
 
     override fun isFacultyInDb(id: String): Boolean =  Realm.getDefaultInstance()
-                                                        .where(Faculty::class.java)
-                                                        .equalTo("Programa", id)
-                                                        .count() > 0
+                                                            .where(Faculty::class.java)
+                                                            .equalTo("Programa", id)
+                                                            .count() > 0
 }
