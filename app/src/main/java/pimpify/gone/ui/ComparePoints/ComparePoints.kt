@@ -7,9 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.widget.LinearLayoutManager
-import android.util.Log
 import kotlinx.android.synthetic.main.activity_compare_points.*
-
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.FirebaseInteractorImpl
 import pimpify.gone.data.Models.Score.Score
@@ -78,7 +76,7 @@ class ComparePoints : BaseActivity(R.id.container),ComparePointsView {
         dialogFactory.confirmationDialog(this,error)
                 .positiveText("კიდევ სცადეთ")
                 .negativeText("გამოსვლა")
-                .onPositive { _,_ ->  fetchScores() }
+                .onPositive { _,_ -> fetchScores() }
                 .onNegative { _,_ -> finish()  }
                 .show()
     }

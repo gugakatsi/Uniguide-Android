@@ -3,45 +3,86 @@ package pimpify.gone.ui.SubjectChooseResult
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
+import android.os.Parcelable
+import android.support.design.widget.BottomSheetBehavior
+import kotlinx.android.synthetic.main.activity_subject_choose_result.*
 import kotlinx.android.synthetic.main.item_list.*
+import kotlinx.android.synthetic.main.layout_filter_sheet.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
+import pimpify.gone.data.Models.Faculty.Faculty
+import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
-import pimpify.gone.shared.utils.toolbarUtils
 import pimpify.gone.shared.utils.viewUtils
-import pimpify.gone.ui.Filter.Filter
-import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
+import pimpify.gone.ui.Base.BaseActivity
 
-class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
+class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
+    /* Key-s for saving data while configure changes or whateretete */
+    private val LIST_STATE_KEY = "LIST_STATE_KEY"
+    private val LIST_DATA_KEY = "LIST_DATA_KEY"
 
     private lateinit var presenter: SubjectChooseResultPresenter
 
+    /* vars to store extracted data from bundle */
     private lateinit var bundle_subject: String
     private lateinit var bundle_additionalSubject: String
+
+    /* having instance of recyclerview componenets ,
+       adapter - for getting current data ,
+       arraylist for persisting during orientation change etc. */
+    private lateinit var facultyListAdapter: FacultyListAdapter
+    private var facultiesData: ArrayList<Faculty> ? = null
+    /* var to save state of recyclerview ( scroll position ) */
+    private var listState: Parcelable ? = null
 
     companion object {
         private const val EXTRA_SUBJECT = "Subject"
         private const val EXTRA_ADDITIONAL_SUBJECT = "additional_Subject"
 
+        /**
+            @param subject - მეოთხე სავალდებულო საგანი
+            @param additionalSubject - მეხუთე საგანი , არასავალდებულო
+        */
         fun getStartIntent(context: Context, subject: String, additionalSubject: String): Intent = Intent(context, SubjectChooseResult::class.java)
                                                                                                         .putExtra(EXTRA_SUBJECT, subject)
                                                                                                         .putExtra(EXTRA_ADDITIONAL_SUBJECT, additionalSubject)
     }
 
+    /*
+        Boilerplate to save state of recyclerview alongside with data in case of android config changes
+        მაგ: ორიენტაციის ცვლილების დროს თავიდან არ წამოიღოს ბაზიდან დატა და ასევე შეინარჩუნოს სკროლ პოზიცია
+     */
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        listState = recyclerview_faculties.layoutManager.onSaveInstanceState()
+        outState.putParcelable(LIST_STATE_KEY,listState)
+        outState.putParcelableArrayList(LIST_DATA_KEY,facultyListAdapter.getCurrentData())
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle?) {
+        super.onRestoreInstanceState(savedInstanceState)
+        listState = savedInstanceState?.getParcelable(LIST_STATE_KEY)
+        facultiesData = savedInstanceState?.getParcelableArrayList(LIST_DATA_KEY)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if(listState != null)
+            recyclerview_faculties.layoutManager.onRestoreInstanceState(listState)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_subject_choose_result)
-        toolbarUtils.setupToolbarTitle(this,supportActionBar!!)
+        supportActionBar!!.setCustomTitle()
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
 
         getSubjects()
         setupPresenter()
-        setupRecyclerView()
-    }
+        setupRecyclerView(savedInstanceState)
 
-    override fun attachBaseContext(newBase: Context?) {
-        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
+        button_filter.setOnClickListener { BottomSheetBehavior.from(bottom_sheet).state = BottomSheetBehavior.STATE_EXPANDED }
     }
 
     override fun onDestroy() {
@@ -54,21 +95,31 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         presenter.bind(this)
     }
 
-    private fun setupRecyclerView() {
-        val adapter = FacultyListAdapter(this, presenter.getFaculties(bundle_subject, bundle_additionalSubject), checkTabletOrPhone())
-        viewUtils.setupRecyclerView(this,adapter,recyclerview_faculties)
+    /* realm-s moutyan dedis muteli */
+    private fun setupRecyclerView(savedInstanceState: Bundle?) {
+        facultiesData = when(savedInstanceState) {
+            null -> presenter.getFaculties(bundle_subject, bundle_additionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
+            else -> savedInstanceState.getParcelableArrayList(LIST_DATA_KEY)
+        }
+
+        facultyListAdapter = FacultyListAdapter(this,checkTabletOrPhone(), FacultyAdapterPresenter(facultiesData!!))
+        viewUtils.setupRecyclerView(this,facultyListAdapter,recyclerview_faculties)
     }
 
+    /*
+     checks if user's device is tablet or mobile
+    */
     private fun checkTabletOrPhone(): Boolean = item_detail_container != null
 
+    /*
+        gets bundle data from another activity ( subject ,additionalSubject )
+     */
     override fun getSubjects() {
         val bundle = intent.extras
-        if (bundle.getString(EXTRA_SUBJECT) != null) {
+        bundle.getString(EXTRA_SUBJECT)?.run {
             bundle_subject = bundle.getString(EXTRA_SUBJECT)
             bundle_additionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
         }
     }
-
-    override fun startFilterActivity() = startActivity(Intent(this,Filter::class.java))
 
 }

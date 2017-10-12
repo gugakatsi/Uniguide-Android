@@ -7,60 +7,78 @@ import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
-import io.realm.RealmRecyclerViewAdapter
-import io.realm.RealmResults
+import kotlinx.android.synthetic.main.item_faculty.view.*
 import pimpify.gone.R
-import pimpify.gone.data.Models.Faculty.Faculty
-import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.shared.utils.fontFactory
 import pimpify.gone.ui.FacultyDetail.FacultyDetail
-import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetail_Fragment
+import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 
 
 /**
  * Created by el on 5/9/17.
  */
-class FacultyListAdapter(private val activity: Activity, items: RealmResults<Faculty>,private val isTwoPane: Boolean)
-    : RealmRecyclerViewAdapter<Faculty, FacultyListAdapter.ViewHolder>(activity, items, true) {
+class FacultyListAdapter(private val activity: Activity,
+                         private val isTwoPane: Boolean,
+                         private val presenter: FacultyAdapterPresenter)
+    : RecyclerView.Adapter<FacultyListAdapter.ViewHolder>() ,FacultyAdapterView {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ViewHolder(LayoutInflater.from(context).inflate(R.layout.item_faculty, parent, false))
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int)
+            = ViewHolder(LayoutInflater.from(activity).inflate(R.layout.item_faculty, parent, false))
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val currentFaculty = data!![position]
-        holder.text_faculty.text = currentFaculty.Fakulteti
-        holder.text_university.text = currentFaculty.Universiteti
-        //holder.image_university_logo.setImageResource(Mapper.LogoMapper.get("001")!!)
-        holder.image_university.setImageResource(Mapper.getBackgroundImage(currentFaculty.id()))
+        presenter.bind(holder)
+        presenter.onBindViewHolder(position)
 
-        holder.card.setOnClickListener {
-            if (isTwoPane) {
-                activity.fragmentManager.beginTransaction()
-                        .replace(R.id.item_detail_container,FacultyDetail_Fragment.newInstance(currentFaculty.Programa))
-                        .commit()
-            } else {
-                activity.startActivity(FacultyDetail.getStartIntent(activity,currentFaculty.Programa))
-            }
+        holder.facultyCard.setOnClickListener {
+           presenter.onFacultyCardClick(isTwoPane)
         }
 
-        holder.button_favorite.setOnClickListener {
-            // shared logic xD
+        holder.buttonFavorite.setOnClickListener {
+            presenter.onFavoriteButtonClick()
         }
     }
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val card = itemView.findViewById(R.id.card_view) as CardView
-        val button_favorite = itemView.findViewById(R.id.button_add_to_favorite) as FloatingActionButton
+    override fun getItemCount(): Int = presenter.getFacultiesRowCount()
 
-        val image_university = itemView.findViewById(R.id.image_university) as ImageView
-        val text_university = itemView.findViewById(R.id.text_university) as TextView
-        val image_university_logo = itemView.findViewById(R.id.image_university_logo) as ImageView
-        val text_faculty = itemView.findViewById(R.id.text_faculty) as TextView
+    /* returns current data in recyclerview ( e.x after fitlering it ) */
+    override fun getCurrentData() = presenter.getCurrentData()
+
+    /* Filtering data with various filters , see FacultyAdapterPresenter.kt */
+    override fun filterData() {
+        presenter.filterResults()
+        notifyDataSetChanged()
+    }
+
+    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView), FacultyAdapterHolderView {
+
+        /* TODO this is shit again i know */
+        val buttonFavorite: FloatingActionButton = itemView.button_add_to_favorite
+        val facultyCard: CardView = itemView.card_view
+
+        /* implemeting view members */
+        override fun setFacultyName(facultyName: String) = itemView.text_faculty.setText(facultyName)
+
+        override fun setUniversityName(universityName: String) = itemView.text_university.setText(universityName)
+
+        override fun setUniversityImage(universityImage: Int) = itemView.image_university.setImageResource(universityImage)
+
+        override fun setUniversityLogo(universityLogo: Int) = itemView.image_university_logo.setImageResource(universityLogo)
+
+
+        override fun addFacultyFragment(facultyId: String) {
+            activity.fragmentManager.beginTransaction()
+                                    .replace(R.id.item_detail_container,FacultyDetailFragment.newInstance(facultyId,false))
+                                    .commit()
+        }
+
+        override fun launchFacultyDetailActivity(facultyId: String)
+                = activity.startActivity(FacultyDetail.getStartIntent(activity,facultyId))
+
+        override fun notifyDataUpdate() = notifyDataSetChanged()
 
         init {
-            text_university.typeface = fontFactory.dejavuBold(context)
-            text_faculty.typeface = fontFactory.capsHeader(context)
+            itemView.text_university.typeface = fontFactory.dejavuBold(activity)
+            itemView.text_faculty.typeface = fontFactory.capsHeader(activity)
         }
     }
 }

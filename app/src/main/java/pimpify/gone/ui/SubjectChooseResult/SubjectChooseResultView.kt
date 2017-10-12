@@ -9,5 +9,4 @@ interface SubjectChooseResultView : BaseView {
 
     fun getSubjects()
 
-    fun startFilterActivity()
 }

@@ -4,13 +4,9 @@ import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
-import pimpify.gone.data.Models.Score.Score
 
-/**
- * Created by el on 7/25/17.
- *
- * CHECK FirebaseInteractor.kt interface for more desciption
- *
+/*
+ * CHECK FirebaseInteractor.kt interface for more description
  */
 class FirebaseInteractorImpl : FirebaseInteractor {
 

@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
     android:background="#DBDFE8"
+    android:animateLayoutChanges="true"
     tools:context="pimpify.gone.ui.SubjectChooseResult.SubjectChooseResult">
 
     <FrameLayout
@@ -28,6 +29,8 @@
         app:backgroundTint="#7292DC"
         app:borderWidth="0dp"
         />
+
+    <include layout="@layout/layout_filter_sheet"/>
 
 
 </android.support.design.widget.CoordinatorLayout>

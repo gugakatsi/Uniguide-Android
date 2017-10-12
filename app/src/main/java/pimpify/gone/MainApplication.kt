@@ -4,7 +4,6 @@ import android.app.Application
 import com.squareup.leakcanary.LeakCanary
 import io.realm.Realm
 import pimpify.gone.data.DatabaseManager
-import uk.co.chrisjenx.calligraphy.CalligraphyConfig
 
 /**
  * Created by el on 5/7/17.
@@ -26,11 +25,11 @@ class MainApplication : Application() {
         initDi()
     }
 
-    fun initDi(){
+    private fun initDi(){
 
     }
 
-    fun initCalligraphy() {
+    private fun initCalligraphy() {
 //        CalligraphyConfig.initDefault(CalligraphyConfig.Builder()
 //                .setDefaultFontPath("fonts/caps-head-dejavu.ttf")
 //                .setFontAttrId(R.attr.fontPath)

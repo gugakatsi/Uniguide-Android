@@ -1,27 +1,18 @@
 package pimpify.gone.ui.Main
 
-import android.app.Fragment
-import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.NavigationView
 import android.support.v4.view.GravityCompat
-import android.support.v4.widget.DrawerLayout
 import android.support.v7.app.ActionBarDrawerToggle
-import android.support.v7.app.AppCompatActivity
 import android.view.MenuItem
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.app_bar_main.*
 import pimpify.gone.R
-import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.shared.utils.preferenceManager
-import pimpify.gone.shared.utils.toolbarUtils
-import pimpify.gone.ui.Favorite.Favorite
-import pimpify.gone.ui.SubjectChooser.SubjectChooser
 import pimpify.gone.ui.Base.BaseActivity
-import pimpify.gone.ui.ComparePoints.ComparePoints
+import pimpify.gone.ui.Favorite.Favorite
 import pimpify.gone.ui.SearchFaculties.SearchFaculty
-import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
+import pimpify.gone.ui.SubjectChooser.SubjectChooser
 
 class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigationItemSelectedListener {
 
@@ -63,12 +54,12 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
         when(fragmentId) {
             R.id.nav_subject_chooser -> {
                 setFragment(SubjectChooser())
-                toolbarUtils.setupToolbarTitle(this,supportActionBar!!,fragmentId)
+                supportActionBar!!.setCustomTitle(fragmentId)
                 preferenceManager.saveKeyValue(fragmentId)
             }
             R.id.nav_favorite -> {
                 setFragment(Favorite())
-                toolbarUtils.setupToolbarTitle(this,supportActionBar!!,fragmentId)
+                supportActionBar!!.setCustomTitle(fragmentId)
                 preferenceManager.saveKeyValue(fragmentId)
             }
             R.id.nav_search_faculties -> {

@@ -1,13 +1,11 @@
 package pimpify.gone.shared.mappers
 
-import android.support.annotation.DrawableRes
 import pimpify.gone.R
 
 /**
- * Created by el on 5/9/17.
- *
- *
- *
+ *  Mapper singleton - class which handles all mapping , for example activity - action bar title
+ *  univeristy - background image of uni
+ *  university - logo
  */
 object Mapper {
 
@@ -107,6 +105,7 @@ object Mapper {
     /*
         methods to find logo or background image
         if there is no image or logo returns default stock photo,logo
+        same on getLogo and getBackImage
      */
 
     fun getLogo() {

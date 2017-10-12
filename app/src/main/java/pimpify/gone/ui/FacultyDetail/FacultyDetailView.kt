@@ -1,6 +1,5 @@
 package pimpify.gone.ui.FacultyDetail
 
-import android.view.View
 import pimpify.gone.ui.Base.BaseView
 
 /**
