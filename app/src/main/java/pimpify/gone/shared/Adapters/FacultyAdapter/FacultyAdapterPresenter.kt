@@ -1,7 +1,9 @@
 package pimpify.gone.shared.Adapters.FacultyAdapter
 
 import pimpify.gone.data.Models.Faculty.Faculty
+import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.mappers.Mapper
+import java.util.logging.Filter
 
 /**
  * Created by zoolander on 10/10/17.
@@ -23,8 +25,34 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
         //view.setUniversityLogo(Mapper.getLogo())
     }
 
-    fun filterResults() {
-        val filteredData = faculties.filter { it.Adgilebi < 20 }
+    fun filterResults(filterForm: FilterForm) {
+        /*
+            Sometimes wish i never been at all , ღმერთმაც მაპატიოს
+         */
+        val filteredData = faculties.filter {
+            if(filterForm.teachingLang == "")
+                true
+            else
+                it.Swavlebis_ena == filterForm.teachingLang
+        }.filter {
+            if(filterForm.location == "")
+                true
+            else
+                true
+        }.filter {
+            if(filterForm.university == "")
+                true
+            else
+                it.Universiteti == filterForm.university
+        }.filter {
+            if(filterForm.maxPrice == 0)
+                true
+            else
+                it.Gadasaxadi < filterForm.maxPrice
+        }.filter {
+            it.Adgilebi > filterForm.minSpace
+        }
+
         faculties.clear()
         faculties.addAll(filteredData)
         view.notifyDataUpdate()

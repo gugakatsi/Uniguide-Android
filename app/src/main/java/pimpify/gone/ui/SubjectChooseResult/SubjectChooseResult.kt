@@ -11,6 +11,7 @@ import kotlinx.android.synthetic.main.layout_filter_sheet.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
+import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.utils.viewUtils
@@ -121,5 +122,26 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
             bundle_additionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
         }
     }
+
+    /*
+        TODO probably move filter as a indepedent module ,
+        Filter module methods etc
+    */
+
+    override fun filterRecyclerViewData(filterForm: FilterForm) = facultyListAdapter.filterData(filterForm)
+
+    /*
+        value getters
+     */
+
+    override fun getTeachingLang(): String = spinner_teaching_lang.selectedItem.toString()
+
+    override fun getLocation(): String = spinner_location.selectedItem.toString()
+
+    override fun getUniversity(): String = textview_university.text.toString()
+
+    override fun getMaxPrice(): Int = Integer.parseInt(textview_price.text.toString())
+
+    override fun getMinSpace(): Int = Integer.parseInt(textview_space.text.toString())
 
 }

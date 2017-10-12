@@ -1,5 +1,6 @@
 package pimpify.gone.ui.SubjectChooseResult
 
+import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.ui.Base.BaseView
 
 /**
@@ -8,5 +9,17 @@ import pimpify.gone.ui.Base.BaseView
 interface SubjectChooseResultView : BaseView {
 
     fun getSubjects()
+
+    fun filterRecyclerViewData(filterForm: FilterForm)
+
+    fun getTeachingLang(): String
+
+    fun getLocation(): String
+
+    fun getUniversity(): String
+
+    fun getMaxPrice(): Int
+
+    fun getMinSpace(): Int
 
 }

@@ -9,6 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import kotlinx.android.synthetic.main.item_faculty.view.*
 import pimpify.gone.R
+import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.utils.fontFactory
 import pimpify.gone.ui.FacultyDetail.FacultyDetail
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
@@ -44,8 +45,8 @@ class FacultyListAdapter(private val activity: Activity,
     override fun getCurrentData() = presenter.getCurrentData()
 
     /* Filtering data with various filters , see FacultyAdapterPresenter.kt */
-    override fun filterData() {
-        presenter.filterResults()
+    override fun filterData(filterForm: FilterForm) {
+        presenter.filterResults(filterForm)
         notifyDataSetChanged()
     }
 

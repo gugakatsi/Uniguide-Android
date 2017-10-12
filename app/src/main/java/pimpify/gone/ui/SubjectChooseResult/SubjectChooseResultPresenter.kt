@@ -1,6 +1,7 @@
 package pimpify.gone.ui.SubjectChooseResult
 
 import pimpify.gone.data.Interactors.DatabaseInteractor
+import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.ui.Base.BasePresenter
 
 /**
@@ -18,4 +19,14 @@ class SubjectChooseResultPresenter(private val databaseInteractor: DatabaseInter
     }
 
     fun getFaculties(subject: String,additionalSubject: String) = databaseInteractor.findFacultiesBySubjects(subject,additionalSubject)
+
+    fun filterData() {
+        val filterForm = FilterForm(view?.getTeachingLang()!!,
+                                    view?.getLocation()!!,
+                                    view?.getUniversity()!!,
+                                    view?.getMaxPrice()!!,
+                                    view?.getMinSpace()!!)
+
+        view?.filterRecyclerViewData(filterForm)
+    }
 }
