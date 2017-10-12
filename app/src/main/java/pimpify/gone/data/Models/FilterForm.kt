@@ -6,5 +6,5 @@ package pimpify.gone.data.Models
 data class FilterForm(val teachingLang: String,
                       val location: String,
                       val university: String,
-                      val maxPrice: Int = 100000,
-                      val minSpace: Int = 0)
+                      var maxPrice: Int = 100000,
+                      var minSpace: Int = 0)

@@ -16,6 +16,9 @@ import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Base.BaseActivity
+import android.support.annotation.NonNull
+import android.view.View
+
 
 class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
     /* Key-s for saving data while configure changes or whateretete */
@@ -84,6 +87,16 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
         setupRecyclerView(savedInstanceState)
 
         button_filter.setOnClickListener { BottomSheetBehavior.from(bottom_sheet).state = BottomSheetBehavior.STATE_EXPANDED }
+
+        /* Listening to bottom Sheet events ( filter sheet ) */
+        BottomSheetBehavior.from(bottom_sheet).setBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
+            override fun onStateChanged(bottomSheet: View, newState: Int) {
+                when(newState) {
+                    BottomSheetBehavior.STATE_COLLAPSED -> presenter.filterData()
+                }
+            }
+            override fun onSlide(bottomSheet: View, slideOffset: Float) { /* set fab visibility to visible again /vice/versa */}
+        })
     }
 
     override fun onDestroy() {
@@ -134,14 +147,14 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
         value getters
      */
 
-    override fun getTeachingLang(): String = spinner_teaching_lang.selectedItem.toString()
+    override fun getTeachingLang(): String = spinner_teaching_lang?.selectedItem.toString()
 
-    override fun getLocation(): String = spinner_location.selectedItem.toString()
+    override fun getLocation(): String = spinner_location?.selectedItem.toString()
 
     override fun getUniversity(): String = textview_university.text.toString()
 
-    override fun getMaxPrice(): Int = Integer.parseInt(textview_price.text.toString())
+    override fun getMaxPrice(): String = textview_price?.text.toString()
 
-    override fun getMinSpace(): Int = Integer.parseInt(textview_space.text.toString())
+    override fun getMinSpace(): String = textview_space?.text.toString()
 
 }

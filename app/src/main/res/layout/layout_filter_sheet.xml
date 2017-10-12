@@ -78,7 +78,8 @@
 
         <AutoCompleteTextView
             style="@style/filter_autocomplete"
-            android:id="@+id/textview_university" />
+            android:id="@+id/textview_university"
+            android:inputType="text"/>
     </LinearLayout>
 
     <!-- -->
@@ -95,7 +96,8 @@
 
         <AutoCompleteTextView
             style="@style/filter_autocomplete"
-            android:id="@+id/textview_price" />
+            android:id="@+id/textview_price"
+            android:inputType="number"/>
     </LinearLayout>
 
     <!-- -->
@@ -112,6 +114,7 @@
 
         <android.support.v7.widget.AppCompatAutoCompleteTextView
             android:id="@+id/textview_space"
-            style="@style/filter_autocomplete" />
+            style="@style/filter_autocomplete"
+            android:inputType="number"/>
     </LinearLayout>
 </LinearLayout>

@@ -21,11 +21,14 @@ class SubjectChooseResultPresenter(private val databaseInteractor: DatabaseInter
     fun getFaculties(subject: String,additionalSubject: String) = databaseInteractor.findFacultiesBySubjects(subject,additionalSubject)
 
     fun filterData() {
-        val filterForm = FilterForm(view?.getTeachingLang()!!,
-                                    view?.getLocation()!!,
-                                    view?.getUniversity()!!,
-                                    view?.getMaxPrice()!!,
-                                    view?.getMinSpace()!!)
+        /* TODO change with actual values from spinner */
+        val filterForm = FilterForm("",
+                                    "",
+                                    "")
+
+        /* TODO maybe move this logic to filterForm model */
+        if(view?.getMaxPrice() != "") filterForm.maxPrice = Integer.parseInt(view?.getMaxPrice())
+        if(view?.getMinSpace() != "") filterForm.minSpace = Integer.parseInt(view?.getMinSpace())
 
         view?.filterRecyclerViewData(filterForm)
     }

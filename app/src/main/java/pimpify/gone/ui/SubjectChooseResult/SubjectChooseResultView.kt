@@ -18,8 +18,8 @@ interface SubjectChooseResultView : BaseView {
 
     fun getUniversity(): String
 
-    fun getMaxPrice(): Int
+    fun getMaxPrice(): String
 
-    fun getMinSpace(): Int
+    fun getMinSpace(): String
 
 }
