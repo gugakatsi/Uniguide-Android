@@ -23,8 +23,8 @@ class SubjectChooseResultPresenter(private val databaseInteractor: DatabaseInter
     fun filterData() {
         /* TODO change with actual values from spinner */
         val filterForm = FilterForm("",
-                                    "",
-                                    "")
+                "",
+                view?.getUniversity()!!)
 
         /* TODO maybe move this logic to filterForm model */
         if(view?.getMaxPrice() != "") filterForm.maxPrice = Integer.parseInt(view?.getMaxPrice())

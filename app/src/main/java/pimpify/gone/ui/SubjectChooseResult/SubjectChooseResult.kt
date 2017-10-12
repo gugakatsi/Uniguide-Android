@@ -18,6 +18,8 @@ import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Base.BaseActivity
 import android.support.annotation.NonNull
 import android.view.View
+import android.widget.ArrayAdapter
+import pimpify.gone.shared.Adapters.SpinnerAdapter
 
 
 class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
@@ -84,6 +86,7 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
 
         getSubjects()
         setupPresenter()
+        setupFilterView()
         setupRecyclerView(savedInstanceState)
 
         button_filter.setOnClickListener { BottomSheetBehavior.from(bottom_sheet).state = BottomSheetBehavior.STATE_EXPANDED }
@@ -107,6 +110,20 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
     override fun setupPresenter() {
         presenter = SubjectChooseResultPresenter(DatabaseInteractorImpl())
         presenter.bind(this)
+    }
+
+    private fun setupFilterView() {
+        val universities = resources.getStringArray(R.array.list_universities)
+        val universityAdapter = ArrayAdapter<String>(this,
+                android.R.layout.simple_dropdown_item_1line,universities)
+        val teachingLangAdapter = SpinnerAdapter(this
+                ,R.layout.item_spinner,R.array.list_teachingLang)
+        val locationAdapter = SpinnerAdapter(this
+                ,R.layout.item_spinner,R.array.list_ciites)
+
+        textview_university.setAdapter(universityAdapter)
+        spinner_location.adapter = locationAdapter
+        spinner_teaching_lang.adapter = teachingLangAdapter
     }
 
     /* realm-s moutyan dedis muteli */

@@ -43,7 +43,7 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
             if(filterForm.university == "")
                 true
             else
-                it.Universiteti == filterForm.university
+                it.Universiteti.contains(filterForm.university)
         }.filter {
             if(filterForm.maxPrice == 0)
                 true

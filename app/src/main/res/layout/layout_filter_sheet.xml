@@ -79,7 +79,9 @@
         <AutoCompleteTextView
             style="@style/filter_autocomplete"
             android:id="@+id/textview_university"
-            android:inputType="text"/>
+            android:hint="მაგალითად : ივანე ჯავახიშვილის სახელობის...."
+            android:completionThreshold="1"
+            android:inputType="textAutoComplete"/>
     </LinearLayout>
 
     <!-- -->
@@ -97,6 +99,7 @@
         <AutoCompleteTextView
             style="@style/filter_autocomplete"
             android:id="@+id/textview_price"
+            android:hint="მაგ: 3100"
             android:inputType="number"/>
     </LinearLayout>
 
@@ -115,6 +118,7 @@
         <android.support.v7.widget.AppCompatAutoCompleteTextView
             android:id="@+id/textview_space"
             style="@style/filter_autocomplete"
+            android:hint="მაგ: 50"
             android:inputType="number"/>
     </LinearLayout>
 </LinearLayout>
