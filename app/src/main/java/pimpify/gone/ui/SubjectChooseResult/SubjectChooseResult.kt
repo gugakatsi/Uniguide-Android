@@ -4,9 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
-import android.os.PersistableBundle
 import android.support.design.widget.BottomSheetBehavior
-import android.support.v7.app.AppCompatActivity
 import kotlinx.android.synthetic.main.activity_subject_choose_result.*
 import kotlinx.android.synthetic.main.item_list.*
 import kotlinx.android.synthetic.main.layout_filter_sheet.*
@@ -15,12 +13,10 @@ import pimpify.gone.data.Interactors.DatabaseInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
-import pimpify.gone.shared.utils.toolbarUtils
 import pimpify.gone.shared.utils.viewUtils
-import pimpify.gone.ui.Filter.Filter
-import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
+import pimpify.gone.ui.Base.BaseActivity
 
-class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
+class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
     /* Key-s for saving data while configure changes or whateretete */
     private val LIST_STATE_KEY = "LIST_STATE_KEY"
     private val LIST_DATA_KEY = "LIST_DATA_KEY"
@@ -79,7 +75,7 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_subject_choose_result)
-        toolbarUtils.setupToolbarTitle(this,supportActionBar!!)
+        supportActionBar!!.setCustomTitle()
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
 
         getSubjects()
@@ -87,10 +83,6 @@ class SubjectChooseResult : AppCompatActivity(),SubjectChooseResultView {
         setupRecyclerView(savedInstanceState)
 
         button_filter.setOnClickListener { BottomSheetBehavior.from(bottom_sheet).state = BottomSheetBehavior.STATE_EXPANDED }
-    }
-
-    override fun attachBaseContext(newBase: Context?) {
-        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase))
     }
 
     override fun onDestroy() {
