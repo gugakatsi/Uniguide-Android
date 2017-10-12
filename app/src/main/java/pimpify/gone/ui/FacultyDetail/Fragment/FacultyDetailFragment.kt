@@ -73,7 +73,10 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         button_compareScores.setOnClickListener { startActivity(ComparePoints.getStartIntent(activity,facultyId))}
 
         /* TODO */
-        button_add_to_favorite.setOnClickListener {  presenter.addOrRemoveFromFavorites(facultyId) }
+        button_add_to_favorite.setOnClickListener {
+            presenter.addOrRemoveFromFavorites(facultyId)
+            presenter.checkFavoriteButton(facultyId)
+        }
     }
 
     override fun onDestroy() {

@@ -76,7 +76,7 @@ class ComparePoints : BaseActivity(R.id.container),ComparePointsView {
         dialogFactory.confirmationDialog(this,error)
                 .positiveText("კიდევ სცადეთ")
                 .negativeText("გამოსვლა")
-                .onPositive { _,_ ->  fetchScores() }
+                .onPositive { _,_ -> fetchScores() }
                 .onNegative { _,_ -> finish()  }
                 .show()
     }

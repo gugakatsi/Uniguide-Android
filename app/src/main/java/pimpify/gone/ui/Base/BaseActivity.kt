@@ -19,7 +19,7 @@ import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper
 abstract class BaseActivity(val container: Int? = null) : AppCompatActivity() {
 
     override fun attachBaseContext(newBase: Context?) {
-        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
+        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase))
     }
 
     fun setFragment(fragment: Fragment) = fragmentManager.beginTransaction()
@@ -33,7 +33,7 @@ abstract class BaseActivity(val container: Int? = null) : AppCompatActivity() {
         titleTextView.setPadding(0,5,0,0)
         titleTextView.setTextColor(Color.WHITE)
         titleTextView.textSize = 17F
-        titleTextView.text = if(id != null) Mapper.titleMapper[id]!! else actionBar.title
+        titleTextView.text = if(id != null) Mapper.titleMapper[id]!! else this.title
         titleTextView.typeface = fontFactory.dejavuBold(baseContext)
 
         this.customView = null
