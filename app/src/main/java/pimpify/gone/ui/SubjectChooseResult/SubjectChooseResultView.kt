@@ -12,6 +12,12 @@ interface SubjectChooseResultView : BaseView {
 
     fun filterRecyclerViewData(filterForm: FilterForm)
 
+    fun showFilterButton()
+
+    fun dismissFilterButton()
+
+    fun showBottomSheet()
+
     fun getTeachingLang(): String
 
     fun getLocation(): String

@@ -18,6 +18,15 @@ class SubjectChooseResultPresenter(private val databaseInteractor: DatabaseInter
         view = null
     }
 
+    fun onFilterButtonClicked() {
+        view?.dismissFilterButton()
+        view?.showBottomSheet()
+    }
+
+    fun onBottomSheetDismissed() {
+        view?.showFilterButton()
+    }
+
     fun getFaculties(subject: String,additionalSubject: String) = databaseInteractor.findFacultiesBySubjects(subject,additionalSubject)
 
     fun filterData() {

@@ -59,12 +59,14 @@
 
     <!-- Filter -->
     <string-array name="list_teachingLang">
+        <item>სასწ. ენა</item>
         <item>ქართული</item>
         <item>ინგლისური</item>
         <item>რუსული</item>
     </string-array>
 
     <string-array name="list_ciites">
+        <item>ქალაქი</item>
         <item>თბილისი</item>
         <item>ქუთაისი</item>
         <item>ახალციხე</item>

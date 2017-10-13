@@ -89,16 +89,21 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
         setupFilterView()
         setupRecyclerView(savedInstanceState)
 
-        button_filter.setOnClickListener { BottomSheetBehavior.from(bottom_sheet).state = BottomSheetBehavior.STATE_EXPANDED }
+        button_filter.setOnClickListener {
+            presenter.onFilterButtonClicked()
+        }
 
         /* Listening to bottom Sheet events ( filter sheet ) */
         BottomSheetBehavior.from(bottom_sheet).setBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
             override fun onStateChanged(bottomSheet: View, newState: Int) {
                 when(newState) {
-                    BottomSheetBehavior.STATE_COLLAPSED -> presenter.filterData()
+                    BottomSheetBehavior.STATE_COLLAPSED -> {
+                        presenter.onBottomSheetDismissed()
+                        presenter.filterData()
+                    }
                 }
             }
-            override fun onSlide(bottomSheet: View, slideOffset: Float) { /* set fab visibility to visible again /vice/versa */}
+            override fun onSlide(bottomSheet: View, slideOffset: Float){}
         })
     }
 
@@ -112,10 +117,42 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
         presenter.bind(this)
     }
 
+    /* gets bundle data from another activity ( subject ,additionalSubject ) */
+    override fun getSubjects() {
+        val bundle = intent.extras
+        bundle.getString(EXTRA_SUBJECT)?.run {
+            bundle_subject = bundle.getString(EXTRA_SUBJECT)
+            bundle_additionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
+        }
+    }
+
+    override fun showBottomSheet() = BottomSheetBehavior.from(bottom_sheet).setState(BottomSheetBehavior.STATE_EXPANDED)
+
+    override fun showFilterButton() = button_filter.setVisibility(View.VISIBLE)
+
+    override fun dismissFilterButton() = button_filter.setVisibility(View.GONE)
+
+    /*
+        TODO probably move filter as a indepedent module ,
+        Filter module methods etc
+    */
+    override fun filterRecyclerViewData(filterForm: FilterForm) = facultyListAdapter.filterData(filterForm)
+
+    override fun getTeachingLang(): String = spinner_teaching_lang?.selectedItem.toString()
+
+    override fun getLocation(): String = spinner_location?.selectedItem.toString()
+
+    override fun getUniversity(): String = textview_university.text.toString()
+
+    override fun getMaxPrice(): String = textview_price?.text.toString()
+
+    override fun getMinSpace(): String = textview_space?.text.toString()
+
+    /* settings up filter bottomsheet view , populating */
     private fun setupFilterView() {
-        val universities = resources.getStringArray(R.array.list_universities)
         val universityAdapter = ArrayAdapter<String>(this,
-                android.R.layout.simple_dropdown_item_1line,universities)
+                android.R.layout.simple_dropdown_item_1line,
+                resources.getStringArray(R.array.list_universities))
         val teachingLangAdapter = SpinnerAdapter(this
                 ,R.layout.item_spinner,R.array.list_teachingLang)
         val locationAdapter = SpinnerAdapter(this
@@ -137,41 +174,7 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
         viewUtils.setupRecyclerView(this,facultyListAdapter,recyclerview_faculties)
     }
 
-    /*
-     checks if user's device is tablet or mobile
-    */
+    /* checks if user's device is tablet or mobile */
     private fun checkTabletOrPhone(): Boolean = item_detail_container != null
-
-    /*
-        gets bundle data from another activity ( subject ,additionalSubject )
-     */
-    override fun getSubjects() {
-        val bundle = intent.extras
-        bundle.getString(EXTRA_SUBJECT)?.run {
-            bundle_subject = bundle.getString(EXTRA_SUBJECT)
-            bundle_additionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
-        }
-    }
-
-    /*
-        TODO probably move filter as a indepedent module ,
-        Filter module methods etc
-    */
-
-    override fun filterRecyclerViewData(filterForm: FilterForm) = facultyListAdapter.filterData(filterForm)
-
-    /*
-        value getters
-     */
-
-    override fun getTeachingLang(): String = spinner_teaching_lang?.selectedItem.toString()
-
-    override fun getLocation(): String = spinner_location?.selectedItem.toString()
-
-    override fun getUniversity(): String = textview_university.text.toString()
-
-    override fun getMaxPrice(): String = textview_price?.text.toString()
-
-    override fun getMinSpace(): String = textview_space?.text.toString()
 
 }
