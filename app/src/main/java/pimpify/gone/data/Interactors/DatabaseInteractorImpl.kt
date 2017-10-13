@@ -22,8 +22,8 @@ class DatabaseInteractorImpl : DatabaseInteractor {
                                                                         .findAll()
 
     override fun findFacultiesBySubjects(subject: String, subject5: String): RealmResults<Faculty> {
-        val subjectColumn = Mapper.SubjectMapper.get(subject)
-        val subject5Column = Mapper.SubjectMapper.get("მათემატიკა")
+        val subjectColumn = Mapper.SubjectMapper[subject]
+        val subject5Column = Mapper.SubjectMapper["მათემატიკა"]
 
         return Realm.getDefaultInstance()
                 .where(Faculty::class.java)

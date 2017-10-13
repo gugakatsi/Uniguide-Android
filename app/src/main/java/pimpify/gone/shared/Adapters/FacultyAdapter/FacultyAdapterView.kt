@@ -12,4 +12,6 @@ interface FacultyAdapterView {
 
     fun getCurrentData(): ArrayList<Faculty>
 
+    fun resetData()
+
 }

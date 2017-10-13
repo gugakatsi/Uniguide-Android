@@ -17,13 +17,6 @@
         android:text="ფილტრი"
         android:textColor="@android:color/white" />
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="3dp"
-        android:background="#fff" />
-
     <!-- -->
     <LinearLayout
         style="@style/filter_linear_layout">

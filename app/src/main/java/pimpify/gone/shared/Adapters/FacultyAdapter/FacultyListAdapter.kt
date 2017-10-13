@@ -50,6 +50,9 @@ class FacultyListAdapter(private val activity: Activity,
         notifyDataSetChanged()
     }
 
+    /* */
+    override fun resetData() = presenter.resetData()
+
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView), FacultyAdapterHolderView {
 
         /* TODO this is shit again i know */

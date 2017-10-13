@@ -33,11 +33,14 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
     private lateinit var bundle_subject: String
     private lateinit var bundle_additionalSubject: String
 
-    /* having instance of recyclerview componenets ,
+    /*
+       having instance of recyclerview componenets ,
        adapter - for getting current data ,
-       arraylist for persisting during orientation change etc. */
+       arraylist for persisting during orientation change etc.
+    */
     private lateinit var facultyListAdapter: FacultyListAdapter
     private var facultiesData: ArrayList<Faculty> ? = null
+
     /* var to save state of recyclerview ( scroll position ) */
     private var listState: Parcelable ? = null
 
@@ -72,12 +75,6 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
         facultiesData = savedInstanceState?.getParcelableArrayList(LIST_DATA_KEY)
     }
 
-    override fun onResume() {
-        super.onResume()
-        if(listState != null)
-            recyclerview_faculties.layoutManager.onRestoreInstanceState(listState)
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_subject_choose_result)
@@ -105,6 +102,12 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
             }
             override fun onSlide(bottomSheet: View, slideOffset: Float){}
         })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if(listState != null)
+            recyclerview_faculties.layoutManager.onRestoreInstanceState(listState)
     }
 
     override fun onDestroy() {
@@ -137,6 +140,8 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
         Filter module methods etc
     */
     override fun filterRecyclerViewData(filterForm: FilterForm) = facultyListAdapter.filterData(filterForm)
+
+    override fun resetRecyclerViewData() = facultyListAdapter.resetData()
 
     override fun getTeachingLang(): String = spinner_teaching_lang?.selectedItem.toString()
 

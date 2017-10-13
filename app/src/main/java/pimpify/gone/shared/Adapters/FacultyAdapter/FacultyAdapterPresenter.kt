@@ -25,6 +25,17 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
         //view.setUniversityLogo(Mapper.getLogo())
     }
 
+    fun getFacultiesRowCount() = faculties.size
+
+    fun getCurrentData() = faculties
+
+    fun resetData() {
+//        println("SIZE OF OLD DATA : ${oldData.size}")
+//        faculties.clear()
+//        faculties.addAll(oldData)
+//        view.notifyDataUpdate()
+    }
+
     fun filterResults(filterForm: FilterForm) {
         /*
             Sometimes wish i never been at all , ღმერთმაც მაპატიოს
@@ -57,10 +68,6 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
         faculties.addAll(filteredData)
         view.notifyDataUpdate()
     }
-
-    fun getFacultiesRowCount() = faculties.size
-
-    fun getCurrentData() = faculties
 
     fun onFacultyCardClick(isTwoPane: Boolean) = when(isTwoPane) {
         true -> view.addFacultyFragment(currentFaculty.Programa)
