@@ -1,5 +1,6 @@
 package pimpify.gone.shared.Adapters.FacultyAdapter
 
+import io.realm.RealmResults
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.mappers.Mapper
@@ -29,12 +30,12 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
 
     fun getCurrentData() = faculties
 
-    fun resetData() {
-//        println("SIZE OF OLD DATA : ${oldData.size}")
-//        faculties.clear()
-//        faculties.addAll(oldData)
-//        view.notifyDataUpdate()
+    fun resetData(data: RealmResults<Faculty>) {
+        faculties.clear()
+        faculties.addAll(data.filter { it.Akreditebuli })
+        view.notifyDataUpdate()
     }
+
 
     fun filterResults(filterForm: FilterForm) {
         /*

@@ -141,7 +141,9 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
     */
     override fun filterRecyclerViewData(filterForm: FilterForm) = facultyListAdapter.filterData(filterForm)
 
-    override fun resetRecyclerViewData() = facultyListAdapter.resetData()
+    /* presente rhandles converting RealmResults to arrayList itselft , UGLY AF */
+    override fun resetRecyclerViewData()
+            = facultyListAdapter.resetData(presenter.getFaculties(bundle_subject,bundle_additionalSubject))
 
     override fun getTeachingLang(): String = spinner_teaching_lang?.selectedItem.toString()
 

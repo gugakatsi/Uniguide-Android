@@ -1,5 +1,6 @@
 package pimpify.gone.shared.Adapters.FacultyAdapter
 
+import io.realm.RealmResults
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
 
@@ -12,6 +13,6 @@ interface FacultyAdapterView {
 
     fun getCurrentData(): ArrayList<Faculty>
 
-    fun resetData()
+    fun resetData(data: RealmResults<Faculty>)
 
 }

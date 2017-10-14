@@ -7,8 +7,10 @@ import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import io.realm.RealmResults
 import kotlinx.android.synthetic.main.item_faculty.view.*
 import pimpify.gone.R
+import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.utils.fontFactory
 import pimpify.gone.ui.FacultyDetail.FacultyDetail
@@ -51,7 +53,7 @@ class FacultyListAdapter(private val activity: Activity,
     }
 
     /* */
-    override fun resetData() = presenter.resetData()
+    override fun resetData(data: RealmResults<Faculty>) = presenter.resetData(data)
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView), FacultyAdapterHolderView {
 
