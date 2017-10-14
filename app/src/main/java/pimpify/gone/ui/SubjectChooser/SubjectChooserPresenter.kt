@@ -28,7 +28,7 @@ class SubjectChooserPresenter : BasePresenter<SubjectChooserView> {
         if(view?.getSubject() == "აირჩიე საგანი") {
             view?.showError("აირჩიე მეოთხე საგანი")
             return false
-        } else if(view?.getSubjectAdditional() == "აირჩიე საგანი") {
+        } else if(view?.getSubjectAdditional() == "აირჩიე საგანი" && view!!.isSpinnerVisible()) {
             view?.showError("აირჩიე მეხუთე საგანი")
             return false
         } else if(view?.getForeignSubject() == "აირჩიე უცხო ენა") {
@@ -41,7 +41,14 @@ class SubjectChooserPresenter : BasePresenter<SubjectChooserView> {
 
     fun onSubmit() {
         if(validateSubjects()) {
-            view?.startResultActivity(view!!.getSubject(),view!!.getSubjectAdditional())
+            // validate additional subject first and than pass data
+            val additionalSubject = when(view?.getSubjectAdditional()) {
+                null -> view!!.getSubject()
+                "აირჩიე საგანი" -> view!!.getSubject()
+                else -> view!!.getSubject()
+            }
+
+            view?.startResultActivity(view!!.getSubject(),additionalSubject)
         }
     }
 }

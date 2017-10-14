@@ -52,15 +52,16 @@ class SubjectChooser : Fragment(),SubjectChooserView {
     }
 
     override fun setupSpinners() {
-        val adapter_georgian = SpinnerAdapter(activity,R.layout.item_spinner,R.array.georgian)
-        val adapter_unarebi = SpinnerAdapter(activity,R.layout.item_spinner,R.array.unarebi)
-        val adapter_foreign = SpinnerAdapter(activity,R.layout.item_spinner,R.array.foreign)
-        val adapter_elective_subject = SpinnerAdapter(activity,R.layout.item_spinner,R.array.elective_subject)
+        val adapterGeorgian = SpinnerAdapter(activity,R.layout.item_spinner,R.array.georgian)
+        val adapterUnarebi = SpinnerAdapter(activity,R.layout.item_spinner,R.array.unarebi)
+        val adapterForeign= SpinnerAdapter(activity,R.layout.item_spinner,R.array.foreign)
+        val adapterElectiveSubject = SpinnerAdapter(activity,R.layout.item_spinner,R.array.elective_subject)
 
-        spinner_native_georgian.adapter = adapter_georgian
-        spinner_unarebi.adapter = adapter_unarebi
-        spinner_foreign.adapter = adapter_foreign
-        spinner_elective_subject.adapter = adapter_elective_subject
+        spinner_native_georgian.adapter = adapterGeorgian
+        spinner_unarebi.adapter = adapterUnarebi
+        spinner_foreign.adapter = adapterForeign
+        spinner_elective_subject.adapter = adapterElectiveSubject
+        spinner_additional_subject.adapter = adapterElectiveSubject
     }
 
     override fun getSubject(): String = spinner_elective_subject.selectedItem.toString()
@@ -93,6 +94,7 @@ class SubjectChooser : Fragment(),SubjectChooserView {
     }
 
     override fun startResultActivity(subject: String,additionalSubject: String) {
+        println("additional subject $additionalSubject")
         val intent  = SubjectChooseResult.getStartIntent(view.context,subject,additionalSubject)
         startActivity(intent)
     }

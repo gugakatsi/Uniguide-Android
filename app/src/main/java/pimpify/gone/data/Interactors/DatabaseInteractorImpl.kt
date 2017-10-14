@@ -23,7 +23,7 @@ class DatabaseInteractorImpl : DatabaseInteractor {
 
     override fun findFacultiesBySubjects(subject: String, subject5: String): RealmResults<Faculty> {
         val subjectColumn = Mapper.SubjectMapper[subject]
-        val subject5Column = Mapper.SubjectMapper["მათემატიკა"]
+        val subject5Column = Mapper.SubjectMapper[subject5]
 
         return Realm.getDefaultInstance()
                 .where(Faculty::class.java)
