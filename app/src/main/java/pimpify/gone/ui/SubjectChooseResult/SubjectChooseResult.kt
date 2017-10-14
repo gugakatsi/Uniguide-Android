@@ -5,6 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
 import android.support.design.widget.BottomSheetBehavior
+import android.view.View
+import android.widget.ArrayAdapter
 import kotlinx.android.synthetic.main.activity_subject_choose_result.*
 import kotlinx.android.synthetic.main.item_list.*
 import kotlinx.android.synthetic.main.layout_filter_sheet.*
@@ -14,12 +16,9 @@ import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
+import pimpify.gone.shared.Adapters.SpinnerAdapter
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Base.BaseActivity
-import android.support.annotation.NonNull
-import android.view.View
-import android.widget.ArrayAdapter
-import pimpify.gone.shared.Adapters.SpinnerAdapter
 
 
 class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {

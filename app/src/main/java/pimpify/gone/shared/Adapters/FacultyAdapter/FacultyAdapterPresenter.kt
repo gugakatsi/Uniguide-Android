@@ -4,7 +4,6 @@ import io.realm.RealmResults
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.mappers.Mapper
-import java.util.logging.Filter
 
 /**
  * Created by zoolander on 10/10/17.
