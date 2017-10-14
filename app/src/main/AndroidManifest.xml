@@ -23,6 +23,7 @@
         <activity
             android:name=".ui.SubjectChooseResult.SubjectChooseResult"
             android:parentActivityName=".ui.Main.MainActivity"
+            android:screenOrientation="portrait"
             android:label="@string/label_subject_choose_result" />
         <activity
             android:name=".ui.FacultyDetail.FacultyDetail"
@@ -32,16 +33,14 @@
         <activity
             android:name=".ui.ComparePoints.ComparePoints"
             android:parentActivityName=".ui.Main.MainActivity"
-            android:label="@string/label_compare_points" />
-
-        <activity
-            android:name=".ui.Filter.Filter"
-            android:label="@string/label_favorite" />
+            android:label="@string/label_compare_points"
+            android:screenOrientation="portrait"/>
 
         <activity
             android:name=".ui.SearchFaculties.SearchFaculty"
             android:label="@string/label_search_faculties"
             android:parentActivityName=".ui.Main.MainActivity"
+            android:screenOrientation="portrait"
             android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.SEARCH" />
