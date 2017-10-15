@@ -42,8 +42,12 @@
 
     <Spinner
         android:id="@+id/spinner_native_georgian"
-        style="@style/subject_spinner"
-        android:background="@drawable/spinner_native_georgian"/>
+        style="@style/Base.Widget.AppCompat.Spinner.Underlined"
+        android:layout_height="55dp"
+        android:layout_width="match_parent"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginTop="10dp"/>
 
     <Spinner
         android:id="@+id/spinner_unarebi"

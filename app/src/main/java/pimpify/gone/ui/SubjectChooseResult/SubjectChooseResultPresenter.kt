@@ -29,6 +29,7 @@ class SubjectChooseResultPresenter(private val databaseInteractor: DatabaseInter
 
     fun getFaculties(subject: String,additionalSubject: String) = databaseInteractor.findFacultiesBySubjects(subject,additionalSubject)
 
+    /* TODO this method is untestable AF */
     fun filterData() {
         /* TODO maybe move this logic to filterForm model */
         val maxPrice = if(view?.getMaxPrice() != "") Integer.parseInt(view?.getMaxPrice()) else 0
