@@ -26,6 +26,10 @@
         <item name="android:layout_marginTop">10dp</item>
     </style>
 
+    <style name="ThemeSpinner">
+        <item name="colorAccent">@android:color/darker_gray</item>
+    </style>
+
     <!-- Filter Bottom sheet styles-->
     <style name="filter_linear_layout">
         <item name="android:orientation">horizontal</item>
