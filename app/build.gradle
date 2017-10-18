@@ -44,6 +44,8 @@ dependencies {
     compile 'io.realm:android-adapters:2.1.0'
     compile 'com.afollestad.material-dialogs:core:0.9.0.2'
     compile 'uk.co.chrisjenx:calligraphy:2.2.0'
+    //about us builder
+    compile 'com.github.medyo:android-about-page:1.2.1'
 
     // firebase
     compile 'com.google.firebase:firebase-crash:10.0.1'
