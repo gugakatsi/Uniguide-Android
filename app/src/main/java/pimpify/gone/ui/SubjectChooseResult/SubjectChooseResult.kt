@@ -2,6 +2,7 @@ package pimpify.gone.ui.SubjectChooseResult
 
 import android.content.Context
 import android.content.Intent
+import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.os.Bundle
 import android.os.Parcelable
 import android.support.design.widget.BottomSheetBehavior
@@ -51,9 +52,10 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
             @param subject - მეოთხე სავალდებულო საგანი
             @param additionalSubject - მეხუთე საგანი , არასავალდებულო
         */
-        fun getStartIntent(context: Context, subject: String, additionalSubject: String): Intent = Intent(context, SubjectChooseResult::class.java)
-                                                                                                        .putExtra(EXTRA_SUBJECT, subject)
-                                                                                                        .putExtra(EXTRA_ADDITIONAL_SUBJECT, additionalSubject)
+        fun getStartIntent(context: Context, subject: String, additionalSubject: String): Intent
+                = Intent(context, SubjectChooseResult::class.java)
+                    .putExtra(EXTRA_SUBJECT, subject)
+                    .putExtra(EXTRA_ADDITIONAL_SUBJECT, additionalSubject)
     }
 
     /*

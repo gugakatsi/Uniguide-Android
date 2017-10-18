@@ -23,7 +23,6 @@
         <activity
             android:name=".ui.SubjectChooseResult.SubjectChooseResult"
             android:parentActivityName=".ui.Main.MainActivity"
-            android:screenOrientation="portrait"
             android:label="@string/label_subject_choose_result" />
         <activity
             android:name=".ui.FacultyDetail.FacultyDetail"
@@ -32,7 +31,6 @@
 
         <activity
             android:name=".ui.ComparePoints.ComparePoints"
-            android:parentActivityName=".ui.Main.MainActivity"
             android:label="@string/label_compare_points"
             android:screenOrientation="portrait"/>
 

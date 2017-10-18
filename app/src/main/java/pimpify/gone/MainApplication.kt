@@ -32,7 +32,7 @@ class MainApplication : Application() {
 
     private fun initCalligraphy() {
         CalligraphyConfig.initDefault(CalligraphyConfig.Builder()
-                .setDefaultFontPath("fonts/caps-head-dejavu.ttf")
+                .setDefaultFontPath("fonts/AsGramatika.ttf")
                 .setFontAttrId(R.attr.fontPath)
                 .build())
     }
