@@ -1,5 +1,6 @@
 package pimpify.gone.ui.Main
 
+import android.app.Fragment
 import android.os.Bundle
 import android.support.design.widget.NavigationView
 import android.support.v4.view.GravityCompat
@@ -55,25 +56,28 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
     private fun setActiveFragment(fragmentId: Int) {
         when(fragmentId) {
             R.id.nav_subject_chooser -> {
-                setFragment(SubjectChooser())
-                supportActionBar!!.setCustomTitle(fragmentId)
-                preferenceManager.saveKeyValue(fragmentId)
+                setupFragment(SubjectChooser(),fragmentId)
             }
             R.id.nav_favorite -> {
-                setFragment(Favorite())
-                supportActionBar!!.setCustomTitle(fragmentId)
-                preferenceManager.saveKeyValue(fragmentId)
+                setupFragment(Favorite(),fragmentId)
             }
             R.id.nav_search_faculties -> {
                 startActivity(SearchFaculty.getStartIntent(this))
             }
             R.id.nav_about_app -> {
-                setFragment(AboutAppFragment())
+                setupFragment(AboutAppFragment(),fragmentId)
             }
             R.id.nav_about_exam -> {
-
+                setupFragment(AboutExamsFragment(),fragmentId)
             }
         }
+    }
+
+    /* TODO naming */
+    private fun setupFragment(fragment: Fragment,fragmentId: Int) {
+        setFragment(fragment)
+        supportActionBar!!.setCustomTitle(fragmentId)
+        preferenceManager.saveKeyValue(fragmentId)
     }
 
     private fun getLastFragmentId(): Int {

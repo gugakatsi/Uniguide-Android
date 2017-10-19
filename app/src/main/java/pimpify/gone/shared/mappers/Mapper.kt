@@ -99,7 +99,9 @@ object Mapper {
     /* TODO move this to string res .xml */
     val titleMapper = hashMapOf<Int,String>(
             R.id.nav_favorite to "ფავორიტები",
-            R.id.nav_subject_chooser to "არჩეული საგნები"
+            R.id.nav_subject_chooser to "არჩეული საგნები",
+            R.id.nav_about_app to "აპლიკაციის შესახებ",
+            R.id.nav_about_exam to "გამოცდების შესახებ"
     )
 
     /*
