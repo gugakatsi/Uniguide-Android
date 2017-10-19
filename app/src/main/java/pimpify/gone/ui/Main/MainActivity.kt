@@ -12,6 +12,8 @@ import pimpify.gone.shared.utils.preferenceManager
 import pimpify.gone.ui.Base.BaseActivity
 import pimpify.gone.ui.Favorite.Favorite
 import pimpify.gone.ui.SearchFaculties.SearchFaculty
+import pimpify.gone.ui.StaticPages.AboutAppFragment
+import pimpify.gone.ui.StaticPages.AboutExamsFragment
 import pimpify.gone.ui.SubjectChooser.SubjectChooser
 
 class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigationItemSelectedListener {
@@ -64,6 +66,12 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
             }
             R.id.nav_search_faculties -> {
                 startActivity(SearchFaculty.getStartIntent(this))
+            }
+            R.id.nav_about_app -> {
+                setFragment(AboutAppFragment())
+            }
+            R.id.nav_about_exam -> {
+
             }
         }
     }

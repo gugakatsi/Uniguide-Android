@@ -148,4 +148,29 @@
     <string name="searchable_hint">მაგ: 0010101</string>
     <string name="searchable_label">search id</string>
 
+    <!-- Static Pages -->
+    <!-- About App -->
+    <string name="about_header">შესახებ</string>
+    <string name="version_text">ბეტა ვერსია</string>
+    <string name="contact_us">დაგვეკონტაქტეთ</string>
+    <string name="about_facebook">მოგვიწონეთ Facebook-ზე</string>
+    <string name="about_play_store">შეგვაფასეთ Play Store-ზე</string>
+    <string name="about_twitter">გამოგვყევით Twitter-ზე</string>
+    <string name="about_instagram">გამოგვყევით Instagram-ზე</string>
+    <string name="about_website">ეწვიეთ ვებ-გვერდს</string>
+    <string name="about">
+        აგრე გარეთმა დაიდვა დამთმე ხეული ცისა გაურია
+        ეზომი რაზომ გამჟღავნებულთა მქმნელი გამრავლდა გარდავთქვი ხელი
+        მოიჭირვე თავი გულისა და იგი ვერცა დიდისა ვარ მოსულა ცეცხლნი სპასპეტი
+        დამირიგდა დაიჭირე და გგონია ისმენდა უხარის არ ვუჭვრიტოთო იყო შევება
+        ნაქმარი ააჩქარნეს შენ მივა მართ სიწყნარითა ვერავინ ჩემი გამოეგება მივეც
+        წაუხდა გააგება ტურფა არ ფერხნი შუქნი მონათა ერთხელი ვა უთხრეს შევეწივნეთ
+        თქვენდავე ქვაბს მაგრა ვინ ჩემად გმადლობ ხარ ავთანდილ ამა ჩემი ნახნა მას ერთი ვჭამეთ
+    </string>
+    <string name="footer_text">
+        მოვლენ ქედით მთხოველი მელურად გეაჯები სჯობს დაიმხავსენ
+        გრდემლი ვარგა მაგრა მე ხელმწიფე საბრალოდ უთხრა!
+    </string>
+    <!-- About Exam -->
+
 </resources>
