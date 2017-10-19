@@ -16,9 +16,8 @@
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="10dp"
         android:layout_marginBottom="3dp"
-        fontPath="fonts/caps-head.ttf"
         android:text="@string/title_choose_subjects"
-        android:textSize="@dimen/font_medium"
+        android:textSize="16sp"
         android:textColor="#000" />
 
     <View
@@ -27,6 +26,7 @@
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="1dp"
         android:layout_marginBottom="3dp"
+        android:visibility="gone"
         android:background="@color/grass_green" />
 
     <TextView
@@ -37,39 +37,65 @@
         android:layout_marginBottom="10dp"
         android:gravity="center_horizontal"
         android:textSize="@dimen/font_small"
-        android:text="@string/explain" />
+        android:text="@string/explain"
+        fontPath="fonts/tbc.ttf"/>
 
 
     <Spinner
         android:id="@+id/spinner_native_georgian"
-        style="@style/subject_spinner"
-        android:background="@drawable/spinner_native_georgian"/>
+        style="@style/Widget.AppCompat.Spinner.Underlined"
+        android:layout_height="55dp"
+        android:layout_width="match_parent"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginTop="10dp"
+        android:theme="@style/ThemeSpinner"/>
 
     <Spinner
         android:id="@+id/spinner_unarebi"
-        style="@style/subject_spinner"
-        android:background="@drawable/spinner_unarebi"/>
+        style="@style/Widget.AppCompat.Spinner.Underlined"
+        android:layout_height="55dp"
+        android:layout_width="match_parent"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginTop="10dp"
+        android:theme="@style/ThemeSpinner"/>
 
     <Spinner
         android:id="@+id/spinner_foreign"
-        style="@style/subject_spinner"
-        android:background="@drawable/spinner_foreign"/>
+        style="@style/Widget.AppCompat.Spinner.Underlined"
+        android:layout_height="55dp"
+        android:layout_width="match_parent"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginTop="10dp"
+        android:theme="@style/ThemeSpinner"/>
 
     <Spinner
         android:id="@+id/spinner_elective_subject"
-        style="@style/subject_spinner"
-        android:background="@drawable/spinner_elective_subject"/>
+        style="@style/Widget.AppCompat.Spinner.Underlined"
+        android:layout_height="55dp"
+        android:layout_width="match_parent"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginTop="10dp"
+        android:theme="@style/ThemeSpinner"/>
 
     <Spinner
         android:id="@+id/spinner_additional_subject"
-        style="@style/subject_spinner"
+        style="@style/Widget.AppCompat.Spinner.Underlined"
+        android:layout_height="55dp"
+        android:layout_width="match_parent"
         android:visibility="gone"
-        android:background="@drawable/spinner_elective_subject"/>
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginTop="10dp"
+        android:theme="@style/ThemeSpinner"/>
 
     <Button
         android:id="@+id/button_add_subject"
         android:layout_width="240dp"
-        android:layout_height="55dp"
+        android:layout_height="45dp"
         android:layout_gravity="center_horizontal"
         android:layout_margin="10dp"
         android:background="@drawable/btn_add"
@@ -79,16 +105,20 @@
         android:paddingRight="70dip"
         android:text="@string/action_add_subject"
         android:textColor="#fff"
-        fontPath="fonts/caps-head-dejavu.ttf"/>
+        android:textSize="13sp"
+        android:textStyle="bold"
+        fontPath="fonts/AsGramatika.ttf"/>
 
     <Button
         android:id="@+id/button_submit"
         android:layout_width="240dp"
-        android:layout_height="55dp"
+        android:layout_height="45dp"
         android:layout_gravity="center_horizontal"
         android:background="@drawable/btn_submit"
         android:text="@string/action_submit_subjects"
         android:textColor="#fff"
-        fontPath="fonts/caps-head-dejavu.ttf" />
+        android:textSize="13sp"
+        android:textStyle="bold"
+        fontPath="fonts/AsGramatika.ttf" />
 
 </LinearLayout>

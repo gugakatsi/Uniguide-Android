@@ -14,8 +14,9 @@ class FacultyDetail : BaseActivity(R.id.item_detail_container),FacultyDetailActi
         private const val EXTRA_ID = "ID"
 
         fun getStartIntent(context: Context, id: String): Intent
-                = Intent(context, FacultyDetail::class.java).putExtra(EXTRA_ID, id)
-
+                = Intent(context, FacultyDetail::class.java)
+                    .putExtra(EXTRA_ID, id)
+                    .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
