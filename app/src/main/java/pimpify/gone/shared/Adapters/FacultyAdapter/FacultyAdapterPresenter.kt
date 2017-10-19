@@ -22,7 +22,7 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
         view.setFacultyName(currentFaculty.Fakulteti)
         view.setUniversityName(currentFaculty.Universiteti)
         view.setUniversityImage(Mapper.getBackgroundImage(currentFaculty.id()))
-        //view.setUniversityLogo(Mapper.getLogo())
+        view.setUniversityLogo(Mapper.getLogo(currentFaculty.id()))
     }
 
     fun getFacultiesRowCount() = faculties.size
