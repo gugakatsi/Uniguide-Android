@@ -52,7 +52,6 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
         return true
     }
 
-    /* TODO dry out this with high order functions */
     private fun setActiveFragment(fragmentId: Int) {
         when(fragmentId) {
             R.id.nav_subject_chooser -> {
