@@ -13,6 +13,6 @@ interface FacultyAdapterView {
 
     fun getCurrentData(): ArrayList<Faculty>
 
-    fun resetData(data: RealmResults<Faculty>)
+    fun resetData(data: ArrayList<Faculty>)
 
 }

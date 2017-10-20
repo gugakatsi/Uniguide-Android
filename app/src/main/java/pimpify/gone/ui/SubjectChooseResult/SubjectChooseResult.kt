@@ -26,6 +26,7 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
     /* Key-s for saving data while configure changes or whateretete */
     private val LIST_STATE_KEY = "LIST_STATE_KEY"
     private val LIST_DATA_KEY = "LIST_DATA_KEY"
+    private val LIST_ORIGINAL_DATA_KEY = "LIST_ORIGINAL_DATA_KEY"
 
     private lateinit var presenter: SubjectChooseResultPresenter
 
@@ -40,6 +41,8 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
     */
     private lateinit var facultyListAdapter: FacultyListAdapter
     private var facultiesData: ArrayList<Faculty> ? = null
+    /* storing first data ever got from database , for future filtering perfomance */
+    private var facultiesOriginalData: ArrayList<Faculty> ? = null
 
     /* var to save state of recyclerview ( scroll position ) */
     private var listState: Parcelable ? = null
@@ -68,12 +71,14 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
         listState = recyclerview_faculties.layoutManager.onSaveInstanceState()
         outState.putParcelable(LIST_STATE_KEY,listState)
         outState.putParcelableArrayList(LIST_DATA_KEY,facultyListAdapter.getCurrentData())
+        outState.putParcelableArrayList(LIST_ORIGINAL_DATA_KEY,facultiesOriginalData)
     }
 
     override fun onRestoreInstanceState(savedInstanceState: Bundle?) {
         super.onRestoreInstanceState(savedInstanceState)
         listState = savedInstanceState?.getParcelable(LIST_STATE_KEY)
         facultiesData = savedInstanceState?.getParcelableArrayList(LIST_DATA_KEY)
+        facultiesOriginalData = savedInstanceState?.getParcelableArrayList(LIST_ORIGINAL_DATA_KEY)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -144,8 +149,9 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
 
     /* presente rhandles converting RealmResults to arrayList itselft , UGLY AF */
     override fun resetRecyclerViewData()
-            = facultyListAdapter.resetData(presenter.getFaculties(bundle_subject,bundle_additionalSubject))
+            = facultyListAdapter.resetData(facultiesOriginalData!!)
 
+    /* Getters for filter bottom sheet values */
     override fun getTeachingLang(): String = spinner_teaching_lang?.selectedItem.toString()
 
     override fun getLocation(): String = spinner_location?.selectedItem.toString()
@@ -173,9 +179,15 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
 
     /* realm-s moutyan dedis muteli */
     private fun setupRecyclerView(savedInstanceState: Bundle?) {
+        /* TODO guga amas shexede xval*/
         facultiesData = when(savedInstanceState) {
             null -> presenter.getFaculties(bundle_subject, bundle_additionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
             else -> savedInstanceState.getParcelableArrayList(LIST_DATA_KEY)
+        }
+
+        facultiesOriginalData = when(savedInstanceState) {
+            null -> presenter.getFaculties(bundle_subject, bundle_additionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
+            else -> savedInstanceState.getParcelableArrayList(LIST_ORIGINAL_DATA_KEY)
         }
 
         facultyListAdapter = FacultyListAdapter(this,checkTabletOrPhone(), FacultyAdapterPresenter(facultiesData!!))

@@ -29,9 +29,9 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
 
     fun getCurrentData() = faculties
 
-    fun resetData(data: RealmResults<Faculty>) {
+    fun resetData(data: ArrayList<Faculty>) {
         faculties.clear()
-        faculties.addAll(data.filter { it.Akreditebuli })
+        faculties.addAll(data)
         view.notifyDataUpdate()
     }
 

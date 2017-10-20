@@ -53,7 +53,7 @@ class FacultyListAdapter(private val activity: Activity,
     }
 
     /* */
-    override fun resetData(data: RealmResults<Faculty>) = presenter.resetData(data)
+    override fun resetData(data: ArrayList<Faculty>) = presenter.resetData(data)
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView), FacultyAdapterHolderView {
 
