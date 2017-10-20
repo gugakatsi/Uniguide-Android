@@ -35,11 +35,10 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
         view.notifyDataUpdate()
     }
 
-
+    /*
+       Sometimes wish i never been at all , ღმერთმაც მაპატიოს
+    */
     fun filterResults(filterForm: FilterForm) {
-        /*
-            Sometimes wish i never been at all , ღმერთმაც მაპატიოს
-         */
         val filteredData = faculties.filter {
             if(filterForm.teachingLang == "")
                 true
