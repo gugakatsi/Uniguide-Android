@@ -9,8 +9,19 @@ class ScoreAdapterPresenter(private val scores: ArrayList<Score>) {
 
     fun onBindViewHolder(position: Int,view: ScoreListViewHolderView) {
         val currentScore = scores[position]
-        view.setUniversiteti(currentScore.Universiteti)
-        view.setFakulteti(currentScore.Fakulteti)
+
+        /* if its first card displayed, it should display faculty name too , otherways not*/
+        if(position == 0) {
+            view.showFacultyTextView()
+            view.setFakulteti(currentScore.Fakulteti)
+        }
+
+        view.setQartuli(currentScore.Qartuli)
+        view.setUnarebi(currentScore.Unarebi)
+        view.setUcxoEna(currentScore.UcxoEna)
+        view.setArchevitiSagani("${currentScore.Archeviti} ${currentScore.ArchevitiQula}")
+        view.setSakonkursoQula(currentScore.SakonkursoQula)
+
     }
 
     fun getScoresRowsCount() = scores.size

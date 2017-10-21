@@ -37,7 +37,7 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
     /*
        having instance of recyclerview componenets ,
        adapter - for getting current data ,
-       arraylist for persisting during orientation change etc.
+       ArrayList for persisting during orientation change etc.
     */
     private lateinit var facultyListAdapter: FacultyListAdapter
     private var facultiesData: ArrayList<Faculty> ? = null
@@ -162,7 +162,7 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
 
     override fun getMinSpace(): String = textview_space?.text.toString()
 
-    /* settings up filter bottomsheet view , populating */
+    /* settings up filter BottomSheet view , populating */
     private fun setupFilterView() {
         val universityAdapter = ArrayAdapter<String>(this,
                 android.R.layout.simple_dropdown_item_1line,

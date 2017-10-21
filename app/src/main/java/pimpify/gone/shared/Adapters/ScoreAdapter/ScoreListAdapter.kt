@@ -2,6 +2,7 @@ package pimpify.gone.shared.Adapters.ScoreAdapter
 
 import android.content.Context
 import android.support.v7.widget.RecyclerView
+import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -24,9 +25,33 @@ class ScoreListAdapter(private val context: Context,private val presenter: Score
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView),ScoreListViewHolderView {
 
-        override fun setUniversiteti(universiteti: String) = itemView.textview_fakulteti.setText(universiteti)
+        override fun showFacultyTextView() {
+            itemView.textview_fakulteti.visibility = View.VISIBLE
+        }
 
-        override fun setFakulteti(fakulteti: String) = itemView.textview_fakulteti.setText(fakulteti)
+        override fun setQartuli(score: Int) {
+            itemView.textview_georgian_native.text = Html.fromHtml("<b>ქართული</b> $score")
+        }
+
+        override fun setUnarebi(score: Int) {
+            itemView.textview_unarebi.text = Html.fromHtml("<b>უნარები</b> $score")
+        }
+
+        override fun setUcxoEna(score: Int) {
+            itemView.textview_foreign.text = Html.fromHtml("<b>უცხოენა</b> $score")
+        }
+
+        override fun setArchevitiSagani(subject: String) {
+            itemView.textview_chosen_subject.text = Html.fromHtml("<b>არჩევითი საგანი/ქულა</b> $subject")
+        }
+
+        override fun setSakonkursoQula(score: Int) {
+            itemView.textview_concurrency_score.text = Html.fromHtml("<b>საკონკურსო ქულა</b> $score")
+        }
+
+        override fun setFakulteti(fakulteti: String) {
+            itemView.textview_fakulteti.text = Html.fromHtml("<b>ფაკულტეტი</b> : $fakulteti")
+        }
 
     }
 }

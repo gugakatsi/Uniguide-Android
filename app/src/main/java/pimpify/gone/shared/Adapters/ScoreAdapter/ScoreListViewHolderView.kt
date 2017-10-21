@@ -5,8 +5,18 @@ package pimpify.gone.shared.Adapters.ScoreAdapter
  */
 interface ScoreListViewHolderView {
 
-    fun setUniversiteti(universiteti: String)
+    fun showFacultyTextView()
 
     fun setFakulteti(fakulteti: String)
+
+    fun setQartuli(score: Int)
+
+    fun setUnarebi(score: Int)
+
+    fun setUcxoEna(score: Int)
+
+    fun setArchevitiSagani(subject: String)
+
+    fun setSakonkursoQula(score: Int)
 
 }

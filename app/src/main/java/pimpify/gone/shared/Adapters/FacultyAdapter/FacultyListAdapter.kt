@@ -62,13 +62,19 @@ class FacultyListAdapter(private val activity: Activity,
         val facultyCard: CardView = itemView.card_view
 
         /* implemeting view members */
-        override fun setFacultyName(facultyName: String) = itemView.text_faculty.setText(facultyName)
+        override fun setFacultyName(facultyName: String) {
+            itemView.text_faculty.text = facultyName
+        }
 
-        override fun setUniversityName(universityName: String) = itemView.text_university.setText(universityName)
+        override fun setUniversityName(universityName: String) {
+            itemView.text_university.text = universityName
+        }
 
-        override fun setUniversityImage(universityImage: Int) = itemView.image_university.setImageResource(universityImage)
+        override fun setUniversityImage(universityImage: Int)
+                = itemView.image_university.setImageResource(universityImage)
 
-        override fun setUniversityLogo(universityLogo: Int) = itemView.image_university_logo.setImageResource(universityLogo)
+        override fun setUniversityLogo(universityLogo: Int)
+                = itemView.image_university_logo.setImageResource(universityLogo)
 
 
         override fun addFacultyFragment(facultyId: String) {
