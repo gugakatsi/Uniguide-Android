@@ -93,14 +93,14 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         collapsingToolbar.title = currentFaculty.Universiteti
         image_university.setImageResource(Mapper.getBackgroundImage(currentFaculty.id()))
 
-        info_faculty.setSubTitle(currentFaculty.Fakulteti)
-        info_id.setSubTitle(currentFaculty.Programa)
-        info_qualification.setSubTitle(currentFaculty.Kvalifikacia)
-        info_finance.setSubTitle(if(currentFaculty.Dafinanseba) "დიახ" else "არა")
-        info_teaching_lang.setSubTitle(currentFaculty.Swavlebis_ena)
-        info_credits.setSubTitle(currentFaculty.Kreditebi.toString())
-        info_places.setSubTitle(currentFaculty.Adgilebi.toString())
-        info_price.setSubTitle(currentFaculty.Gadasaxadi.toString())
+        info_faculty.setSubtitle(currentFaculty.Fakulteti)
+        info_id.setSubtitle(currentFaculty.Programa)
+        info_qualification.setSubtitle(currentFaculty.Kvalifikacia)
+        info_finance.setSubtitle(if(currentFaculty.Dafinanseba) "დიახ" else "არა")
+        info_teaching_lang.setSubtitle(currentFaculty.Swavlebis_ena)
+        info_credits.setSubtitle(currentFaculty.Kreditebi.toString())
+        info_places.setSubtitle(currentFaculty.Adgilebi.toString())
+        info_price.setSubtitle(currentFaculty.Gadasaxadi.toString())
     }
 
     override fun getBundleData() {

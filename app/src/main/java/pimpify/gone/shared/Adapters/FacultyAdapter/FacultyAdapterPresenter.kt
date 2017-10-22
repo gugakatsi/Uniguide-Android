@@ -9,7 +9,7 @@ import pimpify.gone.shared.mappers.Mapper
  * Created by zoolander on 10/10/17.
  */
 class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
-    /* TODO this is fucked up :D */
+
     private lateinit var view: FacultyAdapterHolderView
     private lateinit var currentFaculty: Faculty
 

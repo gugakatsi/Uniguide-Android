@@ -15,8 +15,6 @@ interface DatabaseInteractor {
 
     fun findFacultiesBySubjects(subject: String,subject5: String): RealmResults<Faculty>
 
-    fun findFacultiesBySubjects(subject:String,subject5: String,filterValues: HashMap<Any, Any>): RealmResults<Faculty>
-
     fun addToFavorite(id: String)
 
     fun removeFromFavorite(id: String)
