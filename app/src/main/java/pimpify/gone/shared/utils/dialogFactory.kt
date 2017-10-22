@@ -20,23 +20,26 @@ object dialogFactory {
 
     private const val DELETE_TITLE = ""
 
-    fun successDialog(context: Context,title: String): MaterialDialog.Builder =  MaterialDialog.Builder(context)
-                                                                                    .title(title)
-                                                                                    .positiveText(POSITIVE_ANSWER)
-                                                                                    .typeface(fontFactory.dejavuBold(context),fontFactory.dejavuBold(context))
+    fun successDialog(context: Context,title: String): MaterialDialog.Builder
+            =  MaterialDialog.Builder(context)
+                        .title(title)
+                        .positiveText(POSITIVE_ANSWER)
+                        .typeface(fontFactory.dejavuBold(context),fontFactory.dejavuBold(context))
 
-    fun errorDialog(context: Context,title: String,onPositiveClick: () -> Unit = {}): MaterialDialog.Builder = MaterialDialog.Builder(context)
-                                                                                                                .title(title)
-                                                                                                                .titleColor(Color.BLACK)
-                                                                                                                .positiveColor(Color.rgb(33,200,255))
-                                                                                                                .negativeColor(Color.BLUE)
-                                                                                                                .positiveText(POSITIVE_ANSWER)
-                                                                                                                .onPositive { _, _ ->  onPositiveClick }
+    fun errorDialog(context: Context,title: String,onPositiveClick: () -> Unit = {}): MaterialDialog.Builder
+            = MaterialDialog.Builder(context)
+                        .title(title)
+                        .titleColor(Color.BLACK)
+                        .positiveColor(Color.rgb(33,200,255))
+                        .negativeColor(Color.BLUE)
+                        .positiveText(POSITIVE_ANSWER)
+                        .onPositive { _, _ ->  onPositiveClick }
 
-    fun confirmationDialog(context: Context,title: String): MaterialDialog.Builder = MaterialDialog.Builder(context)
-                                                                                        .title(title)
-                                                                                        .positiveText(CONFIRMATION_ANSWER)
-                                                                                        .negativeText(REFUSING_ANSWER)
+    fun confirmationDialog(context: Context,title: String): MaterialDialog.Builder
+            = MaterialDialog.Builder(context)
+                        .title(title)
+                        .positiveText(CONFIRMATION_ANSWER)
+                        .negativeText(REFUSING_ANSWER)
 
     fun inputDialog(context: Context,
                     title: String,
@@ -44,6 +47,7 @@ object dialogFactory {
                                                                 .title(title)
                                                                 .inputType(inputType)
 
-    fun progressDialog(context: Context,title: String): ProgressDialog = ProgressDialog.show(context, "dialog title", "dialog message", true)
+    fun progressDialog(context: Context,title: String): ProgressDialog
+            = ProgressDialog.show(context, "dialog title", "dialog message", true)
 
 }

@@ -1,4 +1,4 @@
-package pimpify.gone.data.Interactors
+package pimpify.gone.data.Interactors.local
 
 import io.realm.Realm
 import io.realm.RealmResults

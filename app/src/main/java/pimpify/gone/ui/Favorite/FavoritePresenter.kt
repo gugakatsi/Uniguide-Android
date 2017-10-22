@@ -1,6 +1,6 @@
 package pimpify.gone.ui.Favorite
 
-import pimpify.gone.data.Interactors.DatabaseInteractor
+import pimpify.gone.data.Interactors.local.DatabaseInteractor
 import pimpify.gone.ui.Base.BasePresenter
 
 /**

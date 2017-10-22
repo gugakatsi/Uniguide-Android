@@ -11,8 +11,7 @@ import java.io.ByteArrayOutputStream
 /**
  * Created by el on 5/9/17.
  */
-class socialNet(activity: Activity) {
-    val activity = activity
+class socialNet(val activity: Activity) {
 
     fun shareOnSocialMedia(image: Bitmap){
         val intent = Intent()
@@ -31,4 +30,5 @@ class socialNet(activity: Activity) {
 
         return Uri.parse(path)
     }
+
 }

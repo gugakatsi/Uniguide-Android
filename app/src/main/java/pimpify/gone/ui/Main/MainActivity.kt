@@ -9,7 +9,7 @@ import android.view.MenuItem
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.app_bar_main.*
 import pimpify.gone.R
-import pimpify.gone.shared.utils.preferenceManager
+import pimpify.gone.data.preferenceManager
 import pimpify.gone.ui.Base.BaseActivity
 import pimpify.gone.ui.Favorite.Favorite
 import pimpify.gone.ui.SearchFaculties.SearchFaculty
@@ -28,7 +28,7 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
         setSupportActionBar(toolbar)
 
         /**/
-        preferenceManager = preferenceManager(this,PREF_NAME)
+        preferenceManager = preferenceManager(this, PREF_NAME)
 
         /* setting default fragment argument */
         setActiveFragment(getLastFragmentId())

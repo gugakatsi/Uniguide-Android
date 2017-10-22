@@ -1,6 +1,6 @@
 package pimpify.gone.ui.FacultyDetail
 
-import pimpify.gone.data.Interactors.DatabaseInteractor
+import pimpify.gone.data.Interactors.local.DatabaseInteractor
 import pimpify.gone.data.Models.Faculty.Subject
 import pimpify.gone.ui.Base.BasePresenter
 

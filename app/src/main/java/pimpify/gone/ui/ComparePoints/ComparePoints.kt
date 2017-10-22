@@ -10,7 +10,7 @@ import android.support.v7.widget.LinearLayoutManager
 import android.view.MenuItem
 import kotlinx.android.synthetic.main.activity_compare_points.*
 import pimpify.gone.R
-import pimpify.gone.data.Interactors.FirebaseInteractorImpl
+import pimpify.gone.data.Interactors.remote.FirebaseInteractorImpl
 import pimpify.gone.data.Models.Score.Score
 import pimpify.gone.shared.Adapters.ScoreAdapter.ScoreAdapterPresenter
 import pimpify.gone.shared.Adapters.ScoreAdapter.ScoreListAdapter

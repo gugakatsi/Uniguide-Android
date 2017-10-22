@@ -1,6 +1,6 @@
 package pimpify.gone.ui.SubjectChooseResult
 
-import pimpify.gone.data.Interactors.DatabaseInteractor
+import pimpify.gone.data.Interactors.local.DatabaseInteractor
 import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.ui.Base.BasePresenter
 

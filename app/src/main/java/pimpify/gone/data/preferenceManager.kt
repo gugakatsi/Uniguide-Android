@@ -1,4 +1,4 @@
-package pimpify.gone.shared.utils
+package pimpify.gone.data
 
 import android.app.Activity
 import android.content.SharedPreferences

@@ -2,7 +2,6 @@ package pimpify.gone.ui.SubjectChooseResult
 
 import android.content.Context
 import android.content.Intent
-import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.os.Bundle
 import android.os.Parcelable
 import android.support.design.widget.BottomSheetBehavior
@@ -12,7 +11,7 @@ import kotlinx.android.synthetic.main.activity_subject_choose_result.*
 import kotlinx.android.synthetic.main.item_list.*
 import kotlinx.android.synthetic.main.layout_filter_sheet.*
 import pimpify.gone.R
-import pimpify.gone.data.Interactors.DatabaseInteractorImpl
+import pimpify.gone.data.Interactors.local.DatabaseInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter

@@ -1,6 +1,6 @@
 package pimpify.gone.ui.ComparePoints
 
-import pimpify.gone.data.Interactors.FirebaseInteractor
+import pimpify.gone.data.Interactors.remote.FirebaseInteractor
 import pimpify.gone.data.Models.Score.Score
 import pimpify.gone.ui.Base.BasePresenter
 

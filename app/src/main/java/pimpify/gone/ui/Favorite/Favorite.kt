@@ -13,7 +13,7 @@ import android.view.View
 import android.view.ViewGroup
 import kotlinx.android.synthetic.main.fragment_favorite.*
 import pimpify.gone.R
-import pimpify.gone.data.Interactors.DatabaseInteractorImpl
+import pimpify.gone.data.Interactors.local.DatabaseInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
