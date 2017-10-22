@@ -23,7 +23,8 @@ class SubjectChooser : Fragment(),SubjectChooserView {
     private lateinit var presenter: SubjectChooserPresenter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? = inflater.inflate(R.layout.fragment_subject_chooser, container, false)
+                              savedInstanceState: Bundle?): View?
+            = inflater.inflate(R.layout.fragment_subject_chooser, container, false)
 
     override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -94,7 +95,6 @@ class SubjectChooser : Fragment(),SubjectChooserView {
     }
 
     override fun startResultActivity(subject: String,additionalSubject: String) {
-        println("additional subject $additionalSubject")
         val intent  = SubjectChooseResult.getStartIntent(view.context,subject,additionalSubject)
         startActivity(intent)
     }

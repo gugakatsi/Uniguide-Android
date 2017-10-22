@@ -30,19 +30,19 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
     private lateinit var presenter: SubjectChooseResultPresenter
 
     /* vars to store extracted data from bundle */
-    private lateinit var bundle_subject: String
-    private lateinit var bundle_additionalSubject: String
+    private lateinit var bundleSubject: String
+    private lateinit var bundleAdditionalSubject: String
 
     /*
        having instance of recyclerview componenets ,
        adapter - for getting current data ,
        ArrayList for persisting during orientation change etc.
+       listState - cuz i cuz
     */
     private lateinit var facultyListAdapter: FacultyListAdapter
     private var facultiesData: ArrayList<Faculty> ? = null
     /* storing first data ever got from database , for future filtering perfomance */
     private var facultiesOriginalData: ArrayList<Faculty> ? = null
-
     /* var to save state of recyclerview ( scroll position ) */
     private var listState: Parcelable ? = null
 
@@ -129,8 +129,8 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
     override fun getSubjects() {
         val bundle = intent.extras
         bundle.getString(EXTRA_SUBJECT)?.run {
-            bundle_subject = bundle.getString(EXTRA_SUBJECT)
-            bundle_additionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
+            bundleSubject = bundle.getString(EXTRA_SUBJECT)
+            bundleAdditionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
         }
     }
 
@@ -180,12 +180,12 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
     private fun setupRecyclerView(savedInstanceState: Bundle?) {
         /* TODO guga amas shexede xval*/
         facultiesData = when(savedInstanceState) {
-            null -> presenter.getFaculties(bundle_subject, bundle_additionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
+            null -> presenter.getFaculties(bundleSubject, bundleAdditionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
             else -> savedInstanceState.getParcelableArrayList(LIST_DATA_KEY)
         }
 
         facultiesOriginalData = when(savedInstanceState) {
-            null -> presenter.getFaculties(bundle_subject, bundle_additionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
+            null -> presenter.getFaculties(bundleSubject, bundleAdditionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
             else -> savedInstanceState.getParcelableArrayList(LIST_ORIGINAL_DATA_KEY)
         }
 

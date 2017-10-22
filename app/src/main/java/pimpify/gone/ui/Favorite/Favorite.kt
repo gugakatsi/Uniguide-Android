@@ -33,7 +33,7 @@ class Favorite : Fragment(),FavoriteView {
     private val REQUEST_CODE = 69
 
     /* helper for social media share */
-    lateinit var socialUtils: socialNet
+    private lateinit var socialUtils: socialNet
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? = inflater.inflate(R.layout.fragment_favorite, container, false)
@@ -58,19 +58,24 @@ class Favorite : Fragment(),FavoriteView {
     }
 
     override fun setupRecyclerView() {
-        val favoriteFaculties = presenter.getFavoriteFaculties().filter { it.Akreditebuli } as ArrayList<Faculty>
+        val favoriteFaculties = presenter.getFavoriteFaculties()
+                                         .filter { it.Akreditebuli } as ArrayList<Faculty>
         val adapter = FacultyListAdapter(activity,false, FacultyAdapterPresenter(favoriteFaculties))
         viewUtils.setupRecyclerView(activity,adapter,recyclerview_favorite_faculties)
     }
 
     override fun startShareIntent(image: Bitmap) = socialUtils.shareOnSocialMedia(image)
 
-    override fun takeSnapShot() = viewUtils.getScreenShot(recyclerview_favorite_faculties)
+    override fun takeSnapShot()
+            = viewUtils.getScreenShot(recyclerview_favorite_faculties)
 
-    override fun isUriPermission() = ContextCompat.checkSelfPermission(activity,Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+    override fun isUriPermission()
+            = ContextCompat.checkSelfPermission(activity,Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
 
-    override fun shouldShowExplanation() = ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+    override fun shouldShowExplanation()
+            = ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
 
-    override fun requestUriPermission() = ActivityCompat.requestPermissions(activity,arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),REQUEST_CODE)
+    override fun requestUriPermission()
+            = ActivityCompat.requestPermissions(activity,arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),REQUEST_CODE)
 
 }

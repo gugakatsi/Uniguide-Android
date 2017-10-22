@@ -24,7 +24,8 @@ class SearchFaculty : BaseActivity(R.id.container),SearchFacultyView {
 
     companion object {
         fun getStartIntent(context: Context): Intent
-                = Intent(context,SearchFaculty::class.java).setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                = Intent(context,SearchFaculty::class.java)
+                        .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

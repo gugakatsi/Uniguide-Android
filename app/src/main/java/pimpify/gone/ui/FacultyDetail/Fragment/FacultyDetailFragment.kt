@@ -41,10 +41,11 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         fun newInstance(id: String,launchedFromActivity: Boolean = true): Fragment {
             val facultyDetailFragment = FacultyDetailFragment()
             val args = Bundle()
-            args.putString(ARGUMENT_ID, id)
-            args.putBoolean(ARGUMENT_LAUNCHEDFROM,launchedFromActivity)
+            args.apply {
+                putString(ARGUMENT_ID,id)
+                putBoolean(ARGUMENT_LAUNCHEDFROM,launchedFromActivity)
+            }
             facultyDetailFragment.arguments = args
-
             return facultyDetailFragment
         }
     }
