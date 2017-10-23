@@ -34,4 +34,9 @@ class FacultyDetailPresenter(private val databaseInteractor: DatabaseInteractor)
         true  -> view?.setRemoveButton()
         false -> view?.setAddButton()
     }
+
+    fun checkToolbarVisibility(launchedFrom: Boolean) = when(launchedFrom) {
+        true -> view?.showToolbar()
+        false -> view?.dismissToolbar()
+    }
 }

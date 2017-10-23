@@ -19,4 +19,8 @@ interface FacultyDetailView : BaseView {
 
     fun setAddButton()
 
+    fun showToolbar()
+
+    fun dismissToolbar()
+
 }

@@ -35,15 +35,13 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     /* */
     companion object {
         private const val ARGUMENT_ID = "ID"
-        private const val ARGUMENT_LAUNCHEDFROM = "LAUCNHED_FROM_ACTIVITY"
+        private const val ARGUMENT_LAUNCHED_FROM = "LAUNCHED_FROM_ACTIVITY"
 
-        /* TODO can be replaced with apply */
         fun newInstance(id: String,launchedFromActivity: Boolean = true): Fragment {
             val facultyDetailFragment = FacultyDetailFragment()
-            val args = Bundle()
-            args.apply {
+            val args = Bundle().apply {
                 putString(ARGUMENT_ID,id)
-                putBoolean(ARGUMENT_LAUNCHEDFROM,launchedFromActivity)
+                putBoolean(ARGUMENT_LAUNCHED_FROM,launchedFromActivity)
             }
             facultyDetailFragment.arguments = args
             return facultyDetailFragment
@@ -57,21 +55,28 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        /* setting up view , presenter , also extras from bundle getBundleData() */
         setupPresenter()
         getBundleData()
 
+        /* setup view */
         setupGridView()
-        presenter.checkFavoriteButton(facultyId)
         displayFacultyInfo()
 
         /* if it's launched from activity Toolbar should be displayed otherwise not */
-        toolbar.visibility = if(launchedFromActivity) View.VISIBLE else View.GONE
+        presenter.checkToolbarVisibility(launchedFromActivity)
+        /* if faculty is marked as favorite shows X button else Heart button */
+        presenter.checkFavoriteButton(facultyId)
 
         /* TODO move this to activity */
-        toolbar.setNavigationOnClickListener {  activity.onBackPressed() }
+        toolbar.setNavigationOnClickListener {
+            activity.onBackPressed()
+        }
 
         /* */
-        button_compareScores.setOnClickListener { startActivity(ComparePoints.getStartIntent(activity,facultyId))}
+        button_compareScores.setOnClickListener {
+            startActivity(ComparePoints.getStartIntent(activity,facultyId))
+        }
 
         /* TODO */
         button_add_to_favorite.setOnClickListener {
@@ -105,7 +110,7 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     }
 
     override fun getBundleData() {
-        launchedFromActivity = arguments.getBoolean(ARGUMENT_LAUNCHEDFROM)
+        launchedFromActivity = arguments.getBoolean(ARGUMENT_LAUNCHED_FROM)
         facultyId = arguments.getString(ARGUMENT_ID)
         currentFaculty = presenter.getFaculty(facultyId)
     }
@@ -121,5 +126,13 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     override fun setAddButton() = button_add_to_favorite.setImageResource(R.drawable.ic_favorite_border)
 
     override fun setRemoveButton() = button_add_to_favorite.setImageResource(R.drawable.ic_delete_cross)
+
+    override fun showToolbar() {
+        toolbar.visibility = View.VISIBLE
+    }
+
+    override fun dismissToolbar() {
+        toolbar.visibility = View.GONE
+    }
 
 }
