@@ -33,7 +33,7 @@ class FacultyListAdapter(private val activity: Activity,
         presenter.onBindViewHolder(position)
 
         holder.facultyCard.setOnClickListener {
-           presenter.onFacultyCardClick(isTwoPane)
+           presenter.onFacultyCardClick(position,isTwoPane)
         }
 
         holder.buttonFavorite.setOnClickListener {
