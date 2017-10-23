@@ -47,12 +47,9 @@ class FacultyListAdapter(private val activity: Activity,
     override fun getCurrentData() = presenter.getCurrentData()
 
     /* Filtering data with various filters , see FacultyAdapterPresenter.kt */
-    override fun filterData(filterForm: FilterForm) {
-        presenter.filterResults(filterForm)
-        notifyDataSetChanged()
-    }
+    override fun filterData(filterForm: FilterForm) = presenter.filterResults(filterForm)
 
-    /* */
+    /* resets data to original , first queried one */
     override fun resetData(data: ArrayList<Faculty>) = presenter.resetData(data)
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView), FacultyAdapterHolderView {

@@ -32,7 +32,8 @@ class ComparePoints : BaseActivity(R.id.container),ComparePointsView {
         private const val EXTRA_ID = "id"
 
         fun getStartIntent(context: Context,id: String): Intent
-                = Intent(context,ComparePoints::class.java).putExtra(EXTRA_ID,id)
+                = Intent(context,ComparePoints::class.java)
+                        .putExtra(EXTRA_ID,id)
 
     }
 
