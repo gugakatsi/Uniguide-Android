@@ -46,10 +46,10 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
         getBundleData()
 
         presenter.checkToolbarVisibility(launchedFromActivity)
-        presenter.setupUniversityProfile("ივანე ჯავახიშვილის სახელობის თბილისის სახელმწიფო უნივერსიტეტი")
+        presenter.setupUniversityProfile(universityName)
 
         button_faculties.setOnClickListener {
-
+            // TODO get all faculties by university
         }
     }
 

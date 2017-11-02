@@ -10,7 +10,7 @@
     <android.support.design.widget.AppBarLayout
         android:id="@+id/appBar"
         android:layout_width="match_parent"
-        android:layout_height="300dp"
+        android:layout_height="200dp"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         android:fitsSystemWindows="true">
 
@@ -61,8 +61,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                android:layout_marginLeft="5dp"
-                app:iconDrawableId="@drawable/ic_faculty"
+                app:iconDrawableId="@drawable/ic_info_outline_black_36dp"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="დასახელება"
                 app:subtitle="რაღაც ფაკულტეტი"/>
@@ -72,8 +71,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                android:layout_marginLeft="5dp"
-                app:iconDrawableId="@drawable/ic_id"
+                app:iconDrawableId="@drawable/ic_list_black_36dp"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="პროგრამის ინდექსი (პირველი 3 ციფრი)"
                 app:subtitle="რაღაც ფაკულტეტი"/>

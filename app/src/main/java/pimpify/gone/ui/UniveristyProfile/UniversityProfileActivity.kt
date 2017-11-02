@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import pimpify.gone.R
+import pimpify.gone.data.Models.University
 import pimpify.gone.ui.Base.BaseActivity
 
 /**
@@ -24,7 +25,10 @@ class UniversityProfileActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_university_profile)
 
-        // TODO
+        setFragment(
+                UniversityProfileFragment.newInstance(intent.extras.getString(EXTRA_UNIVERSITY_NAME),
+                true)
+        )
     }
 
     override fun onOptionsItemSelected(item: MenuItem?): Boolean {
