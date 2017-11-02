@@ -1,4 +1,4 @@
-package pimpify.gone.data.Interactors.local
+package pimpify.gone.data.Interactors.local.FacultyDbInteractor
 
 import io.realm.Realm
 import io.realm.RealmResults
@@ -9,7 +9,7 @@ import pimpify.gone.shared.mappers.Mapper
 /**
  * Realm Database Interactor  - class for interacting with (realm) database
  */
-class DatabaseInteractorImpl : DatabaseInteractor {
+class FacultyDbInteractorImpl : FacultyDbInteractor {
     override fun findFaculty(id: String): Faculty
             = Realm.getDefaultInstance()
                    .where(Faculty::class.java)

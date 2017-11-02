@@ -1,4 +1,4 @@
-package pimpify.gone.data.Interactors.local
+package pimpify.gone.data.Interactors.local.FacultyDbInteractor
 
 import io.realm.RealmResults
 import pimpify.gone.data.Models.Faculty.Faculty
@@ -7,7 +7,7 @@ import pimpify.gone.data.Models.Faculty.Subject
 /**
  * Created by el on 5/7/17.
  */
-interface DatabaseInteractor {
+interface FacultyDbInteractor {
 
     fun findFaculty(id: String): Faculty
 

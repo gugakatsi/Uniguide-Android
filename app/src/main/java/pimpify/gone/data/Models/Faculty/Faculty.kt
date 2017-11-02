@@ -9,7 +9,7 @@ import io.realm.annotations.RealmClass
  * Created by el on 5/7/17.
  */
 @RealmClass
-open class Faculty() :RealmObject(), Parcelable{
+open class Faculty() : RealmObject(), Parcelable {
     open var isFavorite: Boolean = false
     open var Adgilebi: Int = 0
     open var Gadasaxadi: Int = 0

@@ -1,13 +1,13 @@
 package pimpify.gone.ui.FacultyDetail
 
-import pimpify.gone.data.Interactors.local.DatabaseInteractor
+import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractor
 import pimpify.gone.data.Models.Faculty.Subject
 import pimpify.gone.ui.Base.BasePresenter
 
 /**
  * Created by el on 5/7/17.
  */
-class FacultyDetailPresenter(private val databaseInteractor: DatabaseInteractor) : BasePresenter<FacultyDetailView> {
+class FacultyDetailPresenter(private val databaseInteractor: FacultyDbInteractor) : BasePresenter<FacultyDetailView> {
     var view: FacultyDetailView ? = null
 
     override fun bind(view: FacultyDetailView) {

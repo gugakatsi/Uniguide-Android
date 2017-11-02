@@ -9,7 +9,7 @@ import android.view.ViewGroup
 import kotlinx.android.synthetic.main.fragment_faculty_detail_.*
 import kotlinx.android.synthetic.main.layout_faculty_details.*
 import pimpify.gone.R
-import pimpify.gone.data.Interactors.local.DatabaseInteractorImpl
+import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.shared.Adapters.SubjectListAdapter
 import pimpify.gone.shared.mappers.Mapper
@@ -91,7 +91,7 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     }
 
     override fun setupPresenter() {
-        presenter = FacultyDetailPresenter(DatabaseInteractorImpl())
+        presenter = FacultyDetailPresenter(FacultyDbInteractorImpl())
         presenter.bind(this)
     }
 

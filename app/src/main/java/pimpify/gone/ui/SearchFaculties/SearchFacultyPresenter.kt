@@ -1,12 +1,12 @@
 package pimpify.gone.ui.SearchFaculties
 
-import pimpify.gone.data.Interactors.local.DatabaseInteractor
+import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractor
 import pimpify.gone.ui.Base.BasePresenter
 
 /**
  * Created by el on 5/7/17.
  */
-class SearchFacultyPresenter(private val databaseInteractor: DatabaseInteractor) : BasePresenter<SearchFacultyView> {
+class SearchFacultyPresenter(private val databaseInteractor: FacultyDbInteractor) : BasePresenter<SearchFacultyView> {
 
     var view: SearchFacultyView? = null
 

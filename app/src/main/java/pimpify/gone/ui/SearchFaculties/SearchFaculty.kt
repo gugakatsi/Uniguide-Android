@@ -9,7 +9,7 @@ import android.os.Bundle
 import android.support.v7.widget.SearchView
 import android.view.Menu
 import pimpify.gone.R
-import pimpify.gone.data.Interactors.local.DatabaseInteractorImpl
+import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.shared.utils.dialogFactory
 import pimpify.gone.ui.Base.BaseActivity
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
@@ -70,7 +70,7 @@ class SearchFaculty : BaseActivity(R.id.container),SearchFacultyView {
     }
 
     override fun setupPresenter() {
-        presenter = SearchFacultyPresenter(DatabaseInteractorImpl())
+        presenter = SearchFacultyPresenter(FacultyDbInteractorImpl())
         presenter.bind(this)
     }
 

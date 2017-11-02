@@ -11,7 +11,7 @@ import kotlinx.android.synthetic.main.activity_subject_choose_result.*
 import kotlinx.android.synthetic.main.item_list.*
 import kotlinx.android.synthetic.main.layout_filter_sheet.*
 import pimpify.gone.R
-import pimpify.gone.data.Interactors.local.DatabaseInteractorImpl
+import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
@@ -121,7 +121,7 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
     }
 
     override fun setupPresenter() {
-        presenter = SubjectChooseResultPresenter(DatabaseInteractorImpl())
+        presenter = SubjectChooseResultPresenter(FacultyDbInteractorImpl())
         presenter.bind(this)
     }
 

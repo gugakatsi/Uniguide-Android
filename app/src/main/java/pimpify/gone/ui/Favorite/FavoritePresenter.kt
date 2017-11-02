@@ -1,12 +1,12 @@
 package pimpify.gone.ui.Favorite
 
-import pimpify.gone.data.Interactors.local.DatabaseInteractor
+import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractor
 import pimpify.gone.ui.Base.BasePresenter
 
 /**
  * Created by el on 5/7/17.
  */
-class FavoritePresenter(val databaseInteractor: DatabaseInteractor) : BasePresenter<FavoriteView> {
+class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePresenter<FavoriteView> {
     var view: FavoriteView ? = null
 
     override fun bind(view: FavoriteView) {
