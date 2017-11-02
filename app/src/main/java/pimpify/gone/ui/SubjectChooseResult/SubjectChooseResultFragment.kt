@@ -21,7 +21,7 @@ import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Base.BaseActivity
 
 
-class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
+class SubjectChooseResultFragment : BaseActivity(),SubjectChooseResultView {
     /* Key-s for saving data while configure changes or whateretete */
     private val LIST_STATE_KEY = "LIST_STATE_KEY"
     private val LIST_DATA_KEY = "LIST_DATA_KEY"
@@ -55,7 +55,7 @@ class SubjectChooseResult : BaseActivity(),SubjectChooseResultView {
             @param additionalSubject - მეხუთე საგანი , არასავალდებულო
         */
         fun getStartIntent(context: Context, subject: String, additionalSubject: String): Intent
-                = Intent(context, SubjectChooseResult::class.java)
+                = Intent(context, SubjectChooseResultFragment::class.java)
                     .putExtra(EXTRA_SUBJECT, subject)
                     .putExtra(EXTRA_ADDITIONAL_SUBJECT, additionalSubject)
     }

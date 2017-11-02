@@ -21,21 +21,21 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.SubjectChooseResult.SubjectChooseResult"
+            android:name=".ui.SubjectChooseResult.SubjectChooseResultFragment"
             android:parentActivityName=".ui.Main.MainActivity"
             android:label="@string/label_subject_choose_result" />
         <activity
-            android:name=".ui.FacultyDetail.FacultyDetail"
+            android:name=".ui.FacultyDetail.FacultyDetailActivity"
             android:theme="@style/AppTheme.NoActionBar"
             android:label="@string/label_faculty_details" />
 
         <activity
-            android:name=".ui.ComparePoints.ComparePoints"
+            android:name=".ui.ComparePoints.ComparePointsActivity"
             android:label="@string/label_compare_points"
             android:screenOrientation="portrait"/>
 
         <activity
-            android:name=".ui.SearchFaculties.SearchFaculty"
+            android:name=".ui.SearchFaculties.SearchFacultyActivity"
             android:label="@string/label_search_faculties"
             android:parentActivityName=".ui.Main.MainActivity"
             android:screenOrientation="portrait"

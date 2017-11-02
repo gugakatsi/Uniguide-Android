@@ -7,7 +7,7 @@
     android:orientation="vertical"
     android:animateLayoutChanges="true"
     tools:ignore="MissingPrefix"
-    tools:context="pimpify.gone.ui.SubjectChooser.SubjectChooser">
+    tools:context="pimpify.gone.ui.SubjectChooser.SubjectChooserFragment">
 
     <TextView
         android:id="@+id/text_choose_subjects"

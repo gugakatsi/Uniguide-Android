@@ -13,7 +13,7 @@ import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteract
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.shared.Adapters.SubjectListAdapter
 import pimpify.gone.shared.mappers.Mapper
-import pimpify.gone.ui.ComparePoints.ComparePoints
+import pimpify.gone.ui.ComparePoints.ComparePointsActivity
 import pimpify.gone.ui.FacultyDetail.FacultyDetailPresenter
 import pimpify.gone.ui.FacultyDetail.FacultyDetailView
 
@@ -75,7 +75,7 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
 
         /* */
         button_compareScores.setOnClickListener {
-            startActivity(ComparePoints.getStartIntent(activity,facultyId))
+            startActivity(ComparePointsActivity.getStartIntent(activity,facultyId))
         }
 
         /* TODO */

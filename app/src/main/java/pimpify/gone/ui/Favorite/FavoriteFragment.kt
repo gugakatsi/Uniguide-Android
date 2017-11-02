@@ -24,7 +24,7 @@ import pimpify.gone.shared.utils.viewUtils
 /**
  * A simple [Fragment] subclass.
  */
-class Favorite : Fragment(),FavoriteView {
+class FavoriteFragment : Fragment(),FavoriteView {
 
     /* */
     private lateinit var presenter: FavoritePresenter

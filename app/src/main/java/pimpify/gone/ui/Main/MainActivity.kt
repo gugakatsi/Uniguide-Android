@@ -11,11 +11,11 @@ import kotlinx.android.synthetic.main.app_bar_main.*
 import pimpify.gone.R
 import pimpify.gone.data.preferenceManager
 import pimpify.gone.ui.Base.BaseActivity
-import pimpify.gone.ui.Favorite.Favorite
-import pimpify.gone.ui.SearchFaculties.SearchFaculty
+import pimpify.gone.ui.Favorite.FavoriteFragment
+import pimpify.gone.ui.SearchFaculties.SearchFacultyActivity
 import pimpify.gone.ui.StaticPages.AboutAppFragment
 import pimpify.gone.ui.StaticPages.AboutExamsFragment
-import pimpify.gone.ui.SubjectChooser.SubjectChooser
+import pimpify.gone.ui.SubjectChooser.SubjectChooserFragment
 
 class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigationItemSelectedListener {
 
@@ -55,13 +55,13 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
     private fun setActiveFragment(fragmentId: Int) {
         when(fragmentId) {
             R.id.nav_subject_chooser -> {
-                setupFragment(SubjectChooser(),fragmentId)
+                setupFragment(SubjectChooserFragment(),fragmentId)
             }
             R.id.nav_favorite -> {
-                setupFragment(Favorite(),fragmentId)
+                setupFragment(FavoriteFragment(),fragmentId)
             }
             R.id.nav_search_faculties -> {
-                startActivity(SearchFaculty.getStartIntent(this))
+                startActivity(SearchFacultyActivity.getStartIntent(this))
             }
             R.id.nav_about_app -> {
                 setupFragment(AboutAppFragment(),fragmentId)
@@ -75,7 +75,7 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
     /* TODO naming */
     private fun setupFragment(fragment: Fragment,fragmentId: Int) {
         setFragment(fragment)
-        supportActionBar!!.setCustomTitle(fragmentId)
+        supportActionBar?.setCustomTitle(fragmentId)
         preferenceManager.saveKeyValue(fragmentId)
     }
 

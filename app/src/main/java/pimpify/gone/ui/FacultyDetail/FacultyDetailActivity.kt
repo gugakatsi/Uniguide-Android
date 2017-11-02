@@ -8,13 +8,13 @@ import pimpify.gone.R
 import pimpify.gone.ui.Base.BaseActivity
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 
-class FacultyDetail : BaseActivity(R.id.item_detail_container),FacultyDetailActivityView {
+class FacultyDetailActivity : BaseActivity(R.id.item_detail_container),FacultyDetailActivityView {
 
     companion object {
         private const val EXTRA_ID = "ID"
 
         fun getStartIntent(context: Context, id: String): Intent
-                = Intent(context, FacultyDetail::class.java)
+                = Intent(context, FacultyDetailActivity::class.java)
                     .putExtra(EXTRA_ID, id)
                     .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }

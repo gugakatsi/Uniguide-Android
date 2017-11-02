@@ -22,7 +22,7 @@ import pimpify.gone.ui.Base.BaseActivity
 /**
  * A simple [Fragment] subclass.
  */
-class ComparePoints : BaseActivity(R.id.container),ComparePointsView {
+class ComparePointsActivity : BaseActivity(R.id.container),ComparePointsView {
 
     private lateinit var presenter: ComparePointsPresenter
 
@@ -32,7 +32,7 @@ class ComparePoints : BaseActivity(R.id.container),ComparePointsView {
         private const val EXTRA_ID = "id"
 
         fun getStartIntent(context: Context,id: String): Intent
-                = Intent(context,ComparePoints::class.java)
+                = Intent(context, ComparePointsActivity::class.java)
                         .putExtra(EXTRA_ID,id)
 
     }

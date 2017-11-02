@@ -18,13 +18,13 @@ import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 /**
  * A simple [Fragment] subclass.
  */
-class SearchFaculty : BaseActivity(R.id.container),SearchFacultyView {
+class SearchFacultyActivity : BaseActivity(R.id.container),SearchFacultyView {
 
     private lateinit var presenter: SearchFacultyPresenter
 
     companion object {
         fun getStartIntent(context: Context): Intent
-                = Intent(context,SearchFaculty::class.java)
+                = Intent(context, SearchFacultyActivity::class.java)
                         .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     }
 
