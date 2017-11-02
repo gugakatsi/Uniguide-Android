@@ -1,7 +1,35 @@
 package pimpify.gone.ui.UniveristyProfile
 
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.view.MenuItem
+import pimpify.gone.R
+import pimpify.gone.ui.Base.BaseActivity
+
 /**
  * Created by desire-rawr on 11/2/17.
  */
-class UniversityProfileActivity {
+class UniversityProfileActivity : BaseActivity() {
+
+    companion object {
+        private const val EXTRA_UNIVERSITY_NAME = "UNIVERSITY_NAME"
+
+        fun getStartIntent(context: Context,universityName: String): Intent
+                = Intent(context,this::class.java)
+                        .putExtra(EXTRA_UNIVERSITY_NAME,universityName)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_university_profile)
+
+        // TODO
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        onBackPressed()
+        return super.onOptionsItemSelected(item)
+    }
+
 }

@@ -35,6 +35,10 @@
             android:screenOrientation="portrait"/>
 
         <activity
+            android:name=".ui.UniveristyProfile.UniversityProfileActivity"
+            android:screenOrientation="portrait"/>
+
+        <activity
             android:name=".ui.SearchFaculties.SearchFacultyActivity"
             android:label="@string/label_search_faculties"
             android:parentActivityName=".ui.Main.MainActivity"

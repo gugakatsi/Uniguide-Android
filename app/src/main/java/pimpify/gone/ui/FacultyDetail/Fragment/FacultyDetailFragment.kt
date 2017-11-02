@@ -39,17 +39,17 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
 
         fun newInstance(id: String,launchedFromActivity: Boolean = true): Fragment {
             val facultyDetailFragment = FacultyDetailFragment()
-            val args = Bundle().apply {
+            facultyDetailFragment.arguments = Bundle().apply {
                 putString(ARGUMENT_ID,id)
                 putBoolean(ARGUMENT_LAUNCHED_FROM,launchedFromActivity)
             }
-            facultyDetailFragment.arguments = args
             return facultyDetailFragment
         }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? = inflater.inflate(R.layout.fragment_faculty_detail_, container, false)
+                              savedInstanceState: Bundle?): View?
+            = inflater.inflate(R.layout.fragment_faculty_detail_, container, false)
 
 
     override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
