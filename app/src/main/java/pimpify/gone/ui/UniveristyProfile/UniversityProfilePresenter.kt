@@ -20,10 +20,18 @@ class UniversityProfilePresenter(private val facultiesDbInteractor: FacultyDbInt
         view = null
     }
 
-    fun checkToolbarVisibility() {}
+    fun checkToolbarVisibility(launchedFromActivity: Boolean) = when(launchedFromActivity) {
+        true -> view?.showToolbar()
+        false -> view?.dismissToolbar()
+    }
 
-    fun getUniversityInfo() {}
+    fun setupUniversityProfile(universityName: String)
+            = view?.setupUniversityProfileView(getUniversityInfo(universityName))
 
-    fun getUniversityFaculties() {}
+
+    private fun getUniversityInfo(universityName: String)
+            = universityDbInteractor.getUniversityInfo(universityName)
+
+    fun getUniversityFaculties(universityName: String) {}
 
 }

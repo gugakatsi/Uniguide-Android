@@ -5,9 +5,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import kotlinx.android.synthetic.main.fragment_university_profile.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.data.Interactors.local.UniversityDbInteractor.UniversityDbInteractorImpl
+import pimpify.gone.data.Models.University
 
 /**
  * Created by desire-rawr on 11/2/17.
@@ -36,6 +38,9 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
 
     override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        setupPresenter()
+        presenter.checkToolbarVisibility(false)
     }
 
     override fun onDestroy() {
@@ -46,6 +51,18 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
     override fun setupPresenter() {
         presenter = UniversityProfilePresenter(FacultyDbInteractorImpl(),UniversityDbInteractorImpl())
         presenter.bind(this)
+    }
+
+    override fun setupUniversityProfileView(universityInfo: University) {
+        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+    }
+
+    override fun showToolbar() {
+        toolbar.visibility = View.VISIBLE
+    }
+
+    override fun dismissToolbar() {
+        toolbar.visibility = View.GONE
     }
 
     private fun getBundleData() {
