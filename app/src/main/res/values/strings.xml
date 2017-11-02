@@ -11,7 +11,7 @@
     <string name="label_compare_points">შეადარეთ ქულები</string>
 
 
-    <SubjectChooserFragmentoser -->
+    <!-- SubjectChooserFragmentoser -->
     <string name="title_choose_subjects">აირჩიეთ საგნები</string>
     <string name="subject_georgian_hint">რამე ჰინტი</string>
     <string name="subject_unarebi_hint">აუცილებელი</string>
@@ -53,9 +53,9 @@
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="action_settings">Settings</string>
 
-    <SubjectChooseResultFragmentsult -->
+    <!-- SubjectChooseResultFragmentsult -->
 
-    <FacultyDetailActivitytail -->
+    <!-- FacultyDetailActivitytail -->
 
     <!-- Filter -->
     <string-array name="list_teachingLang">
@@ -140,9 +140,9 @@
         <item>ბაუ ინთერნეიშენალ უნივერსითი ბათუმი</item>
     </array>
 
-    <FavoriteFragmentrite -->
+    <!-- FavoriteFragment rite -->
 
-    <ComparePointsActivityints -->
+    <!-- ComparePointsActivity ints -->
 
     <!-- SearchFaculties -->
     <string name="searchable_hint">მაგ: 0010101</string>
