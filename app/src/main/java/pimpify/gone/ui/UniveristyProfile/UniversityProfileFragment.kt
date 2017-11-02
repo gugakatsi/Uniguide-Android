@@ -18,6 +18,9 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
 
     private lateinit var presenter: UniversityProfilePresenter
 
+    private lateinit var universityName: String
+    private var launchedFromActivity: Boolean = false
+
     companion object {
         private const val ARGUMENT_UNIVERSITY_NAME = "UNIVERSITY_NAME"
         private const val ARGUMENT_LAUNCHED_FROM_ACTIVITY = "LAUNCHED_FROM_ACTIVITY"
@@ -40,7 +43,14 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
         super.onViewCreated(view, savedInstanceState)
 
         setupPresenter()
-        presenter.checkToolbarVisibility(false)
+        getBundleData()
+
+        presenter.checkToolbarVisibility(launchedFromActivity)
+        presenter.setupUniversityProfile("ივანე ჯავახიშვილის სახელობის თბილისის სახელმწიფო უნივერსიტეტი")
+
+        button_faculties.setOnClickListener {
+
+        }
     }
 
     override fun onDestroy() {
@@ -54,7 +64,13 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
     }
 
     override fun setupUniversityProfileView(universityInfo: University) {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        info_university_name.setSubtitle(universityInfo.Saxeli)
+        info_programa.setSubtitle(universityInfo.Nomeri)
+        info_address.setSubtitle(universityInfo.Misamarti)
+        info_phone.setSubtitle(universityInfo.Telefoni)
+        info_email.setSubtitle(universityInfo.Email)
+        info_website.setSubtitle(universityInfo.Site)
+        text_more_info.text = universityInfo.Info
     }
 
     override fun showToolbar() {
@@ -66,7 +82,8 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
     }
 
     private fun getBundleData() {
-
+        universityName = arguments.getString(ARGUMENT_UNIVERSITY_NAME)
+        launchedFromActivity = arguments.getBoolean(ARGUMENT_LAUNCHED_FROM_ACTIVITY)
     }
 
 }

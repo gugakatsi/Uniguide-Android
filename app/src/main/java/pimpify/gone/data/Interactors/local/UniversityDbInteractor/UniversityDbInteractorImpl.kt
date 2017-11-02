@@ -12,7 +12,7 @@ class UniversityDbInteractorImpl : UniversityDbInteractor {
     override fun getUniversityInfo(universityName: String): University
             = Realm.getDefaultInstance()
                     .where(University::class.java)
-                    .equalTo("Saxeli",universityName)
+                    .contains("Saxeli",universityName)
                     .findFirst()
 
 
