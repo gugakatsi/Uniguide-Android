@@ -12,6 +12,8 @@ class UniversityProfilePresenter(private val facultiesDbInteractor: FacultyDbInt
 
     private var view: UniversityProfileView ? = null
 
+    private val IMAGE_VISIBILITY_LIMIT = 70 // determing whether logo should be visible or not
+
     override fun bind(view: UniversityProfileView) {
         this.view = view
     }
@@ -29,13 +31,15 @@ class UniversityProfilePresenter(private val facultiesDbInteractor: FacultyDbInt
         if (maxScrollSize != 0) {
             val currentScrollPercentage = (Math.abs(verticalOffSet)) * 100 / maxScrollSize
 
-            if (currentScrollPercentage >= 70) {
+            if (currentScrollPercentage >= IMAGE_VISIBILITY_LIMIT) {
                 if (view!!.isLogoVisible()) {
+                    view?.animateLogoInvisibility()
                     view?.dismissLogo()
                 }
             }
-            if (currentScrollPercentage < 70) {
+            if (currentScrollPercentage < IMAGE_VISIBILITY_LIMIT) {
                 if (view!!.isLogoVisible() == false) {
+                    view?.animateLogoVisibility()
                     view?.showLogo()
                 }
             }

@@ -60,7 +60,7 @@
                 android:id="@+id/info_university_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="20dp"
                 app:iconDrawableId="@drawable/ic_info_outline_black_36dp"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="დასახელება"
@@ -138,8 +138,7 @@
                 android:id="@+id/button_faculties"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
+                android:layout_margin="20dp"
                 android:background="@drawable/btn_compare_scores"
                 android:text="ფაკულტეტები"/>
 
@@ -148,8 +147,8 @@
 
     <ImageView
         android:id="@+id/image_university_logo"
-        android:layout_height="70dp"
-        android:layout_width="70dp"
+        android:layout_height="80dp"
+        android:layout_width="80dp"
         android:layout_margin="@dimen/activity_horizontal_margin"
         android:src="@drawable/logo_ivane_javakhishvilis_sakhelobis_tbilisis_sakhelmtsipo_universiteti"
         app:layout_anchor="@id/appBar"

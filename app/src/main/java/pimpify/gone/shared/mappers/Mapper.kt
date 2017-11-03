@@ -115,7 +115,7 @@ object Mapper {
             "120" to R.drawable.logo_kartul_amerikuli_universiteti,
             //Change!!!
             "020" to R.drawable.logo_davit_aghmasheneblis_sakhelobis_sakartvelos_erovnuli_tavdatsvis_akademia,
-            "019" to R.drawable.logo_kutaisis_univeristeti,
+            "019" to R.drawable.logo_kutaisis_universiteti,
             "153" to R.drawable.logo_sakartvelos_sazogadoebriv_sakmeta_instituti,
             "115" to R.drawable.logo_kavkasiis_saertashoriso_universiteti,
             "183" to R.drawable.logo_niu_vizhen_universiteti,

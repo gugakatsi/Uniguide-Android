@@ -31,6 +31,7 @@ class AboutAppFragment : Fragment() {
 
         /* TODO convert website and those values to res */
         return AboutPage(activity.baseContext)
+                    .setCustomFont("fonts/tbc.ttf")
                     .isRTL(false)
                     .setImage(R.drawable.ic_school)
                     .setDescription(getString(R.string.about))

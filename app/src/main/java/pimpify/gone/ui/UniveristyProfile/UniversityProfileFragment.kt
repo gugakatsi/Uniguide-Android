@@ -99,11 +99,11 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
     }
 
     override fun animateLogoVisibility() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+
     }
 
     override fun animateLogoInvisibility() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+
     }
 
     private fun getBundleData() {
