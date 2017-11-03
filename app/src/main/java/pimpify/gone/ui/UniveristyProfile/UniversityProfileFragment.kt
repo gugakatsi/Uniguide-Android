@@ -5,11 +5,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import kotlinx.android.synthetic.main.fragment_university_profile.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.data.Interactors.local.UniversityDbInteractor.UniversityDbInteractorImpl
 import pimpify.gone.data.Models.University
+import pimpify.gone.shared.utils.fontFactory
 
 /**
  * Created by desire-rawr on 11/2/17.
@@ -48,6 +50,10 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
         presenter.checkToolbarVisibility(launchedFromActivity)
         presenter.setupUniversityProfile(universityName)
 
+        appBar.addOnOffsetChangedListener { appBarLayout,verticalOffSet ->
+            presenter.checkLogoVisibility(appBarLayout.totalScrollRange,verticalOffSet)
+        }
+
         button_faculties.setOnClickListener {
             // TODO get all faculties by university
         }
@@ -71,6 +77,17 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
         info_email.setSubtitle(universityInfo.Email)
         info_website.setSubtitle(universityInfo.Site)
         text_more_info.text = universityInfo.Info
+        text_more_info.typeface = fontFactory.tbc(activity) //setting custom type face to info textview , TODO
+    }
+
+    override fun isLogoVisible(): Boolean = image_university_logo.visibility == View.VISIBLE
+
+    override fun showLogo() {
+        image_university_logo.visibility = View.VISIBLE
+    }
+
+    override fun dismissLogo() {
+        image_university_logo.visibility = View.GONE
     }
 
     override fun showToolbar() {
@@ -79,6 +96,14 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
 
     override fun dismissToolbar() {
         toolbar.visibility = View.GONE
+    }
+
+    override fun animateLogoVisibility() {
+        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+    }
+
+    override fun animateLogoInvisibility() {
+        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }
 
     private fun getBundleData() {

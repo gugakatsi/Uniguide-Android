@@ -13,6 +13,16 @@ interface UniversityProfileView : BaseView {
 
     fun dismissToolbar()
 
+    fun showLogo()
+
+    fun dismissLogo()
+
+    fun isLogoVisible(): Boolean
+
+    fun animateLogoInvisibility()
+
+    fun animateLogoVisibility()
+
     fun setupUniversityProfileView(universityInfo: University)
 
 }

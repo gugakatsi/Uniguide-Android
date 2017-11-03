@@ -90,7 +90,8 @@ class ComparePointsActivity : BaseActivity(R.id.container),ComparePointsView {
     }
 
     override fun showEmptyError() {
-        dialogFactory.errorDialog(this,"ქულები ამ ფაკულტეტისთვის არ არის ბაზაში",{ finish() }).show()
+        dialogFactory.errorDialog(this,"ქულები ამ ფაკულტეტისთვის არ არის ბაზაში")
+                     .onAny{_,_-> finish() }.show()
     }
 
     override fun showProgressDialog(title: String) {

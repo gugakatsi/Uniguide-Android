@@ -18,4 +18,6 @@ object fontFactory {
 
     fun dejavuSans(context: Context): Typeface = Typeface.createFromAsset(context.assets,"")
 
+    fun tbc(context: Context): Typeface = Typeface.createFromAsset(context.assets,"fonts/tbc.ttf")
+
 }

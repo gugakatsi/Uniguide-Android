@@ -11,7 +11,7 @@ import pimpify.gone.ui.Base.BaseActivity
 /**
  * Created by desire-rawr on 11/2/17.
  */
-class UniversityProfileActivity : BaseActivity() {
+class UniversityProfileActivity : BaseActivity(R.id.container) {
 
     companion object {
         private const val EXTRA_UNIVERSITY_NAME = "UNIVERSITY_NAME"
