@@ -3,9 +3,12 @@ package pimpify.gone.shared.mappers
 import pimpify.gone.R
 
 /**
- *  Mapper singleton - class which handles all mapping , for example activity - action bar title
- *  univeristy - background image of uni
- *  university - logo
+ *  Mapper singleton
+ *  Mapping relations like :
+     *  university - background image of uni
+     *  university - logo
+     *  activity/fragment - action bar title
+     *  Subject in Geo - Subject in Eng
  */
 object Mapper {
 

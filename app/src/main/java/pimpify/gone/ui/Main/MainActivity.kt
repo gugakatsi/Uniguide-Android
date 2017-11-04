@@ -68,8 +68,7 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
                 setupFragment(AboutAppFragment(),fragmentId)
             }
             R.id.nav_about_exam -> {
-                //setupFragment(AboutExamsFragment(),fragmentId)
-                setupFragment(UniversityProfileFragment.newInstance("",false),R.id.nav_about_app)
+                setupFragment(AboutExamsFragment(),fragmentId)
             }
         }
     }

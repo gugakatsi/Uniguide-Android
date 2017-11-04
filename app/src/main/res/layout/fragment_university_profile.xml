@@ -127,7 +127,7 @@
                 android:id="@+id/info_university_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
+                android:layout_marginLeft="5dp"
                 android:layout_marginTop="20dp"
                 app:iconDrawableId="@drawable/ic_info"
                 app:typeface="fonts/caps-head.ttf"
@@ -138,7 +138,7 @@
                 android:id="@+id/info_programa"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
+                android:layout_marginLeft="5dp"
                 android:layout_marginTop="5dp"
                 app:iconDrawableId="@drawable/ic_id"
                 app:typeface="fonts/caps-head.ttf"
@@ -195,8 +195,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="25dp"
-                android:text="დამატებითი ინფო : "
-                android:textStyle="bold" />
+                android:textColor="#000"
+                android:textStyle="bold"
+                android:text="დამატებითი ინფო : " />
 
             <TextView
                 android:id="@+id/text_more_info"
