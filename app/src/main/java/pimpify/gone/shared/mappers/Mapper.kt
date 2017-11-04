@@ -9,7 +9,7 @@ import pimpify.gone.R
  */
 object Mapper {
 
-    val SubjectMapper = hashMapOf<String,String>(
+    val SubjectMapper = hashMapOf (
             "ლიტერატურა" to "Literatura",
             "მათემატიკა" to "Matematika",
             "ისტორია" to "Istoria",
@@ -22,7 +22,7 @@ object Mapper {
             "სახვითი ხელოვნება" to "SemoqmedebitiTuri"
     )
 
-    private val BackgroundImageMapper = hashMapOf<String,Int>(
+    private val BackgroundImageMapper = hashMapOf (
             "001" to R.drawable.image_ivane_javakhishvilis_sakhelobis_tbilisis_sakhelmtsipo_universiteti,
             "006" to R.drawable.image_tbilisis_sakhelmtsipo_sameditsino_universiteti,
             "010" to R.drawable.image_ilias_sakhelmtsipo_universiteti,
@@ -92,7 +92,7 @@ object Mapper {
             //"191" to R.drawable.
     )
 
-    private val LogoMapper = hashMapOf<String,Int>(
+    private val LogoMapper = hashMapOf (
             "001" to R.drawable.logo_ivane_javakhishvilis_sakhelobis_tbilisis_sakhelmtsipo_universiteti,
             "006" to R.drawable.logo_tbilisis_sakhelmtsipo_sameditsino_universiteti,
             "010" to R.drawable.logo_ilias_sakhelmtsipo_universiteti,
@@ -163,7 +163,7 @@ object Mapper {
     )
 
     /* TODO move this to string res .xml */
-    val titleMapper = hashMapOf<Int,String>(
+    val titleMapper = hashMapOf (
             R.id.nav_favorite to "ფავორიტები",
             R.id.nav_subject_chooser to "არჩეული საგნები",
             R.id.nav_about_app to "აპლიკაციის შესახებ",

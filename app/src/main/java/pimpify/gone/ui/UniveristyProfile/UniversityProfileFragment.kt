@@ -70,6 +70,7 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
     }
 
     override fun setupUniversityProfileView(universityInfo: University) {
+        text_university_name.text = universityInfo.Saxeli
         info_university_name.setSubtitle(universityInfo.Saxeli)
         info_programa.setSubtitle(universityInfo.Nomeri)
         info_address.setSubtitle(universityInfo.Misamarti)
@@ -77,6 +78,8 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
         info_email.setSubtitle(universityInfo.Email)
         info_website.setSubtitle(universityInfo.Site)
         text_more_info.text = universityInfo.Info
+        button_faculties.typeface = fontFactory.tbc(activity)
+        text_university_name.typeface = fontFactory.tbc(activity)
         text_more_info.typeface = fontFactory.tbc(activity) //setting custom type face to info textview , TODO
     }
 
