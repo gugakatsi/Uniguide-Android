@@ -127,76 +127,85 @@
                 android:id="@+id/info_university_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
                 android:layout_marginTop="20dp"
                 app:iconDrawableId="@drawable/ic_info"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="დასახელება"
-                app:subtitle="რაღაც ფაკულტეტი"/>
+                app:subtitle="რაღაც ფაკულტეტი" />
 
             <pimpify.detailview.SubtitleView
                 android:id="@+id/info_programa"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
                 android:layout_marginTop="5dp"
                 app:iconDrawableId="@drawable/ic_id"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="პროგრამის ინდექსი (პირველი 3 ციფრი)"
-                app:subtitle="რაღაც ფაკულტეტი"/>
+                app:subtitle="რაღაც ფაკულტეტი" />
 
             <pimpify.detailview.SubtitleView
                 android:id="@+id/info_address"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="5dp"
                 android:layout_marginTop="5dp"
                 app:iconDrawableId="@drawable/ic_location"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="მისამართი"
-                app:subtitle="რაღაც ფაკულტეტი"/>
+                app:subtitle="რაღაც ფაკულტეტი" />
 
 
             <pimpify.detailview.SubtitleView
                 android:id="@+id/info_phone"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="5dp"
                 android:layout_marginTop="5dp"
                 app:iconDrawableId="@drawable/ic_phone"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="ტელეფონი"
-                app:subtitle="რაღაც ფაკულტეტი"/>
+                app:subtitle="რაღაც ფაკულტეტი" />
 
             <pimpify.detailview.SubtitleView
                 android:id="@+id/info_website"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="5dp"
                 android:layout_marginTop="5dp"
                 app:iconDrawableId="@drawable/ic_web"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="ვებსაიტი"
-                app:subtitle="რაღაც ფაკულტეტი"/>
+                app:subtitle="რაღაც ფაკულტეტი" />
 
 
             <pimpify.detailview.SubtitleView
                 android:id="@+id/info_email"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="5dp"
                 android:layout_marginTop="5dp"
                 app:iconDrawableId="@drawable/ic_mail"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="ელ-ფოსტა"
-                app:subtitle="რაღაც ფაკულტეტი"/>
+                app:subtitle="რაღაც ფაკულტეტი" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
+                android:layout_marginLeft="25dp"
                 android:text="დამატებითი ინფო : "
-                android:textStyle="bold"/>
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/text_more_info"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_margin="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="25dp"
+                android:layout_marginBottom="10dp"
                 android:padding="5dip"
                 android:textSize="13sp"
                 app:typeface="fonts/tbc.ttf" />
