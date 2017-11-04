@@ -128,7 +128,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                app:iconDrawableId="@drawable/ic_info_outline_black_36dp"
+                app:iconDrawableId="@drawable/ic_info"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="დასახელება"
                 app:subtitle="რაღაც ფაკულტეტი"/>
@@ -138,7 +138,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                app:iconDrawableId="@drawable/ic_list_black_36dp"
+                app:iconDrawableId="@drawable/ic_id"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="პროგრამის ინდექსი (პირველი 3 ციფრი)"
                 app:subtitle="რაღაც ფაკულტეტი"/>
@@ -148,7 +148,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                app:iconDrawableId="@drawable/ic_location_on_black_36dp"
+                app:iconDrawableId="@drawable/ic_location"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="მისამართი"
                 app:subtitle="რაღაც ფაკულტეტი"/>
@@ -159,7 +159,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                app:iconDrawableId="@drawable/ic_phone_black_36dp"
+                app:iconDrawableId="@drawable/ic_phone"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="ტელეფონი"
                 app:subtitle="რაღაც ფაკულტეტი"/>
@@ -169,7 +169,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                app:iconDrawableId="@drawable/ic_language_black_36dp"
+                app:iconDrawableId="@drawable/ic_web"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="ვებსაიტი"
                 app:subtitle="რაღაც ფაკულტეტი"/>
@@ -180,7 +180,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                app:iconDrawableId="@drawable/ic_mail_outline_black_36dp"
+                app:iconDrawableId="@drawable/ic_mail"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="ელ-ფოსტა"
                 app:subtitle="რაღაც ფაკულტეტი"/>
