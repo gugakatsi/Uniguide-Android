@@ -27,7 +27,7 @@ class AboutAppFragment : Fragment() {
 
         val footerElement = Element().setTitle(getString(R.string.footer_text))
                                      .setGravity(Gravity.LEFT)
-        val versionElement = Element().setTitle("ვერსია 1.0 ბეტა")
+        val versionElement = Element().setTitle("v 1.0 ბეტა")
 
         /* TODO convert website and those values to res */
         return AboutPage(activity.baseContext)
@@ -35,6 +35,7 @@ class AboutAppFragment : Fragment() {
                     .isRTL(false)
                     .setImage(R.drawable.ic_school)
                     .setDescription(getString(R.string.about))
+                    .addGroup("აპლიკაციის ვერსია")
                     .addItem(versionElement)
                     .addGroup(getString(R.string.contact_us))
                     .addEmail("support@uniguide.ge","ელ-ფოსტა")

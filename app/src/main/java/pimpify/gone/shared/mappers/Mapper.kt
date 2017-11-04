@@ -43,7 +43,6 @@ object Mapper {
             "033" to R.drawable.image_grigol_robakidzis_sakhelobis_universiteti,
             "064" to R.drawable.image_shavi_zghvis_saertashoriso_universtiteti,
             "120" to R.drawable.image_kartul_amerikuli_universiteti,
-            //Change!!!
             "020" to R.drawable.image_davit_aghmasheneblis_sakhelobis_sakartvelos_erovnuli_tavdatsvis_akademia,
             "019" to R.drawable.image_kutaisis_univeristeti,
             "153" to R.drawable.image_sakartvelos_sazogadoebriv_sakmeta_instituti,
@@ -113,7 +112,6 @@ object Mapper {
             "033" to R.drawable.logo_grigol_robakidzis_sakhelobis_universiteti,
             "064" to R.drawable.logo_shavi_zghvis_saertashoriso_universtiteti,
             "120" to R.drawable.logo_kartul_amerikuli_universiteti,
-            //Change!!!
             "020" to R.drawable.logo_davit_aghmasheneblis_sakhelobis_sakartvelos_erovnuli_tavdatsvis_akademia,
             "019" to R.drawable.logo_kutaisis_universiteti,
             "153" to R.drawable.logo_sakartvelos_sazogadoebriv_sakmeta_instituti,
@@ -162,7 +160,9 @@ object Mapper {
             "191" to R.drawable.logo_tbilisis_saertashoriso_akademia
     )
 
-    /* TODO move this to string res .xml */
+    /*
+        TODO move this to string res .xml
+    */
     val titleMapper = hashMapOf (
             R.id.nav_favorite to "ფავორიტები",
             R.id.nav_subject_chooser to "არჩეული საგნები",
