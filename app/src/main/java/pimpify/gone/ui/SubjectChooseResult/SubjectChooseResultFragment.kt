@@ -19,6 +19,9 @@ import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.Adapters.SpinnerAdapter
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Base.BaseActivity
+import android.support.v7.widget.RecyclerView
+
+
 
 
 class SubjectChooseResultFragment : BaseActivity(),SubjectChooseResultView {
@@ -94,6 +97,13 @@ class SubjectChooseResultFragment : BaseActivity(),SubjectChooseResultView {
         button_filter.setOnClickListener {
             presenter.onFilterButtonClicked()
         }
+
+        /* change fab visibility on scroll */
+        recyclerview_faculties.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView?, dx: Int, dy: Int) {
+                presenter.onRecycleViewScroll(dx, dy)
+            }
+        })
 
         /* Listening to bottom Sheet events ( filter sheet ) */
         BottomSheetBehavior.from(bottom_sheet).setBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {

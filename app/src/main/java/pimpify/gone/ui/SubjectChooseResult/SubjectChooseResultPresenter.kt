@@ -27,7 +27,15 @@ class SubjectChooseResultPresenter(private val databaseInteractor: FacultyDbInte
         view?.showFilterButton()
     }
 
-    fun getFaculties(subject: String,additionalSubject: String) = databaseInteractor.findFacultiesBySubjects(subject,additionalSubject)
+    fun onRecycleViewScroll(dx: Int, dy: Int) {
+        if (dy > 0) {
+            view?.dismissFilterButton()
+        } else if (dy < 0) {
+            view?.showFilterButton()
+        }
+    }
+
+    fun getFaculties(subject: String, additionalSubject: String) = databaseInteractor.findFacultiesBySubjects(subject,additionalSubject)
 
     /* TODO this method is untestable AF */
     fun filterData() {

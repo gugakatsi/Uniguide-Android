@@ -50,6 +50,10 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
         presenter.checkToolbarVisibility(launchedFromActivity)
         presenter.setupUniversityProfile(universityName)
 
+        toolbar.setNavigationOnClickListener {
+            activity.onBackPressed()
+        }
+
         appBar.addOnOffsetChangedListener { appBarLayout,verticalOffSet ->
             presenter.checkLogoVisibility(appBarLayout.totalScrollRange,verticalOffSet)
         }
