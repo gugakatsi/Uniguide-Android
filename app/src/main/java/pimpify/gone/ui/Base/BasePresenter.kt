@@ -8,4 +8,5 @@ interface BasePresenter<T: BaseView> {
     fun bind(view: T)
 
     fun unbind()
+
 }

@@ -26,7 +26,7 @@ class MainApplication : Application() {
         initDi()
     }
 
-    private fun initDi(){
+    private fun initDi() {
 
     }
 
