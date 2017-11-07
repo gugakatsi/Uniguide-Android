@@ -24,7 +24,7 @@
             app:expandedTitleMarginStart="48dp"
             app:expandedTitleMarginEnd="64dp"
             fontPath="fonts/caps-head.ttf"
-            app:title="აკაკი წერეთლის სახელობის რაღაც">
+            app:title="">
 
             <ImageView
                 android:id="@+id/image_university"

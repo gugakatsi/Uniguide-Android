@@ -1,4 +1,4 @@
-package pimpify.gone.ui.UniveristyProfile
+package pimpify.gone.ui.UniversityProfile
 
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractor
 import pimpify.gone.data.Interactors.local.UniversityDbInteractor.UniversityDbInteractor

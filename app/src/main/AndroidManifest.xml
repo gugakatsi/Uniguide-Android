@@ -35,7 +35,7 @@
             android:screenOrientation="portrait"/>
 
         <activity
-            android:name=".ui.UniveristyProfile.UniversityProfileActivity"
+            android:name=".ui.UniversityProfile.UniversityProfileActivity"
             android:theme="@style/AppTheme.NoActionBar"
             android:screenOrientation="portrait"/>
 

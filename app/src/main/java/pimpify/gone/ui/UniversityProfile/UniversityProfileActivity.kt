@@ -1,11 +1,10 @@
-package pimpify.gone.ui.UniveristyProfile
+package pimpify.gone.ui.UniversityProfile
 
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import pimpify.gone.R
-import pimpify.gone.data.Models.University
 import pimpify.gone.ui.Base.BaseActivity
 
 /**
@@ -17,13 +16,14 @@ class UniversityProfileActivity : BaseActivity(R.id.container) {
         private const val EXTRA_UNIVERSITY_NAME = "UNIVERSITY_NAME"
 
         fun getStartIntent(context: Context,universityName: String): Intent
-                = Intent(context,this::class.java)
+                = Intent(context,UniversityProfileActivity::class.java)
                         .putExtra(EXTRA_UNIVERSITY_NAME,universityName)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_university_profile)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         setFragment(
                 UniversityProfileFragment.newInstance(intent.extras.getString(EXTRA_UNIVERSITY_NAME),
@@ -32,7 +32,7 @@ class UniversityProfileActivity : BaseActivity(R.id.container) {
     }
 
     override fun onOptionsItemSelected(item: MenuItem?): Boolean {
-        onBackPressed()
+        if(item?.itemId == android.R.id.home) finish()
         return super.onOptionsItemSelected(item)
     }
 

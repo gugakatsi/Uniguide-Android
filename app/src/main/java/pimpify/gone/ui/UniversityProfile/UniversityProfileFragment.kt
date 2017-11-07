@@ -1,16 +1,16 @@
-package pimpify.gone.ui.UniveristyProfile
+package pimpify.gone.ui.UniversityProfile
 
 import android.app.Fragment
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import kotlinx.android.synthetic.main.fragment_university_profile.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.data.Interactors.local.UniversityDbInteractor.UniversityDbInteractorImpl
 import pimpify.gone.data.Models.University
+import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.shared.utils.fontFactory
 
 /**
@@ -70,6 +70,9 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
     }
 
     override fun setupUniversityProfileView(universityInfo: University) {
+        image_university.setImageResource(Mapper.getBackgroundImage(universityInfo.Nomeri))
+        image_university_logo.setImageResource(Mapper.getLogo(universityInfo.Nomeri))
+
         text_university_name.text = universityInfo.Saxeli
         info_university_name.setSubtitle(universityInfo.Saxeli)
         info_programa.setSubtitle(universityInfo.Nomeri)
@@ -78,6 +81,7 @@ class UniversityProfileFragment : Fragment(),UniversityProfileView {
         info_email.setSubtitle(universityInfo.Email)
         info_website.setSubtitle(universityInfo.Site)
         text_more_info.text = universityInfo.Info
+
         button_faculties.typeface = fontFactory.tbc(activity)
         text_university_name.typeface = fontFactory.tbc(activity)
         text_more_info.typeface = fontFactory.tbc(activity) //setting custom type face to info textview , TODO

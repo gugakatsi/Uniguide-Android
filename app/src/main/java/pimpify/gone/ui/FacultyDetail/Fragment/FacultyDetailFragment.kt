@@ -16,6 +16,7 @@ import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.ui.ComparePoints.ComparePointsActivity
 import pimpify.gone.ui.FacultyDetail.FacultyDetailPresenter
 import pimpify.gone.ui.FacultyDetail.FacultyDetailView
+import pimpify.gone.ui.UniversityProfile.UniversityProfileActivity
 
 
 /**
@@ -73,7 +74,11 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
             activity.onBackPressed()
         }
 
-        /* */
+        button_university_profile.setOnClickListener {
+            startActivity(UniversityProfileActivity.getStartIntent(activity,currentFaculty.Universiteti))
+        }
+
+        /* TODO extract to presenter */
         button_compareScores.setOnClickListener {
             startActivity(ComparePointsActivity.getStartIntent(activity,facultyId))
         }

@@ -16,7 +16,6 @@ import pimpify.gone.ui.SearchFaculties.SearchFacultyActivity
 import pimpify.gone.ui.StaticPages.AboutAppFragment
 import pimpify.gone.ui.StaticPages.AboutExamsFragment
 import pimpify.gone.ui.SubjectChooser.SubjectChooserFragment
-import pimpify.gone.ui.UniveristyProfile.UniversityProfileFragment
 
 class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigationItemSelectedListener {
 
