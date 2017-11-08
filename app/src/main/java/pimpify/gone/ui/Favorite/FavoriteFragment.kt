@@ -33,7 +33,9 @@ class FavoriteFragment : Fragment(),FavoriteView {
     private val REQUEST_CODE = 69
 
     /* helper for social media share */
-    private lateinit var socialUtils: socialNet
+    private val socialUtils: socialNet by lazy {
+        socialNet(activity)
+    }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? = inflater.inflate(R.layout.fragment_favorite, container, false)
@@ -42,9 +44,11 @@ class FavoriteFragment : Fragment(),FavoriteView {
         super.onViewCreated(view, savedInstanceState)
 
         setupPresenter()
-        socialUtils = socialNet(activity)
         setupRecyclerView()
-        button_share.setOnClickListener { presenter.share(recyclerview_favorite_faculties.adapter.itemCount) }
+
+        button_share.setOnClickListener {
+            presenter.share(recyclerview_favorite_faculties.adapter.itemCount)
+        }
     }
 
     override fun onDestroy() {

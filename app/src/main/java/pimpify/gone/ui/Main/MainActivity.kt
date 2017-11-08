@@ -20,15 +20,14 @@ import pimpify.gone.ui.SubjectChooser.SubjectChooserFragment
 class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigationItemSelectedListener {
 
     private val PREF_NAME = "FRAGMENT_ID"
-    private lateinit var preferenceManager: preferenceManager
+    private val preferenceManager: preferenceManager by lazy {
+        preferenceManager(this,PREF_NAME)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         setSupportActionBar(toolbar)
-
-        /**/
-        preferenceManager = preferenceManager(this, PREF_NAME)
 
         /* setting default fragment argument */
         setActiveFragment(getLastFragmentId())

@@ -83,19 +83,19 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
         changeButton(R.string.action_add_subject,R.drawable.ic_plus_resized)
     }
 
-    override fun changeButton(title: Int,icon: Int) {
+    override fun changeButton(title: Int, icon: Int) {
         button_add_subject.text = getString(title)
         button_add_subject.setCompoundDrawablesWithIntrinsicBounds((ContextCompat.getDrawable(view.context,icon)),null,null,null)
     }
 
     override fun showError(message: String) {
-        val snackbar = Snackbar.make(container,message,Snackbar.LENGTH_INDEFINITE)
+        val snackbar = Snackbar.make(container, message, Snackbar.LENGTH_INDEFINITE)
         snackbar.setAction("OK",{})
         snackbar.show()
     }
 
-    override fun startResultActivity(subject: String,additionalSubject: String) {
-        val intent  = SubjectChooseResultFragment.getStartIntent(view.context,subject,additionalSubject)
+    override fun startResultActivity(subject: String, additionalSubject: String) {
+        val intent  = SubjectChooseResultFragment.getStartIntent(view.context, subject, additionalSubject)
         startActivity(intent)
     }
 }

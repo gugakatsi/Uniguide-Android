@@ -27,18 +27,25 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     private lateinit var presenter: FacultyDetailPresenter
 
     /* tracking current faculty's id */
-    private lateinit var facultyId: String
-    private lateinit var currentFaculty: Faculty
+    private val facultyId: String by lazy {
+        arguments.getString(ARGUMENT_ID)
+    }
+
+    private val currentFaculty: Faculty by lazy {
+        presenter.getFaculty(facultyId)
+    }
 
     /* determines whether fragment is launched from activity or not */
-    private var launchedFromActivity: Boolean = false
+    private val launchedFromActivity: Boolean by lazy {
+        arguments.getBoolean(ARGUMENT_LAUNCHED_FROM)
+    }
 
     /* */
     companion object {
         private const val ARGUMENT_ID = "ID"
         private const val ARGUMENT_LAUNCHED_FROM = "LAUNCHED_FROM_ACTIVITY"
 
-        fun newInstance(id: String,launchedFromActivity: Boolean = true): Fragment {
+        fun newInstance(id: String, launchedFromActivity: Boolean = true): Fragment {
             val facultyDetailFragment = FacultyDetailFragment()
             facultyDetailFragment.arguments = Bundle().apply {
                 putString(ARGUMENT_ID,id)
@@ -56,11 +63,8 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        /* setting up view , presenter , also extras from bundle getBundleData() */
+        /* setting up view , presenter  */
         setupPresenter()
-        getBundleData()
-
-        /* setup view */
         setupGridView()
         displayFacultyInfo()
 
@@ -112,12 +116,6 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         info_credits.setSubtitle(currentFaculty.Kreditebi.toString())
         info_places.setSubtitle(currentFaculty.Adgilebi.toString())
         info_price.setSubtitle(currentFaculty.Gadasaxadi.toString())
-    }
-
-    override fun getBundleData() {
-        launchedFromActivity = arguments.getBoolean(ARGUMENT_LAUNCHED_FROM)
-        facultyId = arguments.getString(ARGUMENT_ID)
-        currentFaculty = presenter.getFaculty(facultyId)
     }
 
     override fun setupGridView() {

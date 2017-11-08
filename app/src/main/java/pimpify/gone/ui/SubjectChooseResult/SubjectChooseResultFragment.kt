@@ -177,9 +177,9 @@ class SubjectChooseResultFragment : BaseActivity(),SubjectChooseResultView {
                 android.R.layout.simple_dropdown_item_1line,
                 resources.getStringArray(R.array.list_universities))
         val teachingLangAdapter = SpinnerAdapter(this
-                ,R.layout.item_spinner,R.array.list_teachingLang)
+                , R.layout.item_spinner, R.array.list_teachingLang)
         val locationAdapter = SpinnerAdapter(this
-                ,R.layout.item_spinner,R.array.list_ciites)
+                , R.layout.item_spinner, R.array.list_ciites)
 
         textview_university.setAdapter(universityAdapter)
         spinner_location.adapter = locationAdapter
@@ -199,8 +199,8 @@ class SubjectChooseResultFragment : BaseActivity(),SubjectChooseResultView {
             else -> savedInstanceState.getParcelableArrayList(LIST_ORIGINAL_DATA_KEY)
         }
 
-        facultyListAdapter = FacultyListAdapter(this,checkTabletOrPhone(), FacultyAdapterPresenter(facultiesData!!))
-        viewUtils.setupRecyclerView(this,facultyListAdapter,recyclerview_faculties)
+        facultyListAdapter = FacultyListAdapter(this, checkTabletOrPhone(), FacultyAdapterPresenter(facultiesData!!))
+        viewUtils.setupRecyclerView(this, facultyListAdapter, recyclerview_faculties)
     }
 
     /* checks if user's device is tablet or mobile */

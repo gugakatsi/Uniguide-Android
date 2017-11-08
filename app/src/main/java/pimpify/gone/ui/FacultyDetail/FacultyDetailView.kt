@@ -9,8 +9,6 @@ interface FacultyDetailView : BaseView {
 
     fun displayFacultyInfo()
 
-    fun getBundleData()
-
     fun setupGridView()
 
     fun addToFavorites()
