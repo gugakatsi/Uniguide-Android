@@ -9,6 +9,10 @@ import pimpify.gone.ui.Base.BaseView
 
 interface UniversityProfileView : BaseView {
 
+    fun makeToolbarColorfull()
+
+    fun makeToolbarTransparent()
+
     fun showToolbar()
 
     fun dismissToolbar()

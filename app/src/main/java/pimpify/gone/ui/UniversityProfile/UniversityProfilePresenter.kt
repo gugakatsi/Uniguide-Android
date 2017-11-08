@@ -35,10 +35,12 @@ class UniversityProfilePresenter(private val facultiesDbInteractor: FacultyDbInt
                 if (view!!.isLogoVisible()) {
                     view?.animateLogoInvisibility()
                     view?.dismissLogo()
+                    view?.makeToolbarColorfull()
                 }
             }
             if (currentScrollPercentage < IMAGE_VISIBILITY_LIMIT) {
                 if (view!!.isLogoVisible() == false) {
+                    view?.makeToolbarTransparent()
                     view?.animateLogoVisibility()
                     view?.showLogo()
                 }
