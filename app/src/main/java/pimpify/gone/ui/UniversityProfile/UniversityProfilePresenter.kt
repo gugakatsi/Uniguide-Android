@@ -27,7 +27,7 @@ class UniversityProfilePresenter(private val facultiesDbInteractor: FacultyDbInt
         false -> view?.dismissToolbar()
     }
 
-    fun checkLogoVisibility(maxScrollSize: Int,verticalOffSet: Int) {
+    fun checkLogoVisibility(maxScrollSize: Int, verticalOffSet: Int) {
         if (maxScrollSize != 0) {
             val currentScrollPercentage = (Math.abs(verticalOffSet)) * 100 / maxScrollSize
 

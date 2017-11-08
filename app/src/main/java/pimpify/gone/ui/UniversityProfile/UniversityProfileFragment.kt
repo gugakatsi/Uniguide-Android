@@ -1,10 +1,10 @@
 package pimpify.gone.ui.UniversityProfile
 
 import android.app.Fragment
-import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Bundle
+import android.support.v7.graphics.Palette
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -24,7 +24,7 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
 
     private lateinit var presenter: UniversityProfilePresenter
 
-    private val universityName: String by lazy {
+    private val universityId: String by lazy {
         arguments.getString(ARGUMENT_UNIVERSITY_NAME)
     }
 
@@ -32,17 +32,18 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
         arguments.getBoolean(ARGUMENT_LAUNCHED_FROM_ACTIVITY)
     }
 
-    /* GOD SAVE ALL OF US */
-    private var generatedToolbarColor: Int = 0
+    private val extractedPalette: HashMap<String,Palette.Swatch> by lazy {
+        getColorPalette(universityId)
+    }
 
     companion object {
         private const val ARGUMENT_UNIVERSITY_NAME = "UNIVERSITY_NAME"
         private const val ARGUMENT_LAUNCHED_FROM_ACTIVITY = "LAUNCHED_FROM_ACTIVITY"
 
-        fun newInstance(universityName: String, launchedFromActivity: Boolean) : Fragment {
+        fun newInstance(universityId: String, launchedFromActivity: Boolean): Fragment {
             val fragment = UniversityProfileFragment()
             fragment.arguments = Bundle().apply {
-                putString(ARGUMENT_UNIVERSITY_NAME,universityName)
+                putString(ARGUMENT_UNIVERSITY_NAME,universityId)
                 putBoolean(ARGUMENT_LAUNCHED_FROM_ACTIVITY,launchedFromActivity)
             }
             return fragment
@@ -58,14 +59,14 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
         setupPresenter()
 
         presenter.checkToolbarVisibility(launchedFromActivity)
-        presenter.setupUniversityProfile(universityName)
+        presenter.setupUniversityProfile(universityId)
 
         toolbar.setNavigationOnClickListener {
             activity.onBackPressed()
         }
 
         appBar.addOnOffsetChangedListener { appBarLayout,verticalOffSet ->
-            presenter.checkLogoVisibility(appBarLayout.totalScrollRange,verticalOffSet)
+            presenter.checkLogoVisibility(appBarLayout.totalScrollRange, verticalOffSet)
         }
 
         button_faculties.setOnClickListener {
@@ -79,15 +80,14 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
     }
 
     override fun setupPresenter() {
-        presenter = UniversityProfilePresenter(FacultyDbInteractorImpl(),UniversityDbInteractorImpl())
+        presenter = UniversityProfilePresenter(FacultyDbInteractorImpl(), UniversityDbInteractorImpl())
         presenter.bind(this)
     }
 
     override fun setupUniversityProfileView(universityInfo: University) {
-        /* TODO TODO TODO  */
-        generatedToolbarColor = getColorPalette(BitmapFactory.decodeResource(resources,Mapper.getLogo(universityInfo.Nomeri)))["vibrant"]!!.rgb
+        setupColorPalette()
+        setupTypefaces()
 
-        setupColorPalette(universityInfo.Nomeri)
         image_university.setImageResource(Mapper.getBackgroundImage(universityInfo.Nomeri))
         image_university_logo.setImageResource(Mapper.getLogo(universityInfo.Nomeri))
 
@@ -99,13 +99,9 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
         info_email.setSubtitle(universityInfo.Email)
         info_website.setSubtitle(universityInfo.Site)
         text_more_info.text = universityInfo.Info
-
-        button_faculties.typeface = fontFactory.tbc(activity)
-        text_university_name.typeface = fontFactory.tbc(activity)
-        text_more_info.typeface = fontFactory.tbc(activity) //setting custom type face to info textview , TODO
     }
 
-    override fun makeToolbarColorfull() = toolbar.setBackgroundColor(generatedToolbarColor)
+    override fun makeToolbarColorfull() = toolbar.setBackgroundColor(extractedPalette["vibrant"]!!.rgb)
 
     override fun makeToolbarTransparent() = toolbar.setBackgroundColor(Color.TRANSPARENT)
 
@@ -135,10 +131,15 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
 
     }
 
-    private fun setupColorPalette(id: String) {
-        val extractedPalettes = getColorPalette(BitmapFactory.decodeResource(resources,Mapper.getLogo(id)))
-        view_padding.setBackgroundColor(extractedPalettes["vibrant"]!!.rgb)
-        view_padding_border.setBackgroundColor(extractedPalettes["lightVibrant"]!!.rgb)
+    private fun setupColorPalette() {
+        view_padding.setBackgroundColor(extractedPalette["vibrant"]!!.rgb)
+        view_padding_border.setBackgroundColor(extractedPalette["lightVibrant"]!!.rgb)
+    }
+
+    private fun setupTypefaces() {
+        button_faculties.typeface = fontFactory.tbc(activity)
+        text_university_name.typeface = fontFactory.tbc(activity)
+        text_more_info.typeface = fontFactory.tbc(activity) //setting custom type face to info textview , TODO
     }
 
 }

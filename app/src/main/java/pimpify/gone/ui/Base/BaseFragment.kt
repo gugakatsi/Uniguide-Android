@@ -2,15 +2,17 @@ package pimpify.gone.ui.Base
 
 import android.app.Fragment
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.support.v7.graphics.Palette
+import pimpify.gone.shared.mappers.Mapper
 
 /**
  * Created by el on 7/29/17.
  */
 abstract class BaseFragment : Fragment() {
 
-    fun getColorPalette(bitmap: Bitmap): HashMap<String, Palette.Swatch?> {
-        val palette = Palette.from(bitmap).generate()
+    fun getColorPalette(id: String): HashMap<String, Palette.Swatch> {
+        val palette = Palette.from(BitmapFactory.decodeResource(resources, Mapper.getLogo(id))).generate()
         val vibrantSwatch = getVibrantSwatch(palette)
         return hashMapOf("vibrant" to vibrantSwatch, "lightVibrant" to getLightVibrantSwatch(palette,vibrantSwatch))
     }

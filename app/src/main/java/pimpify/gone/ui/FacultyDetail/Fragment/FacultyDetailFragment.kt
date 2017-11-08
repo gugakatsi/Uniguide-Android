@@ -75,7 +75,7 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         }
 
         button_university_profile.setOnClickListener {
-            startActivity(UniversityProfileActivity.getStartIntent(activity,currentFaculty.Universiteti))
+            startActivity(UniversityProfileActivity.getStartIntent(activity,currentFaculty.id()))
         }
 
         /* TODO extract to presenter */

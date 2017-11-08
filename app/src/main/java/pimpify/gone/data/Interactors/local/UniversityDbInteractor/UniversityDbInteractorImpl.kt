@@ -9,10 +9,10 @@ import pimpify.gone.data.Models.University
  */
 class UniversityDbInteractorImpl : UniversityDbInteractor {
 
-    override fun getUniversityInfo(universityName: String): University
+    override fun getUniversityInfo(universityId: String): University
             = Realm.getDefaultInstance()
                     .where(University::class.java)
-                    .contains("Saxeli",universityName)
+                    .contains("Nomeri",universityId)
                     .findFirst()
 
 

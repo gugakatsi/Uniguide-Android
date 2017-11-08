@@ -33,7 +33,7 @@ class AboutAppFragment : Fragment() {
         return AboutPage(activity.baseContext)
                     .setCustomFont("fonts/tbc.ttf")
                     .isRTL(false)
-                    .setImage(R.drawable.ic_school)
+                    .setImage(R.drawable.ic_uniguide_logo)
                     .setDescription(getString(R.string.about))
                     .addGroup("აპლიკაციის ვერსია")
                     .addItem(versionElement)
