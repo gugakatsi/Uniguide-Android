@@ -35,7 +35,7 @@ class SubjectChooseResultPresenter(private val databaseInteractor: FacultyDbInte
         }
     }
 
-    fun getFaculties(subject: String, additionalSubject: String) = databaseInteractor.findFacultiesBySubjects(subject,additionalSubject)
+    fun getFaculties(subject: String, additionalSubject: String) = databaseInteractor.findFacultiesBySubjects(subject, additionalSubject)
 
     /* TODO this method is untestable AF */
     fun filterData() {

@@ -15,7 +15,7 @@ import pimpify.gone.ui.Favorite.FavoriteFragment
 import pimpify.gone.ui.SearchFaculties.SearchFacultyActivity
 import pimpify.gone.ui.StaticPages.AboutAppFragment
 import pimpify.gone.ui.StaticPages.AboutExamsFragment
-import pimpify.gone.ui.SubjectChooser.SubjectChooserActivity
+import pimpify.gone.ui.SubjectChooser.SubjectChooserFragment
 
 class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigationItemSelectedListener {
 
@@ -54,7 +54,7 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
     private fun setActiveFragment(fragmentId: Int) {
         when(fragmentId) {
             R.id.nav_subject_chooser -> {
-                setupFragment(SubjectChooserActivity(), fragmentId)
+                setupFragment(SubjectChooserFragment(), fragmentId)
             }
             R.id.nav_favorite -> {
                 setupFragment(FavoriteFragment(), fragmentId)

@@ -21,7 +21,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.SubjectChooseResult.SubjectChooseResultFragment"
+            android:name=".ui.SubjectChooseResult.SubjectChooseResultActivity"
             android:parentActivityName=".ui.Main.MainActivity"
             android:label="@string/label_subject_choose_result" />
         <activity

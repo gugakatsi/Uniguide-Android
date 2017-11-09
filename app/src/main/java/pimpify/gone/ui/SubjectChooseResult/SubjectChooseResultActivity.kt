@@ -24,7 +24,7 @@ import android.support.v7.widget.RecyclerView
 
 
 
-class SubjectChooseResultFragment : BaseActivity(),SubjectChooseResultView {
+class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     /* Key-s for saving data while configure changes or whateretete */
     private val LIST_STATE_KEY = "LIST_STATE_KEY"
     private val LIST_DATA_KEY = "LIST_DATA_KEY"
@@ -58,7 +58,7 @@ class SubjectChooseResultFragment : BaseActivity(),SubjectChooseResultView {
             @param additionalSubject - მეხუთე საგანი , არასავალდებულო
         */
         fun getStartIntent(context: Context, subject: String, additionalSubject: String): Intent
-                = Intent(context, SubjectChooseResultFragment::class.java)
+                = Intent(context, SubjectChooseResultActivity::class.java)
                     .putExtra(EXTRA_SUBJECT, subject)
                     .putExtra(EXTRA_ADDITIONAL_SUBJECT, additionalSubject)
     }

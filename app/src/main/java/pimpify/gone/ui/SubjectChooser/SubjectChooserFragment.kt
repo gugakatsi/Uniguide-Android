@@ -12,13 +12,13 @@ import kotlinx.android.synthetic.main.fragment_subject_chooser.*
 import kotlinx.android.synthetic.main.fragment_subject_chooser.view.*
 import pimpify.gone.R
 import pimpify.gone.shared.Adapters.SpinnerAdapter
-import pimpify.gone.ui.SubjectChooseResult.SubjectChooseResultFragment
+import pimpify.gone.ui.SubjectChooseResult.SubjectChooseResultActivity
 
 
 /**
  * A simple [Fragment] subclass.
  */
-class SubjectChooserActivity : Fragment(),SubjectChooserView {
+class SubjectChooserFragment : Fragment(),SubjectChooserView {
 
     private lateinit var presenter: SubjectChooserPresenter
 
@@ -95,7 +95,7 @@ class SubjectChooserActivity : Fragment(),SubjectChooserView {
     }
 
     override fun startResultActivity(subject: String, additionalSubject: String) {
-        val intent  = SubjectChooseResultFragment.getStartIntent(view.context, subject, additionalSubject)
+        val intent  = SubjectChooseResultActivity.getStartIntent(view.context, subject, additionalSubject)
         startActivity(intent)
     }
 }
