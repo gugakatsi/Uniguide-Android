@@ -15,7 +15,7 @@ import pimpify.gone.ui.Favorite.FavoriteFragment
 import pimpify.gone.ui.SearchFaculties.SearchFacultyActivity
 import pimpify.gone.ui.StaticPages.AboutAppFragment
 import pimpify.gone.ui.StaticPages.AboutExamsFragment
-import pimpify.gone.ui.SubjectChooser.SubjectChooserFragment
+import pimpify.gone.ui.SubjectChooser.SubjectChooserActivity
 
 class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigationItemSelectedListener {
 
@@ -54,25 +54,25 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
     private fun setActiveFragment(fragmentId: Int) {
         when(fragmentId) {
             R.id.nav_subject_chooser -> {
-                setupFragment(SubjectChooserFragment(),fragmentId)
+                setupFragment(SubjectChooserActivity(), fragmentId)
             }
             R.id.nav_favorite -> {
-                setupFragment(FavoriteFragment(),fragmentId)
+                setupFragment(FavoriteFragment(), fragmentId)
             }
             R.id.nav_search_faculties -> {
                 startActivity(SearchFacultyActivity.getStartIntent(this))
             }
             R.id.nav_about_app -> {
-                setupFragment(AboutAppFragment(),fragmentId)
+                setupFragment(AboutAppFragment(), fragmentId)
             }
             R.id.nav_about_exam -> {
-                setupFragment(AboutExamsFragment(),fragmentId)
+                setupFragment(AboutExamsFragment(), fragmentId)
             }
         }
     }
 
     /* TODO naming */
-    private fun setupFragment(fragment: Fragment,fragmentId: Int) {
+    private fun setupFragment(fragment: Fragment, fragmentId: Int) {
         setFragment(fragment)
         supportActionBar?.setCustomTitle(fragmentId)
         preferenceManager.saveKeyValue(fragmentId)

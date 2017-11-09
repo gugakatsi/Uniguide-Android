@@ -18,7 +18,7 @@ import pimpify.gone.ui.SubjectChooseResult.SubjectChooseResultFragment
 /**
  * A simple [Fragment] subclass.
  */
-class SubjectChooserFragment : Fragment(),SubjectChooserView {
+class SubjectChooserActivity : Fragment(),SubjectChooserView {
 
     private lateinit var presenter: SubjectChooserPresenter
 
@@ -53,10 +53,10 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
     }
 
     override fun setupSpinners() {
-        val adapterGeorgian = SpinnerAdapter(activity,R.layout.item_spinner_gray,R.array.georgian)
-        val adapterUnarebi = SpinnerAdapter(activity,R.layout.item_spinner_gray,R.array.unarebi)
-        val adapterForeign= SpinnerAdapter(activity,R.layout.item_spinner_gray,R.array.foreign)
-        val adapterElectiveSubject = SpinnerAdapter(activity,R.layout.item_spinner_gray,R.array.elective_subject)
+        val adapterGeorgian = SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.georgian)
+        val adapterUnarebi = SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.unarebi)
+        val adapterForeign= SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.foreign)
+        val adapterElectiveSubject = SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.elective_subject)
 
         spinner_native_georgian.adapter = adapterGeorgian
         spinner_unarebi.adapter = adapterUnarebi

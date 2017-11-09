@@ -52,13 +52,22 @@
 
     <style name="filter_autocomplete">
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_width">200dp</item>
-        <item name="android:layout_gravity">bottom</item>
-        <item name="android:gravity">bottom</item>
-        <item name="android:layout_marginLeft">20dp</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_marginLeft">10dp</item>
+        <item name="android:layout_marginRight">15dp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:textColor">#fff</item>
         <item name="backgroundTint">#fff</item>
+    </style>
+
+    <style name="TextLabel" parent="TextAppearance.AppCompat">
+        <!-- Hint color and label color in FALSE state -->
+        <item name="android:textColorHint">#fff</item>
+        <item name="android:textSize">20sp</item>
+        <!-- Label color in TRUE state and bar color FALSE and TRUE State -->
+        <item name="colorAccent">@color/accent</item>
+        <item name="colorControlNormal">#fff</item>
+        <item name="colorControlActivated">#fff</item>
     </style>
 
     <!-- CollapsingAppBar -->

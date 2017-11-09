@@ -26,8 +26,7 @@
         android:src="@drawable/ic_filter_list"
         app:elevation="15dp"
         app:backgroundTint="@color/primary_dark"
-        app:borderWidth="0dp"
-        />
+        app:borderWidth="0dp" />
 
     <include layout="@layout/layout_filter_sheet"/>
 

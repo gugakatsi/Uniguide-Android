@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/bottom_sheet"
     android:layout_width="match_parent"
-    android:layout_height="300dp"
+    android:layout_height="290dp"
     android:background="#00B7F2"
     android:orientation="vertical"
     app:behavior_hideable="true"
@@ -57,61 +57,51 @@
             android:layout_width="wrap_content" />
     </LinearLayout>
 
-    <!-- -->
-    <LinearLayout style="@style/filter_linear_layout">
-        <TextView
-            style="@style/filter_textview"
-            android:layout_width="wrap_content"
-            android:text="უნივერსიტეტი"/>
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+    <android.support.design.widget.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:theme="@style/TextLabel">
 
         <AutoCompleteTextView
             style="@style/filter_autocomplete"
             android:id="@+id/textview_university"
-            android:hint="მაგალითად : ივანე ჯავახიშვილის სახელობის...."
+            android:hint="უნივერსიტეტი , მაგალითად : ივანე ჯავახიშვილის სახელობის...."
             android:completionThreshold="1"
             android:inputType="textAutoComplete"/>
-    </LinearLayout>
+
+    </android.support.design.widget.TextInputLayout>
 
     <!-- -->
-    <LinearLayout style="@style/filter_linear_layout">
-        <TextView
-            style="@style/filter_textview"
-            android:layout_width="wrap_content"
-            android:text="მაქს. გადასახადი"/>
+    <android.support.design.widget.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:theme="@style/TextLabel">
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <AutoCompleteTextView
+        <android.support.design.widget.TextInputEditText
             style="@style/filter_autocomplete"
             android:id="@+id/textview_price"
-            android:hint="მაგ: 3100"
+            android:hint="მაქს. გადასახადი, მაგ: 3100"
             android:inputType="number"/>
-    </LinearLayout>
+
+    </android.support.design.widget.TextInputLayout>
 
     <!-- -->
-    <LinearLayout style="@style/filter_linear_layout">
-        <TextView
-            style="@style/filter_textview"
-            android:layout_width="wrap_content"
-            android:text="მინ. ადგილები"/>
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+    <android.support.design.widget.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/TextLabel">
 
-        <android.support.v7.widget.AppCompatAutoCompleteTextView
+        <android.support.design.widget.TextInputEditText
             android:id="@+id/textview_space"
             style="@style/filter_autocomplete"
-            android:hint="მაგ: 50"
+            android:layout_marginTop="5dp"
+            android:hint="მინ. ადგილები, მაგ: 50"
+            android:textColorHint="#fff"
             android:inputType="number"/>
-    </LinearLayout>
+
+    </android.support.design.widget.TextInputLayout>
+
 </LinearLayout>
