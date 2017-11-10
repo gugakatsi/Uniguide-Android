@@ -13,11 +13,11 @@ import pimpify.gone.ui.Base.BaseActivity
 class UniversityProfileActivity : BaseActivity(R.id.container) {
 
     companion object {
-        private const val EXTRA_UNIVERSITY_NAME = "UNIVERSITY_NAME"
+        private const val EXTRA_UNIVERSITY_ID = "UNIVERSITY_ID"
 
         fun getStartIntent(context: Context,universityName: String): Intent
                 = Intent(context,UniversityProfileActivity::class.java)
-                        .putExtra(EXTRA_UNIVERSITY_NAME,universityName)
+                        .putExtra(EXTRA_UNIVERSITY_ID,universityName)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,7 +26,7 @@ class UniversityProfileActivity : BaseActivity(R.id.container) {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         setFragment(
-                UniversityProfileFragment.newInstance(intent.extras.getString(EXTRA_UNIVERSITY_NAME),
+                UniversityProfileFragment.newInstance(intent.extras.getString(EXTRA_UNIVERSITY_ID),
                 true)
         )
     }

@@ -1,9 +1,12 @@
 package pimpify.gone.ui.UniversityProfile
 
+import android.app.ActionBar
 import android.app.Fragment
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
+import android.support.design.widget.CoordinatorLayout
 import android.support.v7.graphics.Palette
 import android.view.LayoutInflater
 import android.view.View
@@ -65,7 +68,7 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
             activity.onBackPressed()
         }
 
-        appBar.addOnOffsetChangedListener { appBarLayout,verticalOffSet ->
+        appBar.addOnOffsetChangedListener { appBarLayout, verticalOffSet ->
             presenter.checkLogoVisibility(appBarLayout.totalScrollRange, verticalOffSet)
         }
 
@@ -134,6 +137,10 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
     private fun setupColorPalette() {
         view_padding.setBackgroundColor(extractedPalette["vibrant"]!!.rgb)
         view_padding_border.setBackgroundColor(extractedPalette["lightVibrant"]!!.rgb)
+
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            activity.window.statusBarColor = extractedPalette["lightVibrant"]!!.rgb
+        }
     }
 
     private fun setupTypefaces() {
