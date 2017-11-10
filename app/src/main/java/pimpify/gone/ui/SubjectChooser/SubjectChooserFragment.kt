@@ -52,19 +52,6 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
         presenter.bind(this)
     }
 
-    override fun setupSpinners() {
-        val adapterGeorgian = SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.georgian)
-        val adapterUnarebi = SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.unarebi)
-        val adapterForeign= SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.foreign)
-        val adapterElectiveSubject = SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.elective_subject)
-
-        spinner_native_georgian.adapter = adapterGeorgian
-        spinner_unarebi.adapter = adapterUnarebi
-        spinner_foreign.adapter = adapterForeign
-        spinner_elective_subject.adapter = adapterElectiveSubject
-        spinner_additional_subject.adapter = adapterElectiveSubject
-    }
-
     override fun getSubject(): String = spinner_elective_subject.selectedItem.toString()
 
     override fun getSubjectAdditional(): String = view?.spinner_additional_subject?.selectedItem.toString()
@@ -83,11 +70,6 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
         changeButton(R.string.action_add_subject,R.drawable.ic_plus_resized)
     }
 
-    override fun changeButton(title: Int, icon: Int) {
-        button_add_subject.text = getString(title)
-        button_add_subject.setCompoundDrawablesWithIntrinsicBounds((ContextCompat.getDrawable(view.context,icon)),null,null,null)
-    }
-
     override fun showError(message: String) {
         val snackbar = Snackbar.make(container, message, Snackbar.LENGTH_INDEFINITE)
         snackbar.setAction("OK",{})
@@ -97,5 +79,23 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
     override fun startResultActivity(subject: String, additionalSubject: String) {
         val intent  = SubjectChooseResultActivity.getStartIntent(view.context, subject, additionalSubject)
         startActivity(intent)
+    }
+
+    private fun changeButton(title: Int, icon: Int) {
+        button_add_subject.text = getString(title)
+        button_add_subject.setCompoundDrawablesWithIntrinsicBounds((ContextCompat.getDrawable(view.context,icon)),null,null,null)
+    }
+
+    private fun setupSpinners() {
+        val adapterGeorgian = SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.georgian)
+        val adapterUnarebi = SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.unarebi)
+        val adapterForeign= SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.foreign)
+        val adapterElectiveSubject = SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.elective_subject)
+
+        spinner_native_georgian.adapter = adapterGeorgian
+        spinner_unarebi.adapter = adapterUnarebi
+        spinner_foreign.adapter = adapterForeign
+        spinner_elective_subject.adapter = adapterElectiveSubject
+        spinner_additional_subject.adapter = adapterElectiveSubject
     }
 }

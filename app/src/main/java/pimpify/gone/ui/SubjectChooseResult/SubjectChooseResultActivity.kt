@@ -144,11 +144,17 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
         }
     }
 
-    override fun showBottomSheet() = BottomSheetBehavior.from(bottom_sheet).setState(BottomSheetBehavior.STATE_EXPANDED)
+    override fun showBottomSheet() {
+        BottomSheetBehavior.from(bottom_sheet).state = BottomSheetBehavior.STATE_EXPANDED
+    }
 
-    override fun showFilterButton() = button_filter.setVisibility(View.VISIBLE)
+    override fun showFilterButton() {
+        button_filter.visibility = View.VISIBLE
+    }
 
-    override fun dismissFilterButton() = button_filter.setVisibility(View.GONE)
+    override fun dismissFilterButton() {
+        button_filter.visibility = View.GONE
+    }
 
     /*
         TODO probably move filter as a indepedent module ,

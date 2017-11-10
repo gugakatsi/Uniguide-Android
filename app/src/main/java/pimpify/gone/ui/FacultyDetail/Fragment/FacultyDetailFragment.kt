@@ -118,12 +118,6 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         info_price.setSubtitle(currentFaculty.Gadasaxadi.toString())
     }
 
-    override fun setupGridView() {
-        val subjects = presenter.getFacultySubjects(facultyId)
-        val adapter = SubjectListAdapter(activity,subjects,presenter.getFacultyKeys(subjects))
-        gridview_subjects.adapter = adapter
-    }
-
     override fun addToFavorites() = presenter.addOrRemoveFromFavorites(facultyId)
 
     override fun setAddButton() = button_add_to_favorite.setImageResource(R.drawable.ic_favorite_border)
@@ -136,6 +130,12 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
 
     override fun dismissToolbar() {
         toolbar.visibility = View.GONE
+    }
+
+    private fun setupGridView() {
+        val subjects = presenter.getFacultySubjects(facultyId)
+        val adapter = SubjectListAdapter(activity,subjects,presenter.getFacultyKeys(subjects))
+        gridview_subjects.adapter = adapter
     }
 
 }

@@ -19,7 +19,6 @@ class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePrese
 
     fun getFavoriteFaculties() = databaseInteractor.findFavoriteFaculties()
 
-
     /* nested if-s in action */
     fun share(sizeOfBookmarks: Int) {
         if(sizeOfBookmarks != 0) {
