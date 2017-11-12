@@ -33,8 +33,8 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     private lateinit var presenter: SubjectChooseResultPresenter
 
     /* vars to store extracted data from bundle */
-    private lateinit var bundleSubject: String
-    private lateinit var bundleAdditionalSubject: String
+    private lateinit var subject: String
+    private lateinit var additionalSubject: String
 
     /*
        having instance of recyclerview componenets ,
@@ -86,8 +86,8 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_subject_choose_result)
-        supportActionBar!!.setCustomTitle()
-        supportActionBar!!.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setCustomTitle()
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         getSubjects()
         setupPresenter()
@@ -121,8 +121,9 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
     override fun onResume() {
         super.onResume()
-        if(listState != null)
+        if(listState != null) {
             recyclerview_faculties.layoutManager.onRestoreInstanceState(listState)
+        }
     }
 
     override fun onDestroy() {
@@ -139,8 +140,8 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     override fun getSubjects() {
         val bundle = intent.extras
         if (bundle.getString(EXTRA_SUBJECT) != null) {
-            bundleSubject = bundle.getString(EXTRA_SUBJECT)
-            bundleAdditionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
+            subject = bundle.getString(EXTRA_SUBJECT)
+            additionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
         }
     }
 
@@ -179,29 +180,27 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
     /* settings up filter BottomSheet view , populating */
     private fun setupFilterView() {
-        val universityAdapter = ArrayAdapter<String>(this,
-                android.R.layout.simple_dropdown_item_1line,
+        val universityAdapter = ArrayAdapter<String>(this, android.R.layout.simple_dropdown_item_1line,
                 resources.getStringArray(R.array.list_universities))
-        val teachingLangAdapter = SpinnerAdapter(this
-                , R.layout.item_spinner, R.array.list_teachingLang)
-        val locationAdapter = SpinnerAdapter(this
-                , R.layout.item_spinner, R.array.list_ciites)
+        val teachingLangAdapter = SpinnerAdapter(this, R.layout.item_spinner,
+                R.array.list_teachingLang)
+        val locationAdapter = SpinnerAdapter(this, R.layout.item_spinner,
+                R.array.list_ciites)
 
         textview_university.setAdapter(universityAdapter)
         spinner_location.adapter = locationAdapter
         spinner_teaching_lang.adapter = teachingLangAdapter
     }
 
-    /* realm-s moutyan dedis muteli */
     private fun setupRecyclerView(savedInstanceState: Bundle?) {
         /* TODO guga amas shexede xval*/
         facultiesData = when(savedInstanceState) {
-            null -> presenter.getFaculties(bundleSubject, bundleAdditionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
+            null -> presenter.getFaculties(subject, additionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
             else -> savedInstanceState.getParcelableArrayList(LIST_DATA_KEY)
         }
 
         facultiesOriginalData = when(savedInstanceState) {
-            null -> presenter.getFaculties(bundleSubject, bundleAdditionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
+            null -> presenter.getFaculties(subject, additionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
             else -> savedInstanceState.getParcelableArrayList(LIST_ORIGINAL_DATA_KEY)
         }
 
