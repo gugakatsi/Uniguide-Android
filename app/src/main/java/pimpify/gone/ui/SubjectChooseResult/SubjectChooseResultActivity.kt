@@ -103,7 +103,16 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
             override fun onScrolled(recyclerView: RecyclerView?, dx: Int, dy: Int) {
                 presenter.onRecycleViewScroll(dx, dy)
             }
+
+            override fun onScrollStateChanged(recyclerView: RecyclerView?, newState: Int) {
+                super.onScrollStateChanged(recyclerView, newState)
+
+                if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                    presenter.onScrollStateChanged()
+                }
+            }
         })
+
 
         /* Listening to bottom Sheet events ( filter sheet ) */
         BottomSheetBehavior.from(bottom_sheet).setBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
@@ -156,6 +165,8 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     override fun dismissFilterButton() {
         button_filter.visibility = View.GONE
     }
+
+    override fun isFilterButtonVisible() = button_filter.visibility == View.VISIBLE
 
     /*
         TODO probably move filter as a indepedent module ,

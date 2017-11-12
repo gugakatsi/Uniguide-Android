@@ -18,6 +18,8 @@ interface SubjectChooseResultView : BaseView {
 
     fun dismissFilterButton()
 
+    fun isFilterButtonVisible(): Boolean
+
     fun showBottomSheet()
 
     fun getTeachingLang(): String

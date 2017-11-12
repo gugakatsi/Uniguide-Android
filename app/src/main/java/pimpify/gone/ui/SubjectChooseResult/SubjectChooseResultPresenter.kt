@@ -35,6 +35,12 @@ class SubjectChooseResultPresenter(private val databaseInteractor: FacultyDbInte
         }
     }
 
+    fun onScrollStateChanged() {
+        if(view?.isFilterButtonVisible()!! == false) {
+            view?.showFilterButton()
+        }
+    }
+
     fun getFaculties(subject: String, additionalSubject: String) = databaseInteractor.findFacultiesBySubjects(subject, additionalSubject)
 
     /* TODO this method is untestable AF */
