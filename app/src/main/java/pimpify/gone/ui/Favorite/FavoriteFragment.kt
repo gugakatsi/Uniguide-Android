@@ -3,6 +3,7 @@ package pimpify.gone.ui.Favorite
 
 import android.Manifest
 import android.app.Fragment
+import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
@@ -32,6 +33,9 @@ class FavoriteFragment : Fragment(),FavoriteView {
     /* request code for write_external_storage permission */
     private val REQUEST_CODE = 69
 
+    /* */
+    private lateinit var adapter: FacultyListAdapter
+
     /* helper for social media share */
     private val socialUtils: socialNet by lazy {
         socialNet(activity)
@@ -51,6 +55,11 @@ class FavoriteFragment : Fragment(),FavoriteView {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        setupRecyclerView()
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         presenter.unbind()
@@ -64,7 +73,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
     /* TODO setupRecyclerview */
     override fun setupRecyclerView() {
         val favoriteFaculties = presenter.getFavoriteFaculties().filter { it.Akreditebuli } as ArrayList<Faculty>
-        val adapter = FacultyListAdapter(activity,false, FacultyAdapterPresenter(favoriteFaculties))
+        adapter = FacultyListAdapter(activity,false, FacultyAdapterPresenter(favoriteFaculties))
         viewUtils.setupRecyclerView(activity, adapter, recyclerview_favorite_faculties)
     }
 

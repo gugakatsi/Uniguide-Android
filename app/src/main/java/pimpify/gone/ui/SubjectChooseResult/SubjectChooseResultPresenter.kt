@@ -55,7 +55,6 @@ class SubjectChooseResultPresenter(private val databaseInteractor: FacultyDbInte
         val isFilteringRequired = maxPrice != 0 || minSpace != 0 || teachingLang != "" || location != ""  || view?.getUniversity() != ""
 
         if(isFilteringRequired) {
-            /* TODO change with actual values from spinner */
             val filterForm = FilterForm(teachingLang!!,
                                         location!!,
                                         view?.getUniversity()!!,
