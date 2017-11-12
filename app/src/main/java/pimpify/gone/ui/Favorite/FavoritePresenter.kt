@@ -20,17 +20,21 @@ class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePrese
     fun getFavoriteFaculties() = databaseInteractor.findFavoriteFaculties()
 
     /* TODO nested if-s in action */
-    fun share(sizeOfBookmarks: Int) {
-        if(sizeOfBookmarks != 0) {
-            if(view?.isUriPermission()!!) {
-                view?.startShareIntent(view?.takeSnapShot()!!)
-            } else {
-                if(view?.shouldShowExplanation()!!) {
-                    println("EXPLAIN IT")
-                } else {
-                    view?.requestUriPermission()
-                }
-            }
+    fun share(sizeOfBookmarks: Int): Boolean {
+        if (sizeOfBookmarks == 0) {
+            // Show SnackBar
+            return false
         }
+
+        if (view?.isUriPermission() == false) {
+            if (view?.shouldShowExplanation()!! == false) {
+                view?.requestUriPermission()
+                share(sizeOfBookmarks)
+            }
+            return false
+        }
+
+        view?.startShareIntent(view?.takeSnapShot()!!)
+        return true
     }
 }

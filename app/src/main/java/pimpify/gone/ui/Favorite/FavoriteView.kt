@@ -16,6 +16,8 @@ interface FavoriteView : BaseView {
 
     fun isUriPermission(): Boolean
 
+    fun getUriPermissionStatus(): Int
+
     fun shouldShowExplanation(): Boolean
 
     fun requestUriPermission()

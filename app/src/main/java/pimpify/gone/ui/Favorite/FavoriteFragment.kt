@@ -85,6 +85,8 @@ class FavoriteFragment : Fragment(),FavoriteView {
     override fun isUriPermission()
             = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
 
+    override fun getUriPermissionStatus() = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+
     override fun shouldShowExplanation()
             = ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
 
