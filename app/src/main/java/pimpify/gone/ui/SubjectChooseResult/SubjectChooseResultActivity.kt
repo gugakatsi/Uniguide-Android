@@ -124,7 +124,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
                     }
                 }
             }
-            override fun onSlide(bottomSheet: View, slideOffset: Float){}
+            override fun onSlide(bottomSheet: View, slideOffset: Float) {}
         })
     }
 
@@ -179,15 +179,15 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
             = facultyListAdapter.resetData(facultiesOriginalData!!)
 
     /* Getters for filter bottom sheet values */
-    override fun getTeachingLang(): String = spinner_teaching_lang?.selectedItem.toString()
+    override fun getTeachingLang() = spinner_teaching_lang?.selectedItem.toString()
 
-    override fun getLocation(): String = spinner_location?.selectedItem.toString()
+    override fun getLocation() = spinner_location?.selectedItem.toString()
 
-    override fun getUniversity(): String = textview_university.text.toString()
+    override fun getUniversity() = textview_university.text.toString()
 
-    override fun getMaxPrice(): String = textview_price?.text.toString()
+    override fun getMaxPrice() = textview_price?.text.toString()
 
-    override fun getMinSpace(): String = textview_space?.text.toString()
+    override fun getMinSpace()= textview_space?.text.toString()
 
     /* settings up filter BottomSheet view , populating */
     private fun setupFilterView() {
@@ -220,6 +220,6 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     }
 
     /* checks if user's device is tablet or mobile */
-    private fun checkTabletOrPhone(): Boolean = item_detail_container != null
+    private fun checkTabletOrPhone() = item_detail_container != null
 
 }
