@@ -138,7 +138,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     /* gets bundle data from another activity ( subject ,additionalSubject ) */
     override fun getSubjects() {
         val bundle = intent.extras
-        bundle.getString(EXTRA_SUBJECT)?.run {
+        if (bundle.getString(EXTRA_SUBJECT) != null) {
             bundleSubject = bundle.getString(EXTRA_SUBJECT)
             bundleAdditionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
         }

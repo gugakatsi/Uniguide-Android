@@ -80,6 +80,6 @@ class SearchFacultyActivity : BaseActivity(R.id.container),SearchFacultyView {
 
     /* TODO DRY THIS TOO */
     override fun showError(message: String) {
-        dialogFactory.errorDialog(this,message).show()
+        dialogFactory.errorDialog(this, message).show()
     }
 }

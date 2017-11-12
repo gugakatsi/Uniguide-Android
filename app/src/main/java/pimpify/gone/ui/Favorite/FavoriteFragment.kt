@@ -61,11 +61,11 @@ class FavoriteFragment : Fragment(),FavoriteView {
         presenter.bind(this)
     }
 
+    /* TODO setupRecyclerview */
     override fun setupRecyclerView() {
-        val favoriteFaculties = presenter.getFavoriteFaculties()
-                                         .filter { it.Akreditebuli } as ArrayList<Faculty>
+        val favoriteFaculties = presenter.getFavoriteFaculties().filter { it.Akreditebuli } as ArrayList<Faculty>
         val adapter = FacultyListAdapter(activity,false, FacultyAdapterPresenter(favoriteFaculties))
-        viewUtils.setupRecyclerView(activity,adapter,recyclerview_favorite_faculties)
+        viewUtils.setupRecyclerView(activity, adapter, recyclerview_favorite_faculties)
     }
 
     override fun startShareIntent(image: Bitmap) = socialUtils.shareOnSocialMedia(image)
@@ -74,12 +74,12 @@ class FavoriteFragment : Fragment(),FavoriteView {
             = viewUtils.getScreenShot(recyclerview_favorite_faculties)
 
     override fun isUriPermission()
-            = ContextCompat.checkSelfPermission(activity,Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+            = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
 
     override fun shouldShowExplanation()
             = ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
 
     override fun requestUriPermission()
-            = ActivityCompat.requestPermissions(activity,arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),REQUEST_CODE)
+            = ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), REQUEST_CODE)
 
 }
