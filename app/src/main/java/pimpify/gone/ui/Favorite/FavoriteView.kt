@@ -1,6 +1,7 @@
 package pimpify.gone.ui.Favorite
 
 import android.graphics.Bitmap
+import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.ui.Base.BaseView
 
 /**
@@ -8,7 +9,7 @@ import pimpify.gone.ui.Base.BaseView
  */
 interface FavoriteView : BaseView {
 
-    fun setupRecyclerView()
+    fun setupRecyclerView(favoriteFaculties: ArrayList<Faculty>)
 
     fun takeSnapShot(): Bitmap
 

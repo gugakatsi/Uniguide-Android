@@ -1,6 +1,7 @@
 package pimpify.gone.ui.Favorite
 
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractor
+import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.ui.Base.BasePresenter
 
 /**
@@ -17,7 +18,10 @@ class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePrese
         view = null
     }
 
-    fun getFavoriteFaculties() = databaseInteractor.findFavoriteFaculties()
+    fun getFavoriteFaculties() {
+        view?.setupRecyclerView(databaseInteractor.findFavoriteFaculties()
+                                                  .filter { it.Akreditebuli } as ArrayList<Faculty>)
+    }
 
     /* TODO nested if-s in action */
     fun share(sizeOfBookmarks: Int): Boolean {

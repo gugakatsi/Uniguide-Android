@@ -48,7 +48,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
         super.onViewCreated(view, savedInstanceState)
 
         setupPresenter()
-        setupRecyclerView()
+        presenter.getFavoriteFaculties()
 
         button_share.setOnClickListener {
             presenter.share(recyclerview_favorite_faculties.adapter.itemCount)
@@ -57,7 +57,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
 
     override fun onResume() {
         super.onResume()
-        setupRecyclerView()
+        presenter.getFavoriteFaculties()
     }
 
     override fun onDestroy() {
@@ -70,9 +70,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
         presenter.bind(this)
     }
 
-    /* TODO setupRecyclerview */
-    override fun setupRecyclerView() {
-        val favoriteFaculties = presenter.getFavoriteFaculties().filter { it.Akreditebuli } as ArrayList<Faculty>
+    override fun setupRecyclerView(favoriteFaculties: ArrayList<Faculty>) {
         adapter = FacultyListAdapter(activity,false, FacultyAdapterPresenter(favoriteFaculties))
         viewUtils.setupRecyclerView(activity, adapter, recyclerview_favorite_faculties)
     }
