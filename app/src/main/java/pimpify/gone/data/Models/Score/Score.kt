@@ -1,8 +1,12 @@
 package pimpify.gone.data.Models.Score
 
+import android.support.annotation.Keep
+
 /**
  * Created by el on 5/7/17.
  */
+/* TODO Proguard */
+@Keep
 class Score(var Universiteti: String = "",
             var Programa: String = "",
             var Fakulteti: String = "",
