@@ -24,14 +24,17 @@ class SubjectChooserPresenter : BasePresenter<SubjectChooserView> {
         }
     }
 
-    private fun validateSubjects(): Boolean {
-        if(view?.getSubject() == "აირჩიე საგანი") {
+    private fun validateSubjects(subject: String,
+                                 additionalSubject: String,
+                                 foreignSubject: String,
+                                 isSpinnerVisible: Boolean): Boolean {
+        if(subject == "აირჩიე საგანი") {
             view?.showError("აირჩიე მეოთხე საგანი")
             return false
-        } else if(view?.getSubjectAdditional() == "აირჩიე საგანი" && view!!.isSpinnerVisible()) {
+        } else if(additionalSubject == "აირჩიე საგანი" && isSpinnerVisible) {
             view?.showError("აირჩიე მეხუთე საგანი")
             return false
-        } else if(view?.getForeignSubject() == "აირჩიე უცხო ენა") {
+        } else if(foreignSubject == "აირჩიე უცხო ენა") {
             view?.showError("აირჩიე უცხო ენა")
             return false
         } else {
@@ -39,16 +42,21 @@ class SubjectChooserPresenter : BasePresenter<SubjectChooserView> {
         }
     }
 
-    fun onSubmit() {
-        if(validateSubjects()) {
-            // validate additional subject first and than pass data
-            val additionalSubject = when(view?.getSubjectAdditional()) {
-                null -> view!!.getSubject()
-                "აირჩიე საგანი" -> view!!.getSubject()
-                else -> view!!.getSubject()
+    fun onSubmit(subject: String,
+                 additionalSubject: String,
+                 foreignSubject: String,
+                 isSpinnerVisible: Boolean) {
+        if(validateSubjects(subject,
+                            additionalSubject,
+                            foreignSubject,
+                            isSpinnerVisible)) {
+            val extraSubject = when(additionalSubject) {
+                null -> subject
+                "აირჩიე საგანი" -> subject
+                else -> additionalSubject
             }
 
-            view?.startResultActivity(view!!.getSubject(), additionalSubject)
+            view?.startResultActivity(view!!.getSubject(), extraSubject)
         }
     }
 }

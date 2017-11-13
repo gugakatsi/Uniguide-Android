@@ -37,7 +37,7 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
         }
 
         button_submit.setOnClickListener {
-            presenter.onSubmit()
+            presenter.onSubmit(getSubject(), getSubjectAdditional(), getForeignSubject(), isSpinnerVisible())
         }
     }
 
