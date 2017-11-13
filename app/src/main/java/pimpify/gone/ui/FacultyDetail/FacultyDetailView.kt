@@ -1,5 +1,7 @@
 package pimpify.gone.ui.FacultyDetail
 
+import pimpify.gone.data.Models.Faculty.Faculty
+import pimpify.gone.data.Models.Faculty.Subject
 import pimpify.gone.ui.Base.BaseView
 
 /**
@@ -7,7 +9,13 @@ import pimpify.gone.ui.Base.BaseView
  */
 interface FacultyDetailView : BaseView {
 
-    fun displayFacultyInfo()
+    fun displayFacultyInfo(currentFaculty: Faculty)
+
+    fun displaySubjectsInfo(subjects: Map<String, Subject>, keys: List<String>)
+
+    fun startUniversityProfileActivity(id: String)
+
+    fun startComparePointsActivity(facultyId: String)
 
     fun addToFavorites()
 

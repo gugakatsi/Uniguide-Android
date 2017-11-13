@@ -11,6 +11,7 @@ import kotlinx.android.synthetic.main.layout_faculty_details.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
+import pimpify.gone.data.Models.Faculty.Subject
 import pimpify.gone.shared.Adapters.SubjectListAdapter
 import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.ui.ComparePoints.ComparePointsActivity
@@ -31,10 +32,6 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         arguments.getString(ARGUMENT_ID)
     }
 
-    private val currentFaculty: Faculty by lazy {
-        presenter.getFaculty(facultyId)
-    }
-
     /* determines whether fragment is launched from activity or not */
     private val launchedFromActivity: Boolean by lazy {
         arguments.getBoolean(ARGUMENT_LAUNCHED_FROM)
@@ -48,8 +45,8 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         fun newInstance(id: String, launchedFromActivity: Boolean = true): Fragment {
             val facultyDetailFragment = FacultyDetailFragment()
             facultyDetailFragment.arguments = Bundle().apply {
-                putString(ARGUMENT_ID,id)
-                putBoolean(ARGUMENT_LAUNCHED_FROM,launchedFromActivity)
+                putString(ARGUMENT_ID, id)
+                putBoolean(ARGUMENT_LAUNCHED_FROM, launchedFromActivity)
             }
             return facultyDetailFragment
         }
@@ -62,32 +59,27 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
 
     override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        /* setting up view , presenter  */
         setupPresenter()
-        setupGridView()
-        displayFacultyInfo()
 
+        presenter.setupSubjectsView(facultyId)
+        presenter.setupFacultyView(facultyId)
         /* if it's launched from activity Toolbar should be displayed otherwise not */
         presenter.checkToolbarVisibility(launchedFromActivity)
         /* if faculty is marked as favorite shows X button else Heart button */
         presenter.checkFavoriteButton(facultyId)
 
-        /* TODO move this to activity */
         toolbar.setNavigationOnClickListener {
             activity.onBackPressed()
         }
 
         button_university_profile.setOnClickListener {
-            startActivity(UniversityProfileActivity.getStartIntent(activity,currentFaculty.id()))
+            presenter.onUniProfileClicked(facultyId)
         }
 
-        /* TODO extract to presenter */
         button_compareScores.setOnClickListener {
-            startActivity(ComparePointsActivity.getStartIntent(activity,facultyId))
+            presenter.onCompareScoreClicked(facultyId)
         }
 
-        /* TODO */
         button_add_to_favorite.setOnClickListener {
             presenter.addOrRemoveFromFavorites(facultyId)
             presenter.checkFavoriteButton(facultyId)
@@ -104,19 +96,32 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         presenter.bind(this)
     }
 
-    override fun displayFacultyInfo() {
+    /* TODO */
+    override fun displayFacultyInfo(currentFaculty: Faculty) {
         collapsingToolbar.title = currentFaculty.Universiteti
         image_university.setImageResource(Mapper.getBackgroundImage(currentFaculty.id()))
 
         info_faculty.setSubtitle(currentFaculty.Fakulteti)
         info_id.setSubtitle(currentFaculty.Programa)
         info_qualification.setSubtitle(currentFaculty.Kvalifikacia)
-        info_finance.setSubtitle(if(currentFaculty.Dafinanseba) "დიახ" else "არა")
+        info_finance.setSubtitle(if (currentFaculty.Dafinanseba) "დიახ" else "არა")
         info_teaching_lang.setSubtitle(currentFaculty.Swavlebis_ena)
         info_credits.setSubtitle(currentFaculty.Kreditebi.toString())
         info_places.setSubtitle(currentFaculty.Adgilebi.toString())
         info_price.setSubtitle(currentFaculty.Gadasaxadi.toString())
     }
+
+    override fun displaySubjectsInfo(subjects: Map<String, Subject>, keys: List<String>) {
+        val adapter = SubjectListAdapter(activity, subjects, keys)
+        gridview_subjects.adapter = adapter
+    }
+
+    override fun startComparePointsActivity(facultyId: String)
+            = startActivity(ComparePointsActivity.getStartIntent(activity, facultyId))
+
+    override fun startUniversityProfileActivity(id: String)
+            = startActivity(UniversityProfileActivity.getStartIntent(activity, id))
+
 
     override fun addToFavorites() = presenter.addOrRemoveFromFavorites(facultyId)
 
@@ -130,12 +135,6 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
 
     override fun dismissToolbar() {
         toolbar.visibility = View.GONE
-    }
-
-    private fun setupGridView() {
-        val subjects = presenter.getFacultySubjects(facultyId)
-        val adapter = SubjectListAdapter(activity,subjects,presenter.getFacultyKeys(subjects))
-        gridview_subjects.adapter = adapter
     }
 
 }
