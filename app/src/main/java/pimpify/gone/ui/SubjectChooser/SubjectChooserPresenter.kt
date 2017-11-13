@@ -28,17 +28,17 @@ class SubjectChooserPresenter : BasePresenter<SubjectChooserView> {
                                  additionalSubject: String,
                                  foreignSubject: String,
                                  isSpinnerVisible: Boolean): Boolean {
-        if(subject == "აირჩიე საგანი") {
+        return if (subject == "აირჩიე საგანი") {
             view?.showError("აირჩიე მეოთხე საგანი")
-            return false
+            false
         } else if(additionalSubject == "აირჩიე საგანი" && isSpinnerVisible) {
             view?.showError("აირჩიე მეხუთე საგანი")
-            return false
+            false
         } else if(foreignSubject == "აირჩიე უცხო ენა") {
             view?.showError("აირჩიე უცხო ენა")
-            return false
+            false
         } else {
-            return true
+            true
         }
     }
 
@@ -46,11 +46,11 @@ class SubjectChooserPresenter : BasePresenter<SubjectChooserView> {
                  additionalSubject: String,
                  foreignSubject: String,
                  isSpinnerVisible: Boolean) {
-        if(validateSubjects(subject,
+        if (validateSubjects(subject,
                             additionalSubject,
                             foreignSubject,
                             isSpinnerVisible)) {
-            val extraSubject = when(additionalSubject) {
+            val extraSubject = when (additionalSubject) {
                 null -> subject
                 "აირჩიე საგანი" -> subject
                 else -> additionalSubject

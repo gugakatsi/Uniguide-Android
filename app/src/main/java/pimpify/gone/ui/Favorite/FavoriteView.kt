@@ -11,6 +11,8 @@ interface FavoriteView : BaseView {
 
     fun setupRecyclerView(favoriteFaculties: ArrayList<Faculty>)
 
+    fun setNotFoundFragment()
+
     fun showError(message: String)
 
     fun takeSnapShot(): Bitmap

@@ -18,9 +18,16 @@ class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePrese
         view = null
     }
 
-    fun getFavoriteFaculties() {
-        view?.setupRecyclerView(databaseInteractor.findFavoriteFaculties()
-                                                  .filter { it.Akreditebuli } as ArrayList<Faculty>)
+    fun getFavoriteFaculties(): Boolean {
+        val favoriteFaculties = databaseInteractor.findFavoriteFaculties()
+                                                  .filter { it.Akreditebuli } as ArrayList<Faculty>
+        if (favoriteFaculties.isEmpty()) {
+          view?.setNotFoundFragment()
+          return false
+        }
+
+        view?.setupRecyclerView(favoriteFaculties)
+        return true
     }
 
     /* TODO nested if-s in action */

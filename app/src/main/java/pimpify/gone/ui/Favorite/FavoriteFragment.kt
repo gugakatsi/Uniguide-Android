@@ -22,6 +22,7 @@ import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.utils.socialNet
 import pimpify.gone.shared.utils.viewUtils
+import pimpify.gone.ui.PlaceHolder.PlaceHolderFragment
 
 
 /**
@@ -76,6 +77,14 @@ class FavoriteFragment : Fragment(),FavoriteView {
         adapter = FacultyListAdapter(activity,false, FacultyAdapterPresenter(favoriteFaculties))
         viewUtils.setupRecyclerView(activity, adapter, recyclerview_favorite_faculties)
     }
+
+    override fun setNotFoundFragment() {
+        activity.fragmentManager.beginTransaction()
+                .replace(R.id.container, PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_NOT_FOUND))
+                .addToBackStack(null)
+                .commit()
+    }
+
 
     override fun startShareIntent(image: Bitmap) = socialUtils.shareOnSocialMedia(image)
 

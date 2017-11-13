@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import pimpify.gone.R
 import pimpify.gone.ui.Base.BaseFragment
 
 /**
@@ -17,6 +18,12 @@ class PlaceHolderFragment : BaseFragment() {
     }
 
     companion object {
+        /* PLACEHOLDER TYPES , can be replaced with Enums */
+        val HOLDER_TYPE_EMPTY = "EMPTY"
+        val HOLDER_TYPE_FULL = "FULL"
+        val HOLDER_TYPE_NOT_FOUND = "NOT_FOUND"
+
+        /* */
         private const val ARGUMENT_PLACEHOLDER_TYPE = "PLACEHOLDER_TYPE"
 
         fun newInstance(holderType: String): Fragment {
@@ -28,8 +35,10 @@ class PlaceHolderFragment : BaseFragment() {
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        return super.onCreateView(inflater, container, savedInstanceState)
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
+                              savedInstanceState: Bundle?): View = when (placeHolderType) {
+        HOLDER_TYPE_EMPTY -> inflater.inflate(R.layout.fragment_place_holder_empty, container, false)
+        HOLDER_TYPE_NOT_FOUND -> inflater.inflate(R.layout.fragment_placeholder_not_found, container, false)
+        else -> inflater.inflate(R.layout.fragment_placeholder_not_found, container, false)
     }
-
 }
