@@ -8,7 +8,8 @@ import pimpify.gone.ui.Base.BasePresenter
  */
 class SearchFacultyPresenter(private val databaseInteractor: FacultyDbInteractor) : BasePresenter<SearchFacultyView> {
 
-    var view: SearchFacultyView? = null
+    private var view: SearchFacultyView? = null
+    private val FACULTY_ID_LENGHT = 7
 
     override fun bind(view: SearchFacultyView) {
         this.view = view
@@ -19,7 +20,7 @@ class SearchFacultyPresenter(private val databaseInteractor: FacultyDbInteractor
     }
 
     fun findFaculty(facultyId: String) = when (facultyId.length) {
-        7 -> {
+        FACULTY_ID_LENGHT -> {
             if (databaseInteractor.isFacultyInDb(facultyId)) {
                 view?.setFacultyFragment(facultyId)
             } else {
