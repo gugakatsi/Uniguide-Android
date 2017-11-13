@@ -9,6 +9,8 @@ interface SearchFacultyView : BaseView {
 
     fun setFacultyFragment(id: String)
 
+    fun setNotFoundFragment()
+
     fun showError(message: String)
 
 }

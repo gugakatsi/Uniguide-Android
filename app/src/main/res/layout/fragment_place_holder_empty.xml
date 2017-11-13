@@ -12,13 +12,14 @@
         android:layout_width="130dp"
         android:layout_height="130dp"
         android:layout_gravity="center_vertical|center_horizontal"
-        android:src="@drawable/placeholder_not_found_doge"/>
+        android:src="@drawable/placeholder_sad_meme"/>
 
     <TextView
         android:id="@+id/text_message"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal|center_vertical"
-        android:text="ფავორიტებში არაფერი ჩაგიმატებია"/>
+        android:gravity="center"
+        android:text="ამ პროგრამის ნომრით არაფერი მოიძებნა :("/>
 
 </LinearLayout>

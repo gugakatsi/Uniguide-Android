@@ -13,6 +13,7 @@ import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteract
 import pimpify.gone.shared.utils.dialogFactory
 import pimpify.gone.ui.Base.BaseActivity
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
+import pimpify.gone.ui.PlaceHolder.PlaceHolderFragment
 
 
 /**
@@ -76,6 +77,13 @@ class SearchFacultyActivity : BaseActivity(R.id.container),SearchFacultyView {
 
     override fun setFacultyFragment(id: String) {
         setFragment(FacultyDetailFragment.newInstance(id,false))
+    }
+
+    override fun setNotFoundFragment() {
+        fragmentManager.beginTransaction()
+                .replace(R.id.container, PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_EMPTY))
+                .addToBackStack(null)
+                .commit()
     }
 
     /* TODO DRY THIS TOO */

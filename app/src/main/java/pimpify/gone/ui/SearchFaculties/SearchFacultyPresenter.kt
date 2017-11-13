@@ -18,8 +18,15 @@ class SearchFacultyPresenter(private val databaseInteractor: FacultyDbInteractor
         view = null
     }
 
-    fun findFaculty(facultyId: String) = when(facultyId.length) {
-        7 -> if(databaseInteractor.isFacultyInDb(facultyId))  view?.setFacultyFragment(facultyId) else view?.showError("მსგავსი ნომრით ფაკულტეტი ვერ მოიძებნა")
+    fun findFaculty(facultyId: String) = when (facultyId.length) {
+        7 -> {
+            if (databaseInteractor.isFacultyInDb(facultyId)) {
+                view?.setFacultyFragment(facultyId)
+            } else {
+                view?.setNotFoundFragment()
+                view?.showError("მსგავსი ნომრით ფაკულტეტი ვერ მოიძებნა")
+            }
+        }
         else -> view?.showError("პროგრამის ნომერი უნდა იყოს 7 ნიშნა")
     }
 }
