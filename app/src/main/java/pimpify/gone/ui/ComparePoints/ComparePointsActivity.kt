@@ -28,6 +28,10 @@ class ComparePointsActivity : BaseActivity(R.id.container),ComparePointsView {
 
     private lateinit var progressDialog: ProgressDialog
 
+    private val facultyId: String by lazy {
+        intent.extras.getString(EXTRA_ID)
+    }
+
     companion object {
         private const val EXTRA_ID = "id"
 
@@ -40,10 +44,10 @@ class ComparePointsActivity : BaseActivity(R.id.container),ComparePointsView {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_compare_points)
-        supportActionBar!!.setDisplayHomeAsUpEnabled(true)
-
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
         setupPresenter()
-        if(presenter.checkNetworkConnection()) fetchScores()
+
+        presenter.fetchScores(facultyId, isNetwork())
     }
 
     override fun onOptionsItemSelected(item: MenuItem?): Boolean {
@@ -76,22 +80,22 @@ class ComparePointsActivity : BaseActivity(R.id.container),ComparePointsView {
 
     }
 
-    private fun fetchScores() = presenter.fetchScores(intent.getStringExtra(EXTRA_ID))
-
     override fun isNetwork() = Network.isNetworkConnection(this)
 
+    /* TODO */
     override fun showError(error: String) {
         dialogFactory.confirmationDialog(this,error)
                 .positiveText("კიდევ სცადეთ")
                 .negativeText("გამოსვლა")
-                .onPositive { _,_ -> fetchScores() }
+                .onPositive { _,_ -> presenter.fetchScores(facultyId, isNetwork())  }
                 .onNegative { _,_ -> finish()  }
                 .show()
     }
 
     override fun showEmptyError() {
         dialogFactory.errorDialog(this,"ქულები ამ ფაკულტეტისთვის არ არის ბაზაში")
-                     .onAny{_,_-> finish() }.show()
+                     .onAny{_,_-> finish() }
+                     .show()
     }
 
     override fun showProgressDialog(title: String) {
