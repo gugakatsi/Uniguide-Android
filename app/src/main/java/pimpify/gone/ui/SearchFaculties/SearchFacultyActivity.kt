@@ -65,7 +65,7 @@ class SearchFacultyActivity : BaseActivity(R.id.container),SearchFacultyView {
                 val query = intent.getStringExtra(SearchManager.QUERY)
                 presenter.findFaculty(query)
             }
-            Intent.ACTION_VIEW -> { }
+            Intent.ACTION_VIEW -> {}
         }
     }
 
