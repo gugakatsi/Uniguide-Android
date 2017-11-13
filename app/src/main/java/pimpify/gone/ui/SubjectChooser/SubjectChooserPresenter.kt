@@ -16,8 +16,8 @@ class SubjectChooserPresenter : BasePresenter<SubjectChooserView> {
         view = null
     }
 
-    fun addSubject() {
-        if(view!!.isSpinnerVisible()) {
+    fun addSubject(isSpinnerVisible: Boolean) {
+        if(isSpinnerVisible) {
             view?.dismissSpinner()
         } else {
             view?.showSpinner()

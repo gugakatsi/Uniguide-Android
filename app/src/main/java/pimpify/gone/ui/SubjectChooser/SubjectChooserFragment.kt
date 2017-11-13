@@ -33,7 +33,7 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
         setupPresenter()
 
         button_add_subject.setOnClickListener {
-            presenter.addSubject()
+            presenter.addSubject(isSpinnerVisible())
         }
 
         button_submit.setOnClickListener {
@@ -52,13 +52,13 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
         presenter.bind(this)
     }
 
-    override fun getSubject(): String = spinner_elective_subject.selectedItem.toString()
+    override fun getSubject() = spinner_elective_subject.selectedItem.toString()
 
-    override fun getSubjectAdditional(): String = view?.spinner_additional_subject?.selectedItem.toString()
+    override fun getSubjectAdditional() = view?.spinner_additional_subject?.selectedItem.toString()
 
-    override fun getForeignSubject(): String = view?.spinner_foreign?.selectedItem.toString()
+    override fun getForeignSubject() = view?.spinner_foreign?.selectedItem.toString()
 
-    override fun isSpinnerVisible(): Boolean = spinner_additional_subject.visibility == View.VISIBLE
+    override fun isSpinnerVisible() = spinner_additional_subject.visibility == View.VISIBLE
 
     override fun showSpinner() {
         spinner_additional_subject.visibility = View.VISIBLE
@@ -70,11 +70,10 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
         changeButton(R.string.action_add_subject,R.drawable.ic_plus_resized)
     }
 
-    override fun showError(message: String) {
-        val snackbar = Snackbar.make(container, message, Snackbar.LENGTH_INDEFINITE)
-        snackbar.setAction("OK",{})
-        snackbar.show()
-    }
+    override fun showError(message: String)
+            =  Snackbar.make(container, message, Snackbar.LENGTH_INDEFINITE)
+                       .setAction("OK",{})
+                       .show()
 
     override fun startResultActivity(subject: String, additionalSubject: String) {
         val intent  = SubjectChooseResultActivity.getStartIntent(view.context, subject, additionalSubject)

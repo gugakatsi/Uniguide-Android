@@ -7,6 +7,8 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
+import android.support.design.R.id.container
+import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.view.LayoutInflater
@@ -90,5 +92,10 @@ class FavoriteFragment : Fragment(),FavoriteView {
 
     override fun requestUriPermission()
             = ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), REQUEST_CODE)
+
+    override fun showError(message: String) =
+            Snackbar.make(container, message, Snackbar.LENGTH_INDEFINITE)
+                    .setAction("OK",{})
+                    .show()
 
 }

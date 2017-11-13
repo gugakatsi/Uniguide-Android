@@ -26,7 +26,7 @@ class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePrese
     /* TODO nested if-s in action */
     fun share(sizeOfBookmarks: Int): Boolean {
         if (sizeOfBookmarks == 0) {
-            // Show SnackBar
+            view?.showError("ფავორიტები ცარიელია")
             return false
         }
 

@@ -8,11 +8,11 @@
             android:title="საგნების არჩევა" />
         <item
             android:id="@+id/nav_favorite"
-            android:icon="@drawable/ic_favorite"
+            android:icon="@drawable/ic_favorite_nav"
             android:title="ფავორიტები" />
         <item
             android:id="@+id/nav_search_faculties"
-            android:icon="@drawable/ic_menu_slideshow"
+            android:icon="@drawable/ic_search_nav"
             android:title="ფაკულტეტის ძიება" />
     </group>
 
@@ -20,11 +20,11 @@
         <menu>
             <item
                 android:id="@+id/nav_about_app"
-                android:icon="@drawable/ic_info"
+                android:icon="@drawable/ic_faculty"
                 android:title="აპლიკაციის შესახებ" />
             <item
                 android:id="@+id/nav_about_exam"
-                android:icon="@drawable/ic_menu_send"
+                android:icon="@drawable/ic_exams_nav"
                 android:title="ეროვნული გამოცდები" />
         </menu>
     </item>
