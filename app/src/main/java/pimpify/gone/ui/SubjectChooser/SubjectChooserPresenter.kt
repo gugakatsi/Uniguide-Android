@@ -56,7 +56,7 @@ class SubjectChooserPresenter : BasePresenter<SubjectChooserView> {
                 else -> additionalSubject
             }
 
-            view?.startResultActivity(view!!.getSubject(), extraSubject)
+            view?.startResultActivity(subject, extraSubject)
         }
     }
 }
