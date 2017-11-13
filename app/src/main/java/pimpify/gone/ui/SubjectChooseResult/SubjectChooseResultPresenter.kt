@@ -35,8 +35,8 @@ class SubjectChooseResultPresenter(private val databaseInteractor: FacultyDbInte
         }
     }
 
-    fun onScrollStateChanged() {
-        if(view?.isFilterButtonVisible()!! == false) {
+    fun onScrollStateChanged(isFilterButtonVisible: Boolean) {
+        if (isFilterButtonVisible == false) {
             view?.showFilterButton()
         }
     }
@@ -46,15 +46,15 @@ class SubjectChooseResultPresenter(private val databaseInteractor: FacultyDbInte
     /* TODO this method is untestable AF */
     fun filterData() {
         /* TODO maybe move this logic to filterForm model */
-        val maxPrice = if(view?.getMaxPrice() != "") Integer.parseInt(view?.getMaxPrice()) else 0
-        val minSpace = if(view?.getMinSpace() != "") Integer.parseInt(view?.getMinSpace()) else 0
-        val teachingLang = if(view?.getTeachingLang() != "სასწ. ენა") view?.getTeachingLang() else ""
-        val location = if(view?.getLocation() != "ქალაქი") view?.getLocation() else ""
+        val maxPrice = if (view?.getMaxPrice() != "") Integer.parseInt(view?.getMaxPrice()) else 0
+        val minSpace = if (view?.getMinSpace() != "") Integer.parseInt(view?.getMinSpace()) else 0
+        val teachingLang = if (view?.getTeachingLang() != "სასწ. ენა") view?.getTeachingLang() else ""
+        val location = if (view?.getLocation() != "ქალაქი") view?.getLocation() else ""
 
         /* checking if user filled any filter fields , I KNOW THIS IS LAME TOO */
         val isFilteringRequired = maxPrice != 0 || minSpace != 0 || teachingLang != "" || location != ""  || view?.getUniversity() != ""
 
-        if(isFilteringRequired) {
+        if (isFilteringRequired) {
             val filterForm = FilterForm(teachingLang!!,
                                         location!!,
                                         view?.getUniversity()!!,

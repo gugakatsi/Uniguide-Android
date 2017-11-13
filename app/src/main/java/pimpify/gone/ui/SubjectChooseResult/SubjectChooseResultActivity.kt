@@ -108,7 +108,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
                 super.onScrollStateChanged(recyclerView, newState)
 
                 if (newState == RecyclerView.SCROLL_STATE_IDLE) {
-                    presenter.onScrollStateChanged()
+                    presenter.onScrollStateChanged(isFilterButtonVisible())
                 }
             }
         })
