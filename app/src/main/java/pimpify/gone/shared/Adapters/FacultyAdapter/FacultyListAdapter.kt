@@ -7,11 +7,13 @@ import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import com.bumptech.glide.Glide
 import kotlinx.android.synthetic.main.item_faculty.view.*
 import pimpify.gone.R
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.utils.fontFactory
+import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.FacultyDetail.FacultyDetailActivity
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 
@@ -67,20 +69,19 @@ class FacultyListAdapter(private val activity: Activity,
         }
 
         override fun setUniversityImage(universityImage: Int)
-                = itemView.image_university.setImageResource(universityImage)
+                = viewUtils.setImageWithGlide(activity, universityImage, itemView.image_university)
 
         override fun setUniversityLogo(universityLogo: Int)
-                = itemView.image_university_logo.setImageResource(universityLogo)
-
+                = viewUtils.setImageWithGlide(activity, universityLogo, itemView.image_university_logo)
 
         override fun addFacultyFragment(facultyId: String) {
             activity.fragmentManager.beginTransaction()
-                                    .replace(R.id.item_detail_container,FacultyDetailFragment.newInstance(facultyId,false))
+                                    .replace(R.id.item_detail_container, FacultyDetailFragment.newInstance(facultyId,false))
                                     .commit()
         }
 
         override fun launchFacultyDetailActivity(facultyId: String)
-                = activity.startActivity(FacultyDetailActivity.getStartIntent(activity,facultyId))
+                = activity.startActivity(FacultyDetailActivity.getStartIntent(activity, facultyId))
 
         override fun notifyDataUpdate() = notifyDataSetChanged()
 

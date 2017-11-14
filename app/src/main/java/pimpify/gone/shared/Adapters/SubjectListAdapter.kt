@@ -25,11 +25,11 @@ class SubjectListAdapter(val context: Context,
         val currentSubjectName = keys[position]
         val currentSubject = subjects[keys[position]]
 
-        val textSubject = rowView.findViewById(R.id.text_subject) as TextView
-        val textKoeficienti = rowView.findViewById(R.id.text_subject_koeficienti) as TextView
-        val textQvota = rowView.findViewById(R.id.text_subject_qvota) as TextView
-        val textZgvari = rowView.findViewById(R.id.text_subject_zgvari) as TextView
-        val textShezgudva = rowView.findViewById(R.id.text_subject_shezgudva) as TextView
+        val textSubject = rowView.findViewById<TextView>(R.id.text_subject)
+        val textKoeficienti = rowView.findViewById<TextView>(R.id.text_subject_koeficienti)
+        val textQvota = rowView.findViewById<TextView>(R.id.text_subject_qvota)
+        val textZgvari = rowView.findViewById<TextView>(R.id.text_subject_zgvari)
+        val textShezgudva = rowView.findViewById<TextView>(R.id.text_subject_shezgudva)
 
         textSubject.text = currentSubjectName
         textKoeficienti.text = "კოეფიციენტი ${currentSubject?.Koeficienti}"

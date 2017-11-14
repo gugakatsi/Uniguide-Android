@@ -33,7 +33,7 @@ class SubtitleView : LinearLayout {
         init(attrs)
     }
 
-    constructor(context: Context, attrs: AttributeSet,defStyleAttr: Int) : super(context, attrs,defStyleAttr) {
+    constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int) : super(context, attrs,defStyleAttr) {
         init(attrs)
     }
 
@@ -51,7 +51,6 @@ class SubtitleView : LinearLayout {
         subTitle = a.getString(R.styleable.SubtitleView_subtitle)
         iconDrawableId = a.getResourceId(R.styleable.SubtitleView_iconDrawableId,-1)
 
-
         /* setting up view stuff */
         setupView()
     }
@@ -61,24 +60,22 @@ class SubtitleView : LinearLayout {
         View.inflate(context,R.layout.item_subtitle_view,this)
 
         /* setting up views textfields etc */
-        titleTextView = findViewById(R.id.textview_title) as TextView
-        subtitleTextView = findViewById(R.id.textview_subtitle) as TextView
-        imageView = findViewById(R.id.imageview_hint_logo) as ImageView
+        titleTextView = findViewById<TextView>(R.id.textview_title)
+        subtitleTextView = findViewById<TextView>(R.id.textview_subtitle)
+        imageView = findViewById<ImageView>(R.id.imageview_hint_logo)
 
         /* Setting icon*/
         imageView.setImageDrawable(resources.getDrawable(iconDrawableId!!))
 
         /* setting default values to views */
         titleTextView.text = title
-        titleTextView.typeface = Typeface.createFromAsset(context.assets,fontName)
-        subtitleTextView.typeface = Typeface.createFromAsset(context.assets,fontName)
+        titleTextView.typeface = Typeface.createFromAsset(context.assets, fontName)
+        subtitleTextView.typeface = Typeface.createFromAsset(context.assets, fontName)
     }
 
 
     /* view properties
     *  Setters */
-
-
     fun setTitle(title: String) {
         titleTextView.text = title
     }

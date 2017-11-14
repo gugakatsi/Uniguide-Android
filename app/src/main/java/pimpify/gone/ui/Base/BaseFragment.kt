@@ -27,5 +27,4 @@ abstract class BaseFragment : Fragment() {
                 null -> replaceMentPalette
                 else -> palette.lightVibrantSwatch!!
             }
-
 }

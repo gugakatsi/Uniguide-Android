@@ -96,7 +96,6 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         presenter.bind(this)
     }
 
-    /* TODO */
     override fun displayFacultyInfo(currentFaculty: Faculty) {
         collapsingToolbar.title = currentFaculty.Universiteti
         image_university.setImageResource(Mapper.getBackgroundImage(currentFaculty.id()))
