@@ -71,7 +71,6 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
         }
     }
 
-    /* TODO naming */
     private fun setupFragment(fragment: Fragment, fragmentId: Int) {
         setFragment(fragment)
         supportActionBar?.setCustomTitle(fragmentId)

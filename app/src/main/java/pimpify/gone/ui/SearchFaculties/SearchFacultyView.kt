@@ -7,6 +7,8 @@ import pimpify.gone.ui.Base.BaseView
  */
 interface SearchFacultyView : BaseView {
 
+    fun saveSearchQuery(query: String)
+
     fun setFacultyFragment(id: String)
 
     fun setNotFoundFragment()

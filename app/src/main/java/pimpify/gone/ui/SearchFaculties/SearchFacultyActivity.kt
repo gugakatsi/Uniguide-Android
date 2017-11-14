@@ -6,9 +6,11 @@ import android.app.SearchManager
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.provider.SearchRecentSuggestions
 import android.support.v7.widget.SearchView
 import android.view.Menu
 import pimpify.gone.R
+import pimpify.gone.data.ContentProviders.RecentSearchProvider
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.shared.utils.dialogFactory
 import pimpify.gone.ui.Base.BaseActivity
@@ -73,6 +75,12 @@ class SearchFacultyActivity : BaseActivity(R.id.container),SearchFacultyView {
     override fun setupPresenter() {
         presenter = SearchFacultyPresenter(FacultyDbInteractorImpl())
         presenter.bind(this)
+    }
+
+    override fun saveSearchQuery(query: String) {
+        val recentSearchSuggestions = SearchRecentSuggestions(this, RecentSearchProvider.AUTHORITY,
+                RecentSearchProvider.MODE)
+        recentSearchSuggestions.saveRecentQuery(query, null)
     }
 
     override fun setFacultyFragment(id: String) {

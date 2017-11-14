@@ -23,6 +23,7 @@ class SearchFacultyPresenter(private val databaseInteractor: FacultyDbInteractor
     fun findFaculty(facultyId: String) = when (facultyId.length) {
         FACULTY_ID_LENGTH -> {
             if (databaseInteractor.isFacultyInDb(facultyId)) {
+                view?.saveSearchQuery(facultyId)
                 view?.setFacultyFragment(facultyId)
             } else {
                 view?.setNotFoundFragment()
