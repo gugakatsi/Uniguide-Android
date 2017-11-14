@@ -3,11 +3,9 @@ package pimpify.gone.ui.Favorite
 
 import android.Manifest
 import android.app.Fragment
-import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
-import android.support.design.R.id.container
 import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat

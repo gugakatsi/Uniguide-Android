@@ -1,16 +1,15 @@
 package pimpify.gone.ui.StaticPages
 
 
-import android.os.Bundle
 import android.app.Fragment
+import android.os.Bundle
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import pimpify.gone.R
 import mehdi.sakout.aboutpage.AboutPage
 import mehdi.sakout.aboutpage.Element
-import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
+import pimpify.gone.R
 
 
 /*

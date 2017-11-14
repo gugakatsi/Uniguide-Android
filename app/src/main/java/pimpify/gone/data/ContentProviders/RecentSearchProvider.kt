@@ -1,8 +1,6 @@
 package pimpify.gone.data.ContentProviders
 
-import android.content.SearchRecentSuggestionsProvider.DATABASE_MODE_QUERIES
 import android.content.SearchRecentSuggestionsProvider
-
 
 
 /**

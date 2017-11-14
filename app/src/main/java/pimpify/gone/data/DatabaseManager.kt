@@ -5,11 +5,9 @@ import android.util.Log
 import io.realm.Realm
 import io.realm.RealmConfiguration
 import io.realm.RealmModel
-import io.realm.RealmObject
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.University
 import java.io.IOException
-import kotlin.reflect.KClass
 
 
 /*

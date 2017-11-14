@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
 import android.support.design.widget.BottomSheetBehavior
+import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.widget.ArrayAdapter
 import kotlinx.android.synthetic.main.activity_subject_choose_result.*
@@ -19,9 +20,6 @@ import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.Adapters.SpinnerAdapter
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Base.BaseActivity
-import android.support.v7.widget.RecyclerView
-
-
 
 
 class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {

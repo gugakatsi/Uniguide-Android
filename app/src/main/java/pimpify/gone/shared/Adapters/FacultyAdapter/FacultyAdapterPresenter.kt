@@ -1,6 +1,5 @@
 package pimpify.gone.shared.Adapters.FacultyAdapter
 
-import io.realm.RealmResults
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.mappers.Mapper
