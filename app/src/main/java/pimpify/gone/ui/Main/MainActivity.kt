@@ -54,19 +54,19 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
     private fun setActiveFragment(fragmentId: Int) {
         when(fragmentId) {
             R.id.nav_subject_chooser -> {
-                setupFragment(SubjectChooserFragment(), fragmentId)
+                setupFragment(SubjectChooserFragment.newInstance(), fragmentId)
             }
             R.id.nav_favorite -> {
-                setupFragment(FavoriteFragment(), fragmentId)
+                setupFragment(FavoriteFragment.newInstance(), fragmentId)
             }
             R.id.nav_search_faculties -> {
                 startActivity(SearchFacultyActivity.getStartIntent(this))
             }
             R.id.nav_about_app -> {
-                setupFragment(AboutAppFragment(), fragmentId)
+                setupFragment(AboutAppFragment.newInstance(), fragmentId)
             }
             R.id.nav_about_exam -> {
-                setupFragment(AboutExamsFragment(), fragmentId)
+                setupFragment(AboutExamsFragment.newInstance(), fragmentId)
             }
         }
     }

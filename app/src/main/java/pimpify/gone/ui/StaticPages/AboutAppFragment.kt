@@ -19,7 +19,7 @@ import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 class AboutAppFragment : Fragment() {
 
     companion object {
-        fun newInstance() = FacultyDetailFragment()
+        fun newInstance() = AboutAppFragment()
     }
 
     override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?,

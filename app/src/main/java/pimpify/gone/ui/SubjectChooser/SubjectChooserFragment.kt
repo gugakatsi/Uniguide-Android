@@ -22,6 +22,10 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
 
     private lateinit var presenter: SubjectChooserPresenter
 
+    companion object {
+        fun newInstance(): Fragment = SubjectChooserFragment()
+    }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View?
             = inflater.inflate(R.layout.fragment_subject_chooser, container, false)

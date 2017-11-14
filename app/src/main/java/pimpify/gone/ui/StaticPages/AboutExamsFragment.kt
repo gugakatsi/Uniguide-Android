@@ -13,6 +13,10 @@ import pimpify.gone.R
  */
 class AboutExamsFragment : Fragment() {
 
+    companion object {
+        fun newInstance(): Fragment = AboutExamsFragment()
+    }
+
     override fun onCreateView(inflater: LayoutInflater?,
                               container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {

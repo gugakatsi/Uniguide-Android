@@ -44,6 +44,10 @@ class FavoriteFragment : Fragment(),FavoriteView {
         socialNet(activity)
     }
 
+    companion object {
+        fun newInstance(): Fragment = FavoriteFragment()
+    }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? = inflater.inflate(R.layout.fragment_favorite, container, false)
 
