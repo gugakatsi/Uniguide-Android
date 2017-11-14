@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import mehdi.sakout.aboutpage.AboutPage
 import pimpify.gone.R
 
 /**
@@ -14,7 +15,16 @@ class AboutExamsFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater?,
                               container: ViewGroup?,
-                              savedInstanceState: Bundle?): View?
-            = inflater!!.inflate(R.layout.fragment_exams, container, false)
-
+                              savedInstanceState: Bundle?): View? {
+        return AboutPage(activity.baseContext)
+                .setCustomFont("fonts/tbc.ttf")
+                .isRTL(false)
+                .setImage(R.drawable.ic_naec)
+                .setDescription(getString(R.string.about))
+                .addGroup("დამატებითი ინფო")
+                .addEmail("pr@naec.ge","ელ-ფოსტა")
+                .addWebsite("https://www.naec.ge/", "ვებ-გვერდი")
+                .addFacebook("www.naec.ge", "facebook გვერდი")
+                .create()
+    }
 }
