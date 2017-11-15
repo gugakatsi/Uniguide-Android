@@ -35,10 +35,6 @@ class FacultyListAdapter(private val activity: Activity,
         holder.facultyCard.setOnClickListener {
            presenter.onFacultyCardClick(position, isTwoPane)
         }
-
-        holder.buttonFavorite.setOnClickListener {
-            presenter.onFavoriteButtonClick()
-        }
     }
 
     override fun getItemCount(): Int = presenter.getFacultiesRowCount()
@@ -54,8 +50,6 @@ class FacultyListAdapter(private val activity: Activity,
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView), FacultyAdapterHolderView {
 
-        /* TODO this is shit again i know */
-        val buttonFavorite: FloatingActionButton = itemView.button_add_to_favorite
         val facultyCard: CardView = itemView.card_view
 
         /* implemeting view members */

@@ -73,7 +73,4 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
 
     }
 
-    fun onFavoriteButtonClick() {
-
-    }
 }
