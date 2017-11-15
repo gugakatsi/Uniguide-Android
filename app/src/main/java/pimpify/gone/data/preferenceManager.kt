@@ -13,9 +13,11 @@ class preferenceManager(activity: Activity,
     private var  sharedPreference: SharedPreferences = activity.getSharedPreferences(PREF_NAME,0)
     private var  preferenceEditor = sharedPreference.edit()
 
-    fun saveKeyValue(value: Int) = preferenceEditor.apply {
-        putInt(PREF_NAME,value)
-        commit()
+    fun saveKeyValue(value: Int) {
+        preferenceEditor.apply {
+            putInt(PREF_NAME,value)
+            commit()
+        }
     }
 
     fun retrieveValue() = sharedPreference.getInt(PREF_NAME,-1)

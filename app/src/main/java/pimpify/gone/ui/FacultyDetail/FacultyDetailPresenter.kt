@@ -8,7 +8,7 @@ import pimpify.gone.ui.Base.BasePresenter
  * Created by el on 5/7/17.
  */
 class FacultyDetailPresenter(private val databaseInteractor: FacultyDbInteractor) : BasePresenter<FacultyDetailView> {
-    var view: FacultyDetailView ? = null
+    private var view: FacultyDetailView ? = null
 
     override fun bind(view: FacultyDetailView) {
         this.view = view

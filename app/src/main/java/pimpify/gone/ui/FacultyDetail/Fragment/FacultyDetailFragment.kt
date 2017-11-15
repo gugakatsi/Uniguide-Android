@@ -3,9 +3,12 @@ package pimpify.gone.ui.FacultyDetail.Fragment
 
 import android.app.Fragment
 import android.os.Bundle
+import android.support.v7.widget.GridLayoutManager
+import android.support.v7.widget.LinearLayoutManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Adapter
 import kotlinx.android.synthetic.main.fragment_faculty_detail_.*
 import kotlinx.android.synthetic.main.layout_faculty_details.*
 import pimpify.gone.R
@@ -111,8 +114,10 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     }
 
     override fun displaySubjectsInfo(subjects: Map<String, Subject>, keys: List<String>) {
-        val adapter = SubjectListAdapter(activity, subjects, keys)
-        gridview_subjects.adapter = adapter
+        recyclerview_subjects.apply {
+            adapter = SubjectListAdapter(activity, subjects, keys)
+            layoutManager = GridLayoutManager(context, 2)
+        }
     }
 
     override fun startComparePointsActivity(facultyId: String)

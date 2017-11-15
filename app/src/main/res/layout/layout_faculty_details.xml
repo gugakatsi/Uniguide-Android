@@ -134,19 +134,13 @@
                 android:layout_marginLeft="25dp"
                 android:background="#000" />
 
-            <GridView
-                android:id="@+id/gridview_subjects"
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/recyclerview_subjects"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="15dp"
                 android:layout_marginBottom="10dp"
-                android:numColumns="2"
-                android:verticalSpacing="10dp"
-                android:horizontalSpacing="10dp"
-                android:stretchMode="columnWidth"
-                android:scrollbarStyle="outsideOverlay"
-                android:verticalScrollbarPosition="right"
-                android:scrollbars="vertical"/>
+                app:layoutManager="GridLayoutManager" />
 
             <Button
                 android:id="@+id/button_compareScores"
