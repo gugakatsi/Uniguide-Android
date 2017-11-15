@@ -47,8 +47,8 @@
 
         <activity
             android:name=".ui.SearchFaculties.SearchFacultyActivity"
-            android:label="@string/label_search_faculties"
             android:parentActivityName=".ui.Main.MainActivity"
+            android:label="@string/label_search_faculties"
             android:screenOrientation="portrait"
             android:launchMode="singleTop">
             <intent-filter>

@@ -68,6 +68,9 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
             R.id.nav_about_exam -> {
                 setupFragment(AboutExamsFragment.newInstance(), fragmentId)
             }
+            else -> {
+                setupFragment(SubjectChooserFragment.newInstance(), fragmentId)
+            }
         }
     }
 
