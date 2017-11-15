@@ -137,7 +137,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="5dp"
                 android:layout_marginTop="20dp"
-                app:iconDrawableId="@drawable/ic_info"
+                app:iconDrawableId="@drawable/ic_faculty"
                 app:typeface="fonts/caps-head.ttf"
                 app:title="დასახელება"
                 app:subtitle="რაღაც ფაკულტეტი" />

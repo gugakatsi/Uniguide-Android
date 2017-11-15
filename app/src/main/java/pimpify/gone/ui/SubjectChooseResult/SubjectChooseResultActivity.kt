@@ -208,12 +208,12 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     private fun setupRecyclerView(savedInstanceState: Bundle?) {
         /* TODO guga amas shexede xval*/
         facultiesData = when(savedInstanceState) {
-            null -> presenter.getFaculties(subject, additionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
+            null -> presenter.getFaculties(subject, additionalSubject, foreignSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
             else -> savedInstanceState.getParcelableArrayList(LIST_DATA_KEY)
         }
 
         facultiesOriginalData = when(savedInstanceState) {
-            null -> presenter.getFaculties(subject, additionalSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
+            null -> presenter.getFaculties(subject, additionalSubject, foreignSubject).filter { it.Akreditebuli } as ArrayList<Faculty>
             else -> savedInstanceState.getParcelableArrayList(LIST_ORIGINAL_DATA_KEY)
         }
 

@@ -1,6 +1,8 @@
 package pimpify.gone.ui.SubjectChooseResult
 
+import io.realm.RealmResults
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractor
+import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.ui.Base.BasePresenter
 
@@ -41,7 +43,13 @@ class SubjectChooseResultPresenter(private val databaseInteractor: FacultyDbInte
         }
     }
 
-    fun getFaculties(subject: String, additionalSubject: String) = databaseInteractor.findFacultiesBySubjects(subject, additionalSubject)
+    fun getFaculties(subject: String, additionalSubject: String, foreignSubject: String): RealmResults<Faculty> {
+        if (foreignSubject != "აირჩიე უცხო ენა") {
+            return databaseInteractor.findFacultiesBySubjects(subject, additionalSubject, foreignSubject)
+        }
+
+        return databaseInteractor.findFacultiesBySubjects(subject, additionalSubject)
+    }
 
     /* TODO this method is untestable AF */
     fun filterData() {
