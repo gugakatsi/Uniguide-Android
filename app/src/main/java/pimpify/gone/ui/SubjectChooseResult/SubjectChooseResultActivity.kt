@@ -33,6 +33,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     /* vars to store extracted data from bundle */
     private lateinit var subject: String
     private lateinit var additionalSubject: String
+    private lateinit var foreignSubject: String
 
     /*
        having instance of recyclerview componenets ,
@@ -50,15 +51,17 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     companion object {
         private const val EXTRA_SUBJECT = "Subject"
         private const val EXTRA_ADDITIONAL_SUBJECT = "additional_Subject"
+        private const val EXTRA_FOREIGN_SUBJECT = "foreign_subject"
 
         /**
             @param subject - მეოთხე სავალდებულო საგანი
             @param additionalSubject - მეხუთე საგანი , არასავალდებულო
         */
-        fun getStartIntent(context: Context, subject: String, additionalSubject: String): Intent
+        fun getStartIntent(context: Context, subject: String, additionalSubject: String, foreign: String): Intent
                 = Intent(context, SubjectChooseResultActivity::class.java)
                     .putExtra(EXTRA_SUBJECT, subject)
                     .putExtra(EXTRA_ADDITIONAL_SUBJECT, additionalSubject)
+                    .putExtra(EXTRA_FOREIGN_SUBJECT, foreign)
     }
 
     /*
@@ -149,6 +152,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
         if (bundle.getString(EXTRA_SUBJECT) != null) {
             subject = bundle.getString(EXTRA_SUBJECT)
             additionalSubject = bundle.getString(EXTRA_ADDITIONAL_SUBJECT)
+            foreignSubject = bundle.getString(EXTRA_FOREIGN_SUBJECT)
         }
     }
 

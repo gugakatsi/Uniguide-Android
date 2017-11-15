@@ -13,7 +13,9 @@ interface FacultyDbInteractor {
 
     fun findFavoriteFaculties(): RealmResults<Faculty>
 
-    fun findFacultiesBySubjects(subject: String,subject5: String): RealmResults<Faculty>
+    fun findFacultiesBySubjects(subject: String, additionalSubject: String): RealmResults<Faculty>
+
+    fun findFacultiesBySubjects(subject: String, additionalSubject: String, foreign: String): RealmResults<Faculty>
 
     fun addToFavorite(id: String)
 

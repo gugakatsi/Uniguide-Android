@@ -31,19 +31,17 @@ class FavoriteFragment : Fragment(),FavoriteView {
     /* */
     private lateinit var presenter: FavoritePresenter
 
-    /* request code for write_external_storage permission */
-    private val REQUEST_CODE = 69
-
-    /* */
-    private lateinit var adapter: FacultyListAdapter
-
     /* helper for social media share */
     private val socialUtils: socialNet by lazy {
         socialNet(activity)
     }
 
     companion object {
+        /* request code for write_external_storage permission */
+        private const val REQUEST_CODE = 69
+
         fun newInstance(): Fragment = FavoriteFragment()
+
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -76,7 +74,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
     }
 
     override fun setupRecyclerView(favoriteFaculties: ArrayList<Faculty>) {
-        adapter = FacultyListAdapter(activity,false, FacultyAdapterPresenter(favoriteFaculties))
+        val adapter = FacultyListAdapter(activity,false, FacultyAdapterPresenter(favoriteFaculties))
         viewUtils.setupRecyclerView(activity, adapter, recyclerview_favorite_faculties)
     }
 

@@ -79,8 +79,8 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
                        .setAction("OK",{})
                        .show()
 
-    override fun startResultActivity(subject: String, additionalSubject: String) {
-        val intent  = SubjectChooseResultActivity.getStartIntent(view.context, subject, additionalSubject)
+    override fun startResultActivity(subject: String, additionalSubject: String, foreign: String) {
+        val intent  = SubjectChooseResultActivity.getStartIntent(view.context, subject, additionalSubject, foreign)
         startActivity(intent)
     }
 

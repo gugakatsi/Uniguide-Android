@@ -23,15 +23,38 @@ class FacultyDbInteractorImpl : FacultyDbInteractor {
                    .equalTo("isFavorite", true)
                    .findAll()
 
-    override fun findFacultiesBySubjects(subject: String, subject5: String): RealmResults<Faculty> {
+    override fun findFacultiesBySubjects(subject: String, additionalSubject: String): RealmResults<Faculty> {
         val subjectColumn = Mapper.SubjectMapper[subject]
-        val subject5Column = Mapper.SubjectMapper[subject5]
+        val additionalSubjectColumn = Mapper.SubjectMapper[additionalSubject]
 
         return Realm.getDefaultInstance()
                 .where(Faculty::class.java)
                 .greaterThanOrEqualTo(subjectColumn + ".Koeficienti", 1)
                 .or()
-                .greaterThanOrEqualTo(subject5Column + ".Koeficienti", 1)
+                .greaterThanOrEqualTo(additionalSubjectColumn + ".Koeficienti", 1)
+                .findAll()
+    }
+
+
+    override fun findFacultiesBySubjects(subject: String, additionalSubject: String, foreign: String): RealmResults<Faculty> {
+        val subjectColumn = Mapper.SubjectMapper[subject]
+        val additionalSubjectColumn = Mapper.SubjectMapper[additionalSubject]
+
+        return Realm.getDefaultInstance()
+                .where(Faculty::class.java)
+                .beginGroup()
+                    .greaterThanOrEqualTo(subjectColumn + ".Koeficienti", 1)
+                    .contains(".UcxoEna.Shezgudva", foreign)
+                        .or()
+                        .equalTo(".UcxoEna.Shezgudva", "0")
+                .endGroup()
+                .or()
+                .beginGroup()
+                    .greaterThanOrEqualTo(additionalSubjectColumn + ".Koeficienti", 1)
+                    .contains(".UcxoEna.Shezgudva", foreign)
+                        .or()
+                        .equalTo(".UcxoEna.Shezgudva", "0")
+                .endGroup()
                 .findAll()
     }
 
