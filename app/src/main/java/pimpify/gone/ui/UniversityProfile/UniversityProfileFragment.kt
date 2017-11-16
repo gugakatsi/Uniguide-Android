@@ -17,6 +17,9 @@ import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.shared.utils.fontFactory
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Base.BaseFragment
+import android.graphics.drawable.GradientDrawable
+import android.widget.Button
+
 
 /**
  * Created by desire-rawr on 11/2/17.
@@ -133,6 +136,7 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
     }
 
     private fun setupColorPalette() {
+        button_faculties.setButtonBorderColor(extractedPalette["lightVibrant"]!!.rgb)
         view_padding.setBackgroundColor(extractedPalette["vibrant"]!!.rgb)
         view_padding_border.setBackgroundColor(extractedPalette["lightVibrant"]!!.rgb)
 
@@ -145,6 +149,15 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
         button_faculties.typeface = fontFactory.tbc(activity)
         text_university_name.typeface = fontFactory.tbc(activity)
         text_more_info.typeface = fontFactory.tbc(activity) //setting custom type face to info textview , TODO
+    }
+
+    private fun Button.setButtonBorderColor(borderColor: Int) {
+        val drawable = GradientDrawable()
+        drawable.shape = GradientDrawable.RECTANGLE
+        drawable.cornerRadius = 9f
+        drawable.setStroke(5, borderColor)
+        drawable.setColor(Color.TRANSPARENT)
+        this.setBackgroundDrawable(drawable)
     }
 
 }

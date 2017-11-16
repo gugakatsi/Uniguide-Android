@@ -61,10 +61,10 @@ class FacultyDbInteractorImpl : FacultyDbInteractor {
 
     /* TODO strings -> ,  i do not like mapping way right now */
     override fun getAvailableSubjects(faculty: Faculty)
-            =  hashMapOf("მათემატიკა" to faculty.Matematika,
-                         "ქართული" to faculty.Qartuli,
+            =  hashMapOf("ქართული" to faculty.Qartuli,
                          "უნარები" to faculty.Unarebi,
                          "უცხო ენა" to faculty.UcxoEna,
+                         "მათემატიკა" to faculty.Matematika,
                          "ისტორია" to faculty.Istoria,
                          "გეოგრაფია" to faculty.Geografia,
                          "ლიტერატურა" to faculty.Literatura,
