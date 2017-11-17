@@ -4,18 +4,17 @@ package pimpify.gone.ui.FacultyDetail.Fragment
 import android.app.Fragment
 import android.os.Bundle
 import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.LinearLayoutManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Adapter
 import kotlinx.android.synthetic.main.fragment_faculty_detail_.*
 import kotlinx.android.synthetic.main.layout_faculty_details.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.Faculty.Subject
-import pimpify.gone.shared.Adapters.SubjectListAdapter
+import pimpify.gone.shared.Adapters.SubjectAdapter.SubjectAdapterPresenter
+import pimpify.gone.shared.Adapters.SubjectAdapter.SubjectListAdapter
 import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.ui.ComparePoints.ComparePointsActivity
 import pimpify.gone.ui.FacultyDetail.FacultyDetailPresenter
@@ -115,7 +114,7 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
 
     override fun displaySubjectsInfo(subjects: Map<String, Subject>, keys: List<String>) {
         recyclerview_subjects.apply {
-            adapter = SubjectListAdapter(activity, subjects, keys)
+            adapter = SubjectListAdapter(activity, SubjectAdapterPresenter(subjects, keys))
             layoutManager = GridLayoutManager(context, 2)
         }
     }

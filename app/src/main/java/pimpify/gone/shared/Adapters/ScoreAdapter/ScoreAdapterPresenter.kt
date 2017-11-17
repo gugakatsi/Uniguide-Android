@@ -7,7 +7,7 @@ import pimpify.gone.data.Models.Score.Score
  */
 class ScoreAdapterPresenter(private val scores: ArrayList<Score>) {
 
-    fun onBindViewHolder(position: Int,view: ScoreListViewHolderView) {
+    fun onBindViewHolder(position: Int, view: ScoreListViewHolderView) {
         val currentScore = scores[position]
 
         /* if its first card displayed, it should display faculty name too , otherways not*/
