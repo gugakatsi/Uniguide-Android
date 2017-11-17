@@ -8,9 +8,11 @@ import pimpify.gone.ui.Base.BasePresenter
  */
 class SearchFacultyPresenter(private val databaseInteractor: FacultyDbInteractor) : BasePresenter<SearchFacultyView> {
 
-    private var view: SearchFacultyView? = null
+    companion object {
+        private const val FACULTY_ID_LENGTH = 7
+    }
 
-    private val FACULTY_ID_LENGTH = 7
+    private var view: SearchFacultyView? = null
 
     override fun bind(view: SearchFacultyView) {
         this.view = view

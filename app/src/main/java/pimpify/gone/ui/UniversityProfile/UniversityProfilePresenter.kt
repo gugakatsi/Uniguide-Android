@@ -12,7 +12,10 @@ class UniversityProfilePresenter(private val facultiesDbInteractor: FacultyDbInt
 
     private var view: UniversityProfileView ? = null
 
-    private val IMAGE_VISIBILITY_LIMIT = 70 // determing whether logo should be visible or not
+    companion object {
+        // determing whether image should be visible or not
+        private const val IMAGE_VISIBILITY_LIMIT = 70
+    }
 
     override fun bind(view: UniversityProfileView) {
         this.view = view

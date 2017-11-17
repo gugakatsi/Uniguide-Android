@@ -23,10 +23,6 @@ import pimpify.gone.ui.Base.BaseActivity
 
 
 class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
-    /* Key-s for saving data while configure changes or whateretete */
-    private val LIST_STATE_KEY = "LIST_STATE_KEY"
-    private val LIST_DATA_KEY = "LIST_DATA_KEY"
-    private val LIST_ORIGINAL_DATA_KEY = "LIST_ORIGINAL_DATA_KEY"
 
     private lateinit var presenter: SubjectChooseResultPresenter
 
@@ -49,6 +45,12 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     private var listState: Parcelable ? = null
 
     companion object {
+        /* Key-s for saving data while configure changes */
+        private val LIST_STATE_KEY = "LIST_STATE_KEY"
+        private val LIST_DATA_KEY = "LIST_DATA_KEY"
+        private val LIST_ORIGINAL_DATA_KEY = "LIST_ORIGINAL_DATA_KEY"
+
+        /* Keys for bundle data */
         private const val EXTRA_SUBJECT = "Subject"
         private const val EXTRA_ADDITIONAL_SUBJECT = "additional_Subject"
         private const val EXTRA_FOREIGN_SUBJECT = "foreign_subject"

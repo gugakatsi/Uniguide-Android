@@ -19,7 +19,10 @@ import pimpify.gone.ui.SubjectChooser.SubjectChooserFragment
 
 class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigationItemSelectedListener {
 
-    private val PREF_NAME = "FRAGMENT_ID"
+    companion object {
+        private const val PREF_NAME = "FRAGMENT_ID"
+    }
+
     private val preferenceManager: preferenceManager by lazy {
         preferenceManager(this,PREF_NAME)
     }
