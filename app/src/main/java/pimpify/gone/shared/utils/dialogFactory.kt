@@ -41,11 +41,10 @@ object dialogFactory {
                         .positiveText(CONFIRMATION_ANSWER)
                         .negativeText(REFUSING_ANSWER)
 
-    fun inputDialog(context: Context,
-                    title: String,
-                    inputType: Int): MaterialDialog.Builder = MaterialDialog.Builder(context)
-                                                                .title(title)
-                                                                .inputType(inputType)
+    fun inputDialog(context: Context, title: String, inputType: Int): MaterialDialog.Builder
+            = MaterialDialog.Builder(context)
+                        .title(title)
+                        .inputType(inputType)
 
     fun progressDialog(context: Context,title: String): ProgressDialog
             = ProgressDialog.show(context, "dialog title", "dialog message", true)
