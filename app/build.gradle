@@ -39,6 +39,7 @@ dependencies {
     // kotlin
     compile "org.jetbrains.kotlin:kotlin-stdlib-jre7:$kotlin_version"
 
+
     //glide for image decoding and loading
     kapt 'com.github.bumptech.glide:compiler:4.3.1'
 

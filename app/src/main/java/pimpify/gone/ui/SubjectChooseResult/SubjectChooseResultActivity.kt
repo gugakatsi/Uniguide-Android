@@ -74,16 +74,16 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         listState = recyclerview_faculties.layoutManager.onSaveInstanceState()
-        outState.putParcelable(LIST_STATE_KEY,listState)
-        outState.putParcelableArrayList(LIST_DATA_KEY,facultyListAdapter.getCurrentData())
-        outState.putParcelableArrayList(LIST_ORIGINAL_DATA_KEY,facultiesOriginalData)
+        outState.putParcelable(LIST_STATE_KEY, listState)
+        outState.putParcelableArrayList(LIST_DATA_KEY, facultyListAdapter.getCurrentData())
+        //outState.putParcelableArrayList(LIST_ORIGINAL_DATA_KEY, facultiesOriginalData)
     }
 
     override fun onRestoreInstanceState(savedInstanceState: Bundle?) {
         super.onRestoreInstanceState(savedInstanceState)
         listState = savedInstanceState?.getParcelable(LIST_STATE_KEY)
         facultiesData = savedInstanceState?.getParcelableArrayList(LIST_DATA_KEY)
-        facultiesOriginalData = savedInstanceState?.getParcelableArrayList(LIST_ORIGINAL_DATA_KEY)
+        //facultiesOriginalData = savedInstanceState?.getParcelableArrayList(LIST_ORIGINAL_DATA_KEY)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
