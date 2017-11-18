@@ -90,13 +90,9 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
     }
 
     private fun setupSpinners() {
-        val adapterGeorgian = SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.georgian)
-        val adapterUnarebi = SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.unarebi)
         val adapterForeign= SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.foreign)
         val adapterElectiveSubject = SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.elective_subject)
 
-        spinner_native_georgian.adapter = adapterGeorgian
-        spinner_unarebi.adapter = adapterUnarebi
         spinner_foreign.adapter = adapterForeign
         spinner_elective_subject.adapter = adapterElectiveSubject
         spinner_additional_subject.adapter = adapterElectiveSubject

@@ -38,28 +38,23 @@
         android:gravity="center_horizontal"
         android:textSize="@dimen/font_small"
         android:text="@string/explain"
-        fontPath="fonts/tbc.ttf"/>
+        fontPath="fonts/tbc.ttf" />
 
+    <TextView
+        android:id="@+id/text_georgian_native"
+        style="@style/spinner_disabled"
+        android:text="ქართული ენა"
+        />
 
-    <Spinner
-        android:id="@+id/spinner_native_georgian"
-        style="@style/Widget.AppCompat.Spinner.Underlined"
-        android:layout_height="55dp"
-        android:layout_width="match_parent"
-        android:layout_marginLeft="16dp"
-        android:layout_marginRight="16dp"
-        android:layout_marginTop="10dp"
-        android:theme="@style/ThemeSpinner"/>
+    <View style="@style/spinner_disabled_underline"/>
 
-    <Spinner
-        android:id="@+id/spinner_unarebi"
-        style="@style/Widget.AppCompat.Spinner.Underlined"
-        android:layout_height="55dp"
-        android:layout_width="match_parent"
-        android:layout_marginLeft="16dp"
-        android:layout_marginRight="16dp"
-        android:layout_marginTop="10dp"
-        android:theme="@style/ThemeSpinner"/>
+    <TextView
+        android:id="@+id/text_unarebi"
+        style="@style/spinner_disabled"
+        android:layout_marginTop="25dp"
+        android:text="უნარები" />
+
+    <View style="@style/spinner_disabled_underline"/>
 
     <Spinner
         android:id="@+id/spinner_foreign"

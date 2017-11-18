@@ -6,6 +6,7 @@
     android:layout_height="wrap_content"
     android:textSize="15sp"
     android:textColor="@android:color/darker_gray"
+    android:textStyle="bold"
     android:gravity="left"
     android:paddingLeft="10dip"
     android:paddingTop="2dip"/>
