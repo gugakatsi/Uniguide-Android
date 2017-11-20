@@ -47,8 +47,8 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
         fun newInstance(universityId: String, launchedFromActivity: Boolean): Fragment {
             val fragment = UniversityProfileFragment()
             fragment.arguments = Bundle().apply {
-                putString(ARGUMENT_UNIVERSITY_NAME,universityId)
-                putBoolean(ARGUMENT_LAUNCHED_FROM_ACTIVITY,launchedFromActivity)
+                putString(ARGUMENT_UNIVERSITY_NAME, universityId)
+                putBoolean(ARGUMENT_LAUNCHED_FROM_ACTIVITY, launchedFromActivity)
             }
             return fragment
         }
