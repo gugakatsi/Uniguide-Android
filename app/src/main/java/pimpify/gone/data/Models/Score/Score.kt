@@ -5,7 +5,7 @@ import android.support.annotation.Keep
 /**
  * Created by el on 5/7/17.
  */
-/* TODO Proguard */
+/* keeping away from proguard , to no to be obsufacted */
 @Keep
 class Score(var Universiteti: String = "",
             var Programa: String = "",

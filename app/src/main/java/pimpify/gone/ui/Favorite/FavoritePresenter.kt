@@ -29,7 +29,6 @@ class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePrese
         view?.setupRecyclerView(favoriteFaculties)
     }
 
-    /* TODO nested if-s in action */
     fun share(sizeOfBookmarks: Int): Boolean {
         if (sizeOfBookmarks == 0) {
             view?.showError("ფავორიტები ცარიელია")

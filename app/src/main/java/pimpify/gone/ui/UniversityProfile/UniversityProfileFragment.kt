@@ -148,7 +148,7 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
     private fun setupTypefaces() {
         button_faculties.typeface = fontFactory.tbc(activity)
         text_university_name.typeface = fontFactory.tbc(activity)
-        text_more_info.typeface = fontFactory.tbc(activity) //setting custom type face to info textview , TODO
+        text_more_info.typeface = fontFactory.tbc(activity) //setting custom type face to info textview
     }
 
     private fun Button.setBorderColor(borderColor: Int) {
