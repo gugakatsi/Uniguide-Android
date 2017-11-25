@@ -15,7 +15,7 @@ class preferenceManager(activity: Activity,
 
     fun saveKeyValue(value: Int) {
         preferenceEditor.apply {
-            putInt(PREF_NAME,value)
+            putInt(PREF_NAME, value)
             commit()
         }
     }
