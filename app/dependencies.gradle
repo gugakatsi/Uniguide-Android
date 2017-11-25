@@ -11,6 +11,9 @@ def ui = {
     
     //about us builder
     dependencies.implementation 'com.github.medyo:android-about-page:1.2.1'
+
+    // Material intro cards
+    dependencies.implementation 'agency.tango.android:material-intro-screen:0.0.5'
 }
 
 def firebase = {

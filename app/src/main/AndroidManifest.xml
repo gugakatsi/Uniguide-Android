@@ -18,12 +18,17 @@
             android:authorities="pimpify.gone.RecentSearchProvider" />
 
         <activity
-            android:name=".ui.Main.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar">
+            android:name=".ui.Intro.IntroActivity"
+            android:theme="@style/Theme.Intro" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.Main.MainActivity"
+            android:theme="@style/AppTheme.NoActionBar">
         </activity>
         <activity
             android:name=".ui.SubjectChooseResult.SubjectChooseResultActivity"
