@@ -101,6 +101,10 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
             presenter.onFilterButtonClicked()
         }
 
+        button_clear_filter.setOnClickListener {
+            presenter.onClearButtonClicked()
+        }
+
         /* change fab visibility on scroll */
         recyclerview_faculties.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView?, dx: Int, dy: Int) {
@@ -181,6 +185,14 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     /* presente rhandles converting RealmResults to arrayList itselft , UGLY AF */
     override fun resetRecyclerViewData()
             = facultyListAdapter.resetData(facultiesOriginalData!!)
+
+    override fun resetFilterFields() {
+        textview_price.setText("0")
+        textview_space.setText("0")
+        textview_university.setText("")
+        spinner_location.setSelection(0)
+        spinner_teaching_lang.setSelection(0)
+    }
 
     /* Getters for filter bottom sheet values */
     override fun getTeachingLang() = spinner_teaching_lang?.selectedItem.toString()

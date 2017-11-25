@@ -25,6 +25,11 @@ class SubjectChooseResultPresenter(private val databaseInteractor: FacultyDbInte
         view?.showBottomSheet()
     }
 
+    fun onClearButtonClicked() {
+        view?.resetFilterFields()
+        view?.resetRecyclerViewData()
+    }
+
     fun onBottomSheetDismissed() {
         view?.showFilterButton()
     }

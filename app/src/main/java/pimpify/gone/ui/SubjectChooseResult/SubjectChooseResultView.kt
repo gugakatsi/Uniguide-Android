@@ -22,6 +22,8 @@ interface SubjectChooseResultView : BaseView {
 
     fun showBottomSheet()
 
+    fun resetFilterFields()
+
     fun getTeachingLang(): String
 
     fun getLocation(): String
