@@ -21,14 +21,14 @@ class DatabaseManager(private val context: Context) {
                 .deleteRealmIfMigrationNeeded()
                 .build())
 
-        if(!isFacultyDbPopulated()) populateFacultyDb()
-        if(!isUniversityDbPopulated()) populateUniversityDb()
+        if (!isFacultyDbPopulated()) populateFacultyDb()
+        if (!isUniversityDbPopulated()) populateUniversityDb()
     }
 
     /* populates Realm database specific table if needed */
-    private fun populateFacultyDb()  = populateRealmDb(Faculty(),"facultiesDb.json")
+    private fun populateFacultyDb()  = populateRealmDb(Faculty(), "facultiesDb.json")
 
-    private fun populateUniversityDb() = populateRealmDb(University(),"universityInfoDb.json")
+    private fun populateUniversityDb() = populateRealmDb(University(), "universityInfoDb.json")
 
     /* populates Realm Db from given json file and model Class */
     private fun populateRealmDb(model: RealmModel, fileName: String) {

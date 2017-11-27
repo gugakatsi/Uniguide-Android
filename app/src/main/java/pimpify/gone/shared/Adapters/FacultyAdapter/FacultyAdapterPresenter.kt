@@ -47,7 +47,7 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
             if(filterForm.location == "")
                 true
             else
-                true
+                it.Adgilmdebareoba == filterForm.location
         }.filter {
             if(filterForm.university == "")
                 true
@@ -70,7 +70,6 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
     fun onFacultyCardClick(position: Int, isTwoPane: Boolean) = when(isTwoPane) {
         true -> view.addFacultyFragment(faculties[position].Programa)
         false -> view.launchFacultyDetailActivity(faculties[position].Programa)
-
     }
 
 }

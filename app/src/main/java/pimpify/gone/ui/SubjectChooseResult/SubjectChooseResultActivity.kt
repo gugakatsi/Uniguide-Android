@@ -137,7 +137,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
     override fun onResume() {
         super.onResume()
-        if(listState != null) {
+        if (listState != null) {
             recyclerview_faculties.layoutManager.onRestoreInstanceState(listState)
         }
     }
@@ -187,8 +187,8 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
             = facultyListAdapter.resetData(facultiesOriginalData!!)
 
     override fun resetFilterFields() {
-        textview_price.setText("0")
-        textview_space.setText("0")
+        textview_price.setText("")
+        textview_space.setText("")
         textview_university.setText("")
         spinner_location.setSelection(0)
         spinner_teaching_lang.setSelection(0)

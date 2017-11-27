@@ -12,6 +12,7 @@ import io.realm.annotations.RealmClass
 open class Faculty() : RealmObject(), Parcelable {
     open var isFavorite: Boolean = false
     open var Adgilebi: Int = 0
+    open var Adgilmdebareoba: String = ""
     open var Gadasaxadi: Int = 0
     open var Kreditebi: Int = 0
     open var Akreditebuli: Boolean = false
