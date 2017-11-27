@@ -108,9 +108,13 @@
     <Button
         android:id="@+id/button_clear_filter"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginRight="15dp"
         android:layout_marginLeft="10dp"
-        android:text="ფილტრის გაუქმება" />
+        android:layout_marginBottom="10dp"
+        android:layout_marginTop="5dp"
+        android:background="@drawable/btn_faculties_white_border"
+        android:text="ფილტრის გაუქმება"
+        android:textColor="#fff"/>
 
 </LinearLayout>
