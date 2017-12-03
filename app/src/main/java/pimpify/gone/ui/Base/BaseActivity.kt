@@ -3,6 +3,7 @@ package pimpify.gone.ui.Base
 import android.content.Context
 import android.graphics.Color
 import android.support.v4.app.Fragment
+import android.support.v4.app.FragmentTransaction
 import android.support.v7.app.ActionBar
 import android.support.v7.app.AppCompatActivity
 import android.widget.RelativeLayout
@@ -21,14 +22,18 @@ abstract class BaseActivity(val container: Int? = null) : AppCompatActivity() {
         super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase))
     }
 
-    fun setFragment(fragment: Fragment) = supportFragmentManager.beginTransaction()
-                                                    .addToBackStack(null)
-                                                    .replace(container!!,fragment)
-                                                    .commit()
+
+    fun setFragment(fragment: Fragment, addBackStackNull: Boolean = false) {
+        val fragmentTransaction = supportFragmentManager.beginTransaction()
+        fragmentTransaction.replace(container!!, fragment)
+
+        if (addBackStackNull) fragmentTransaction.addToBackStack(null)
+        fragmentTransaction.commit()
+    }
+
 
     fun setFragment(fragment: android.app.Fragment) =
             fragmentManager.beginTransaction()
-                .addToBackStack(null)
                 .replace(container!!, fragment)
                 .commit()
 

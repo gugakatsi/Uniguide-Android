@@ -77,28 +77,28 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
     private fun setActiveFragment(fragmentId: Int) {
         when(fragmentId) {
             R.id.nav_subject_chooser -> {
-                setupFragment(SubjectChooserFragment.newInstance(), fragmentId)
+                setupFragment(SubjectChooserFragment.newInstance(), fragmentId, true)
             }
             R.id.nav_favorite -> {
-                setupFragment(FavoriteFragment.newInstance(), fragmentId)
+                setupFragment(FavoriteFragment.newInstance(), fragmentId, true)
             }
             R.id.nav_search_faculties -> {
                 startActivity(SearchFacultyActivity.getStartIntent(this@MainActivity))
             }
             R.id.nav_about_app -> {
-                setupFragment(AboutAppFragment.newInstance(), fragmentId)
+                setupFragment(AboutAppFragment.newInstance(), fragmentId, true)
             }
             R.id.nav_about_exam -> {
-                setupFragment(AboutExamsFragment.newInstance(), fragmentId)
+                setupFragment(AboutExamsFragment.newInstance(), fragmentId, true)
             }
             else -> {
-                setupFragment(SubjectChooserFragment.newInstance(), R.id.nav_subject_chooser)
+                setupFragment(SubjectChooserFragment.newInstance(), R.id.nav_subject_chooser, true)
             }
         }
     }
 
-    private fun setupFragment(fragment: Fragment, fragmentId: Int) {
-        setFragment(fragment)
+    private fun setupFragment(fragment: Fragment, fragmentId: Int, addToBackStack: Boolean = false) {
+         setFragment(fragment, addToBackStack)
         supportActionBar?.setCustomTitle(fragmentId)
         preferenceManager.saveKeyValue(fragmentId)
     }
