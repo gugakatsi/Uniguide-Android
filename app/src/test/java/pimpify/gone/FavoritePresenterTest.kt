@@ -34,14 +34,20 @@ class FavoritePresenterTest {
 
     @Test
     fun should_not_share_content() {
-        presenter.share(0)
+        presenter.share(0, false)
         then(mockView).should().showError("ფავორიტები ცარიელია")
     }
 
-    //@Test
+    @Test
+    fun should_request_permission_on_share() {
+        presenter.share(1, false)
+        then(mockView).should().requestUriPermission()
+    }
+
+    @Test
     fun should_share_content() {
-        presenter.share(1)
-        //then(mockView).should().requestUriPermission()
+        presenter.share(1, true)
+        then(mockView).should().startShareIntent(mockView.takeSnapShot())
     }
 
 }
