@@ -20,8 +20,14 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
         currentFaculty = faculties[position]
         view.setFacultyName(currentFaculty.Fakulteti)
         view.setUniversityName(currentFaculty.Universiteti)
-        view.setUniversityImage(Mapper.getBackgroundImage(currentFaculty.id()))
         view.setUniversityLogo(Mapper.getLogo(currentFaculty.id()))
+
+        /* Because of favorite sharing feature , we can't use glide in top 10 favorites :) */
+        if (position > 10) {
+            view.setUniversityImage(Mapper.getBackgroundImage(currentFaculty.id()))
+        } else {
+            view.setUniversityImageWithoutGlide(Mapper.getBackgroundImage(currentFaculty.id()))
+        }
     }
 
     fun getFacultiesRowCount() = faculties.size

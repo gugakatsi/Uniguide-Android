@@ -29,16 +29,16 @@ class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePrese
         view?.setupRecyclerView(favoriteFaculties)
     }
 
-    fun share(sizeOfBookmarks: Int): Boolean {
+    fun share(sizeOfBookmarks: Int, hasPermission: Boolean): Boolean {
         if (sizeOfBookmarks == 0) {
             view?.showError("ფავორიტები ცარიელია")
             return false
         }
 
-        if (view?.isUriPermission() == false) {
+        if (!hasPermission) {
             if (view?.shouldShowExplanation()!! == false) {
                 view?.requestUriPermission()
-                share(sizeOfBookmarks)
+                println("REQUESTING PERMISSIOn")
             }
             return false
         }

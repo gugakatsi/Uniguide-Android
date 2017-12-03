@@ -31,6 +31,11 @@ class FavoriteFragment : Fragment(),FavoriteView {
     /* */
     private lateinit var presenter: FavoritePresenter
 
+    /* */
+    private val shareAble: Boolean by lazy {
+        isUriPermission()
+    }
+
     /* helper for social media share */
     private val socialUtils: socialNet by lazy {
         socialNet(activity)
@@ -54,7 +59,20 @@ class FavoriteFragment : Fragment(),FavoriteView {
         presenter.getFavoriteFaculties()
 
         button_share.setOnClickListener {
-            presenter.share(recyclerview_favorite_faculties.adapter.itemCount)
+            presenter.share(recyclerview_favorite_faculties.adapter.itemCount, shareAble)
+        }
+    }
+
+    /* TODO extract logic to presenter */
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        when (requestCode) {
+            REQUEST_CODE -> {
+                if (grantResults.size == 1 &&
+                        grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    presenter.share(recyclerview_favorite_faculties.adapter.itemCount, true)
+                }
+            }
         }
     }
 
@@ -85,7 +103,6 @@ class FavoriteFragment : Fragment(),FavoriteView {
                 .commit()
     }
 
-
     override fun startShareIntent(image: Bitmap) = socialUtils.shareOnSocialMedia(image)
 
     override fun takeSnapShot()
@@ -106,5 +123,4 @@ class FavoriteFragment : Fragment(),FavoriteView {
             Snackbar.make(container, message, Snackbar.LENGTH_INDEFINITE)
                     .setAction("OK",{})
                     .show()
-
 }

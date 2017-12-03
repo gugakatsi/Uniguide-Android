@@ -64,6 +64,9 @@ class FacultyListAdapter(private val activity: Activity,
         override fun setUniversityImage(universityImage: Int)
                 = viewUtils.setImageWithGlide(activity, universityImage, itemView.image_university)
 
+        override fun setUniversityImageWithoutGlide(universityImage: Int)
+                = itemView.image_university.setImageResource(universityImage)
+
         override fun setUniversityLogo(universityLogo: Int)
                 = viewUtils.setImageWithGlide(activity, universityLogo, itemView.image_university_logo)
 
