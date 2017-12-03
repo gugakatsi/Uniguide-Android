@@ -1,10 +1,11 @@
 package pimpify.gone.ui.Main
 
-import android.app.Fragment
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.NavigationView
+import android.support.v4.app.Fragment
+import android.support.v4.app.FragmentTransaction
 import android.support.v4.view.GravityCompat
 import android.support.v7.app.ActionBarDrawerToggle
 import android.view.MenuItem
@@ -82,7 +83,7 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
                 setupFragment(FavoriteFragment.newInstance(), fragmentId)
             }
             R.id.nav_search_faculties -> {
-                startActivity(SearchFacultyActivity.getStartIntent(this))
+                startActivity(SearchFacultyActivity.getStartIntent(this@MainActivity))
             }
             R.id.nav_about_app -> {
                 setupFragment(AboutAppFragment.newInstance(), fragmentId)

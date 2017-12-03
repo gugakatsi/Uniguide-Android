@@ -1,8 +1,8 @@
 package pimpify.gone.ui.Base
 
-import android.app.Fragment
 import android.content.Context
 import android.graphics.Color
+import android.support.v4.app.Fragment
 import android.support.v7.app.ActionBar
 import android.support.v7.app.AppCompatActivity
 import android.widget.RelativeLayout
@@ -21,9 +21,16 @@ abstract class BaseActivity(val container: Int? = null) : AppCompatActivity() {
         super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase))
     }
 
-    fun setFragment(fragment: Fragment) = fragmentManager.beginTransaction()
+    fun setFragment(fragment: Fragment) = supportFragmentManager.beginTransaction()
+                                                    .addToBackStack(null)
                                                     .replace(container!!,fragment)
                                                     .commit()
+
+    fun setFragment(fragment: android.app.Fragment) =
+            fragmentManager.beginTransaction()
+                .addToBackStack(null)
+                .replace(container!!, fragment)
+                .commit()
 
     fun ActionBar.setCustomTitle(id: Int? = null) {
         val titleTextView = TextView(baseContext)

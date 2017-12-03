@@ -1,6 +1,5 @@
 package pimpify.gone.ui.UniversityProfile
 
-import android.app.Fragment
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -18,6 +17,7 @@ import pimpify.gone.shared.utils.fontFactory
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Base.BaseFragment
 import android.graphics.drawable.GradientDrawable
+import android.support.v4.app.Fragment
 import android.widget.Button
 
 

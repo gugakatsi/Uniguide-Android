@@ -2,12 +2,12 @@ package pimpify.gone.ui.Favorite
 
 
 import android.Manifest
-import android.app.Fragment
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
+import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
 import android.view.LayoutInflater
 import android.view.View
@@ -31,11 +31,6 @@ class FavoriteFragment : Fragment(),FavoriteView {
     /* */
     private lateinit var presenter: FavoritePresenter
 
-    /* */
-    private val shareAble: Boolean by lazy {
-        isUriPermission()
-    }
-
     /* helper for social media share */
     private val socialUtils: socialNet by lazy {
         socialNet(activity)
@@ -43,7 +38,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
 
     companion object {
         /* request code for write_external_storage permission */
-        private const val REQUEST_CODE = 69
+        private const val PERMISSION_REQUEST_EXTERNAL_STORAGE = 0
 
         fun newInstance(): Fragment = FavoriteFragment()
 
@@ -59,7 +54,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
         presenter.getFavoriteFaculties()
 
         button_share.setOnClickListener {
-            presenter.share(recyclerview_favorite_faculties.adapter.itemCount, shareAble)
+            presenter.share(recyclerview_favorite_faculties.adapter.itemCount, isUriPermission())
         }
     }
 
@@ -67,9 +62,11 @@ class FavoriteFragment : Fragment(),FavoriteView {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
-            REQUEST_CODE -> {
-                if (grantResults.size == 1 &&
+            PERMISSION_REQUEST_EXTERNAL_STORAGE -> {
+                println("REQUEST_EXT_STORAGE")
+                if (grantResults.isNotEmpty() &&
                         grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    println("PERMISSION GRANTED")
                     presenter.share(recyclerview_favorite_faculties.adapter.itemCount, true)
                 }
             }
@@ -92,15 +89,15 @@ class FavoriteFragment : Fragment(),FavoriteView {
     }
 
     override fun setupRecyclerView(favoriteFaculties: ArrayList<Faculty>) {
-        val adapter = FacultyListAdapter(activity,false, FacultyAdapterPresenter(favoriteFaculties))
+        val adapter = FacultyListAdapter(activity, false, FacultyAdapterPresenter(favoriteFaculties))
         viewUtils.setupRecyclerView(activity, adapter, recyclerview_favorite_faculties)
     }
 
     override fun setNotFoundFragment() {
-        activity.fragmentManager.beginTransaction()
-                .replace(R.id.container, PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_NOT_FOUND))
-                .addToBackStack(null)
-                .commit()
+        activity.supportFragmentManager.beginTransaction()
+                        .replace(R.id.container, PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_NOT_FOUND))
+                        .addToBackStack(null)
+                        .commit()
     }
 
     override fun startShareIntent(image: Bitmap) = socialUtils.shareOnSocialMedia(image)
@@ -117,7 +114,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
             = ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
 
     override fun requestUriPermission()
-            = ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), REQUEST_CODE)
+            = requestPermissions(arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), PERMISSION_REQUEST_EXTERNAL_STORAGE)
 
     override fun showError(message: String) =
             Snackbar.make(container, message, Snackbar.LENGTH_INDEFINITE)

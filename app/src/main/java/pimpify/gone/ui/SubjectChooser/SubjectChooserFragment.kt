@@ -1,9 +1,9 @@
 package pimpify.gone.ui.SubjectChooser
 
 
-import android.app.Fragment
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
 import android.view.LayoutInflater
 import android.view.View
@@ -80,13 +80,13 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
                        .show()
 
     override fun startResultActivity(subject: String, additionalSubject: String, foreign: String) {
-        val intent  = SubjectChooseResultActivity.getStartIntent(view.context, subject, additionalSubject, foreign)
+        val intent  = SubjectChooseResultActivity.getStartIntent(context, subject, additionalSubject, foreign)
         startActivity(intent)
     }
 
     private fun changeButton(title: Int, icon: Int) {
         button_add_subject.text = getString(title)
-        button_add_subject.setCompoundDrawablesWithIntrinsicBounds((ContextCompat.getDrawable(view.context,icon)),null,null,null)
+        button_add_subject.setCompoundDrawablesWithIntrinsicBounds((ContextCompat.getDrawable(context, icon)),null,null,null)
     }
 
     private fun setupSpinners() {

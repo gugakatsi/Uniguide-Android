@@ -35,10 +35,10 @@ class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePrese
             return false
         }
 
-        if (!hasPermission) {
+        if (hasPermission == false) {
             if (view?.shouldShowExplanation()!! == false) {
                 view?.requestUriPermission()
-                println("REQUESTING PERMISSIOn")
+                println("REQUESTING PERMISSION")
             }
             return false
         }

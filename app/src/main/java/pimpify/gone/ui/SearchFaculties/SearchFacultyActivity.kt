@@ -88,10 +88,7 @@ class SearchFacultyActivity : BaseActivity(R.id.container),SearchFacultyView {
     }
 
     override fun setNotFoundFragment() {
-        fragmentManager.beginTransaction()
-                .replace(R.id.container, PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_EMPTY))
-                .addToBackStack(null)
-                .commit()
+        setFragment(PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_EMPTY))
     }
 
     /* TODO DRY THIS TOO */

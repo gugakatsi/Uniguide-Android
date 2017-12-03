@@ -1,7 +1,7 @@
 package pimpify.gone.ui.Base
 
-import android.app.Fragment
 import android.graphics.BitmapFactory
+import android.support.v4.app.Fragment
 import android.support.v7.graphics.Palette
 import pimpify.gone.shared.mappers.Mapper
 
