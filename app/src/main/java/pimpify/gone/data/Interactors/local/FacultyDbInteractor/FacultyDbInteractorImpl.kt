@@ -10,6 +10,15 @@ import pimpify.gone.shared.mappers.Mapper
  * Realm Database Interactor  - class for interacting with (realm) database
  */
 class FacultyDbInteractorImpl : FacultyDbInteractor {
+
+    override fun findFacultiesByUni(university: String): RealmResults<Faculty>
+        = Realm.getDefaultInstance()
+                .where(Faculty::class.java)
+                .equalTo("Universiteti", university)
+                .findAll()
+
+
+
     override fun findFaculty(id: String): Faculty
             = Realm.getDefaultInstance()
                    .where(Faculty::class.java)

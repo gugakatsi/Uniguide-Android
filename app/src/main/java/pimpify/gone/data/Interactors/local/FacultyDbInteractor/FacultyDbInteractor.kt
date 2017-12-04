@@ -9,6 +9,8 @@ import pimpify.gone.data.Models.Faculty.Subject
  */
 interface FacultyDbInteractor {
 
+    fun findFacultiesByUni(university: String): RealmResults<Faculty>
+
     fun findFaculty(id: String): Faculty
 
     fun findFavoriteFaculties(): RealmResults<Faculty>

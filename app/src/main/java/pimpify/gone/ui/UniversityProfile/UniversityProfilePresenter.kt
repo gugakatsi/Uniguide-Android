@@ -25,6 +25,8 @@ class UniversityProfilePresenter(private val facultiesDbInteractor: FacultyDbInt
         view = null
     }
 
+    fun onFacultiesButtonClicked(universityId: String)
+            = view?.startUniversityFacultiesActivity(universityDbInteractor.getUniversityInfo(universityId).Saxeli)
 
     fun setupUniversityProfile(universityName: String)
             = view?.setupUniversityProfileView(getUniversityInfo(universityName))

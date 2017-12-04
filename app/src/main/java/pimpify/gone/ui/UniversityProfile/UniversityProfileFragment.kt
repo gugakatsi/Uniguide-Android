@@ -19,6 +19,7 @@ import pimpify.gone.ui.Base.BaseFragment
 import android.graphics.drawable.GradientDrawable
 import android.support.v4.app.Fragment
 import android.widget.Button
+import pimpify.gone.ui.UniversityProfileFaculties.UniversityFacultiesActivity
 
 
 /**
@@ -29,7 +30,7 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
     private lateinit var presenter: UniversityProfilePresenter
 
     private val universityId: String by lazy {
-        arguments.getString(ARGUMENT_UNIVERSITY_NAME)
+        arguments.getString(ARGUMENT_UNIVERSITY_ID)
     }
 
     private val launchedFromActivity: Boolean by lazy {
@@ -41,13 +42,13 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
     }
 
     companion object {
-        private const val ARGUMENT_UNIVERSITY_NAME = "UNIVERSITY_NAME"
+        private const val ARGUMENT_UNIVERSITY_ID = "UNIVERSITY_ID"
         private const val ARGUMENT_LAUNCHED_FROM_ACTIVITY = "LAUNCHED_FROM_ACTIVITY"
 
         fun newInstance(universityId: String, launchedFromActivity: Boolean): Fragment {
             val fragment = UniversityProfileFragment()
             fragment.arguments = Bundle().apply {
-                putString(ARGUMENT_UNIVERSITY_NAME, universityId)
+                putString(ARGUMENT_UNIVERSITY_ID, universityId)
                 putBoolean(ARGUMENT_LAUNCHED_FROM_ACTIVITY, launchedFromActivity)
             }
             return fragment
@@ -74,7 +75,7 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
         }
 
         button_faculties.setOnClickListener {
-            // TODO get all faculties by university
+            presenter.onFacultiesButtonClicked(universityId)
         }
     }
 
@@ -104,6 +105,9 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
         info_website.setSubtitle(universityInfo.Site)
         text_more_info.text = universityInfo.Info
     }
+
+    override fun startUniversityFacultiesActivity(university: String)
+            = startActivity(UniversityFacultiesActivity.getStartIntent(activity, university))
 
     override fun makeToolbarColorfull() = toolbar.setBackgroundColor(extractedPalette["vibrant"]!!.rgb)
 

@@ -38,7 +38,8 @@
         <activity
             android:name=".ui.FacultyDetail.FacultyDetailActivity"
             android:theme="@style/AppTheme.NoActionBar"
-            android:label="@string/label_faculty_details" />
+            android:label="@string/label_faculty_details"
+            android:screenOrientation="portrait"/>
 
         <activity
             android:name=".ui.ComparePoints.ComparePointsActivity"
@@ -49,6 +50,11 @@
             android:name=".ui.UniversityProfile.UniversityProfileActivity"
             android:theme="@style/AppTheme.NoActionBar"
             android:screenOrientation="portrait"/>
+
+        <activity
+            android:name=".ui.UniversityProfileFaculties.UniversityFacultiesActivity"
+            android:label="@string/label_university_faculties"
+            android:screenOrientation="portrait" />
 
         <activity
             android:name=".ui.SearchFaculties.SearchFacultyActivity"
