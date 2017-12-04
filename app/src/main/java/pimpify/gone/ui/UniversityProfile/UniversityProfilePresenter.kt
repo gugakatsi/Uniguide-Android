@@ -7,8 +7,7 @@ import pimpify.gone.ui.Base.BasePresenter
 /**
  * Created by desire-rawr on 11/2/17.
  */
-class UniversityProfilePresenter(private val facultiesDbInteractor: FacultyDbInteractor,
-                                 private val universityDbInteractor: UniversityDbInteractor) : BasePresenter<UniversityProfileView> {
+class UniversityProfilePresenter(private val universityDbInteractor: UniversityDbInteractor) : BasePresenter<UniversityProfileView> {
 
     private var view: UniversityProfileView ? = null
 

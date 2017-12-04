@@ -9,7 +9,6 @@ import android.view.View
 import android.view.ViewGroup
 import kotlinx.android.synthetic.main.fragment_university_profile.*
 import pimpify.gone.R
-import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.data.Interactors.local.UniversityDbInteractor.UniversityDbInteractorImpl
 import pimpify.gone.data.Models.University
 import pimpify.gone.shared.mappers.Mapper
@@ -85,7 +84,7 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
     }
 
     override fun setupPresenter() {
-        presenter = UniversityProfilePresenter(FacultyDbInteractorImpl(), UniversityDbInteractorImpl())
+        presenter = UniversityProfilePresenter(UniversityDbInteractorImpl())
         presenter.bind(this)
     }
 

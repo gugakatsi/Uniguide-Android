@@ -24,7 +24,7 @@ class UniversityProfilePresenterTest {
 
     @Before
     fun setup() {
-        presenter = UniversityProfilePresenter(mockFacultyDb, mockDb)
+        presenter = UniversityProfilePresenter(mockDb)
         presenter.bind(mockView)
     }
 
