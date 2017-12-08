@@ -73,12 +73,12 @@ class FacultyListAdapter(private val activity: Activity,
 
         override fun addFacultyFragment(facultyId: String) {
             activity.fragmentManager.beginTransaction()
-                                    .replace(R.id.item_detail_container, FacultyDetailFragment.newInstance(facultyId,false, false))
+                                    .replace(R.id.item_detail_container, FacultyDetailFragment.newInstance(facultyId,false, isButtonEnabled))
                                     .commit()
         }
 
         override fun launchFacultyDetailActivity(facultyId: String)
-                = activity.startActivity(FacultyDetailActivity.getStartIntent(activity, facultyId))
+                = activity.startActivity(FacultyDetailActivity.getStartIntent(activity, facultyId, isButtonEnabled))
 
         override fun notifyDataUpdate() = notifyDataSetChanged()
 
