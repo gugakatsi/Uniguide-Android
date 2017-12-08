@@ -48,11 +48,6 @@
             android:layout_width="wrap_content"
             android:text="ადგილმდებარეობა"/>
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
         <Spinner
             style="@style/filter_textview"
             android:id="@+id/spinner_location"
@@ -62,7 +57,6 @@
     <android.support.design.widget.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
         android:theme="@style/TextLabel">
 
         <AutoCompleteTextView
@@ -78,7 +72,6 @@
     <android.support.design.widget.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
         android:theme="@style/TextLabel">
 
         <android.support.design.widget.TextInputEditText

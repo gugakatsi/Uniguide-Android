@@ -13,10 +13,15 @@ import pimpify.gone.shared.utils.fontFactory
 /**
  * Created by el on 5/9/17.
  */
-class SpinnerAdapter(context: Context, resource: Int, items: Int) :
+class SpinnerAdapter(context: Context, resource: Int, items: Int, font: String = "dejavu") :
         ArrayAdapter<String>(context, resource,context.resources.getStringArray(items)) {
 
-    private val font = fontFactory.dejavuBold(getContext())
+    private val font = when (font) {
+        "dejavu" -> fontFactory.dejavuBold(context)
+        "default" -> fontFactory.asGramatika(context)
+        "tbc" -> fontFactory.tbc(context)
+         else -> fontFactory.asGramatika(context)
+    }
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View? {
         val view = super.getView(position, convertView, parent) as TextView

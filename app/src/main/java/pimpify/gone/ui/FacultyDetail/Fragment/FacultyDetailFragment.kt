@@ -4,6 +4,7 @@ package pimpify.gone.ui.FacultyDetail.Fragment
 import android.app.Fragment
 import android.os.Bundle
 import android.support.v7.widget.GridLayoutManager
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -39,16 +40,23 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         arguments.getBoolean(ARGUMENT_LAUNCHED_FROM)
     }
 
+    /* determnies whether we should show university detail button or not*/
+    private val isUniversityButtonEnabled: Boolean by lazy {
+        arguments.getBoolean(ARGUMENT_IS_BUTTON_ENABLED)
+    }
+
     /* */
     companion object {
         private const val ARGUMENT_ID = "ID"
         private const val ARGUMENT_LAUNCHED_FROM = "LAUNCHED_FROM_ACTIVITY"
+        private const val ARGUMENT_IS_BUTTON_ENABLED = "IS_BUTTON_ENABLED"
 
-        fun newInstance(id: String, launchedFromActivity: Boolean = true): Fragment {
+        fun newInstance(id: String, launchedFromActivity: Boolean = true, isButtonEnabled: Boolean = true): Fragment {
             val facultyDetailFragment = FacultyDetailFragment()
             facultyDetailFragment.arguments = Bundle().apply {
                 putString(ARGUMENT_ID, id)
                 putBoolean(ARGUMENT_LAUNCHED_FROM, launchedFromActivity)
+                putBoolean(ARGUMENT_IS_BUTTON_ENABLED, isButtonEnabled)
             }
             return facultyDetailFragment
         }
@@ -67,6 +75,9 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         presenter.setupFacultyView(facultyId)
         /* if it's launched from activity Toolbar should be displayed otherwise not */
         presenter.checkToolbarVisibility(launchedFromActivity)
+        /* if it's */
+        Log.d("is Button enabled ", ""+isUniversityButtonEnabled)
+        presenter.checkUniversityButtonVisibility(isUniversityButtonEnabled)
         /* if faculty is marked as favorite shows X button else Heart button */
         presenter.checkFavoriteButton(facultyId)
 
@@ -140,4 +151,11 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         toolbar.visibility = View.GONE
     }
 
+    override fun showUniversityButton() {
+        button_university_profile.visibility = View.VISIBLE
+    }
+
+    override fun dismissUniversityButton() {
+        button_university_profile.visibility = View.GONE
+    }
 }

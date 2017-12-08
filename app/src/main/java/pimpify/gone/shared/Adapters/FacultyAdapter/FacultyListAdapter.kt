@@ -22,7 +22,8 @@ import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
  */
 class FacultyListAdapter(private val activity: Activity,
                          private val isTwoPane: Boolean,
-                         private val presenter: FacultyAdapterPresenter)
+                         private val presenter: FacultyAdapterPresenter,
+                         private val isButtonEnabled: Boolean = true)
     : RecyclerView.Adapter<FacultyListAdapter.ViewHolder>() ,FacultyAdapterView {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int)
@@ -72,7 +73,7 @@ class FacultyListAdapter(private val activity: Activity,
 
         override fun addFacultyFragment(facultyId: String) {
             activity.fragmentManager.beginTransaction()
-                                    .replace(R.id.item_detail_container, FacultyDetailFragment.newInstance(facultyId,false))
+                                    .replace(R.id.item_detail_container, FacultyDetailFragment.newInstance(facultyId,false, false))
                                     .commit()
         }
 

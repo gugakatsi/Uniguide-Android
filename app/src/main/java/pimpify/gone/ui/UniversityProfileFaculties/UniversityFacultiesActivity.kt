@@ -54,7 +54,7 @@ class UniversityFacultiesActivity : BaseActivity(), UniversityFacultiesView {
     override fun setupRecyclerView(faculties: ArrayList<Faculty>) {
         recyclerview_faculties.apply {
             adapter = FacultyListAdapter(this@UniversityFacultiesActivity, false,
-                     FacultyAdapterPresenter(faculties))
+                     FacultyAdapterPresenter(faculties), false)
             layoutManager = LinearLayoutManager(context)
         }
     }

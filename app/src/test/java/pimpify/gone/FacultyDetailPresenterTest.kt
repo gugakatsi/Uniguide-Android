@@ -49,4 +49,16 @@ class FacultyDetailPresenterTest {
         then(mockView).should().showToolbar()
     }
 
+    @Test
+    fun should_show_university_button() {
+        presenter.checkUniversityButtonVisibility(true)
+        then(mockView).should().showUniversityButton()
+    }
+
+    @Test
+    fun should_hide_university_button() {
+        presenter.checkUniversityButtonVisibility(false)
+        then(mockView).should().dismissUniversityButton()
+    }
+
 }

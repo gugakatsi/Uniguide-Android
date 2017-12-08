@@ -13,10 +13,12 @@ class FacultyDetailActivity : BaseActivity(R.id.item_detail_container),FacultyDe
 
     companion object {
         private const val EXTRA_ID = "ID"
+        private const val EXTRA_IS_BUTTON_ENABLED = "IS_BUTTON_ENABLED"
 
-        fun getStartIntent(context: Context, id: String): Intent
+        fun getStartIntent(context: Context, id: String, isButtonEnabled: Boolean = true): Intent
                 = Intent(context, FacultyDetailActivity::class.java)
                     .putExtra(EXTRA_ID, id)
+                    .putExtra(EXTRA_IS_BUTTON_ENABLED, isButtonEnabled)
                     .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
 
@@ -26,7 +28,7 @@ class FacultyDetailActivity : BaseActivity(R.id.item_detail_container),FacultyDe
 
         setFragment(
                 FacultyDetailFragment
-                        .newInstance(intent.extras.getString(EXTRA_ID))
+                        .newInstance(intent.extras.getString(EXTRA_ID), true, intent.extras.getBoolean(EXTRA_IS_BUTTON_ENABLED))
         )
     }
 

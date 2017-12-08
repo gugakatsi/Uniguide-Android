@@ -43,6 +43,11 @@ class FacultyDetailPresenter(private val databaseInteractor: FacultyDbInteractor
         false -> view?.dismissToolbar()
     }
 
+    fun checkUniversityButtonVisibility(isButtonEnabled: Boolean) = when (isButtonEnabled) {
+        true -> view?.showUniversityButton()
+        false -> view?.dismissUniversityButton()
+    }
+
     private fun getFaculty(facultyId: String) = databaseInteractor.findFaculty(facultyId)
 
     private fun getFacultySubjects(facultyId: String)

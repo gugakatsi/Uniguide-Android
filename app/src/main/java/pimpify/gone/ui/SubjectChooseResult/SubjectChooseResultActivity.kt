@@ -213,9 +213,9 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
         val universityAdapter = ArrayAdapter<String>(this, android.R.layout.simple_dropdown_item_1line,
                 resources.getStringArray(R.array.list_universities))
         val teachingLangAdapter = SpinnerAdapter(this, R.layout.item_spinner,
-                R.array.list_teachingLang)
+                R.array.list_teachingLang, "default")
         val locationAdapter = SpinnerAdapter(this, R.layout.item_spinner,
-                R.array.list_ciites)
+                R.array.list_ciites, "default")
 
         textview_university.setAdapter(universityAdapter)
         spinner_location.adapter = locationAdapter
