@@ -37,7 +37,7 @@ class SubjectChooseResultPresenter(private val databaseInteractor: FacultyDbInte
     fun onRecycleViewScroll(dx: Int, dy: Int) {
         if (dy > 0) {
             view?.dismissFilterButton()
-        } else if (dy < 0) {
+        } else if (dy < 0 && view?.isBottomSheetVisible()!! == false) {
             view?.showFilterButton()
         }
     }

@@ -24,7 +24,7 @@ class AboutExamsFragment : Fragment() {
                 .setCustomFont("fonts/tbc.ttf")
                 .isRTL(false)
                 .setImage(R.drawable.ic_naec)
-                .setDescription(getString(R.string.about))
+                .setDescription(getString(R.string.about_exams))
                 .addGroup("დამატებითი ინფო")
                 .addEmail("pr@naec.ge","ელ-ფოსტა")
                 .addWebsite("https://www.naec.ge/", "ვებ-გვერდი")

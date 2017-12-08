@@ -20,6 +20,8 @@ interface SubjectChooseResultView : BaseView {
 
     fun isFilterButtonVisible(): Boolean
 
+    fun isBottomSheetVisible(): Boolean
+
     fun showBottomSheet()
 
     fun resetFilterFields()

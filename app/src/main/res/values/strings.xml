@@ -21,7 +21,7 @@
     <string name="action_add_subject">დაამატე</string>
     <string name="action_remove_subject">საგნის წაშლა</string>
     <string name="action_submit_subjects">შემდეგი</string>
-    <string name="explain">თქვენ შეგიძლიათ არიჩიოთ საგენები და გადაანაცვლოთ ისინი ან საჭიროების შემთხვევაში დაამატოთ ნებისმიერი</string>
+    <string name="explain">აირჩიეთ საგნები რომლის ჩაბარებასაც გეგმავთ ერთიან ერვონულ გამოცდებზე, ქართული ენა და უნარები სავალდებულოა</string>
 
     <array name="georgian">
         <item>ქართული ენა</item>
@@ -172,6 +172,9 @@
     <string name="about_website">ეწვიეთ ვებ-გვერდს</string>
     <string name="about">
     Uniguide - არის მობილური აპლიკაცია რომელიც დაგეხმარებათ უნივერსიტეტის/ფაკულტეტის შერჩევაში . თუ Uniguide-თან პრობლემა შეგექმნათ  გთხოვთ გვაცნობოთ , გისურვებთ წარმატებებს!
+    </string>
+    <string name="about_exams">
+        დამატებითი ინფორმაცია ეროვნული გამოცდების შესახებ შეგიძლიათ ნახოთ "შეფასებისა და გამოცდების ეროვნული ცენტრი"-ის ვებ-გვერდზე.
     </string>
     <string name="footer_text">
         მოვლენ ქედით მთხოველი მელურად გეაჯები სჯობს დაიმხავსენ

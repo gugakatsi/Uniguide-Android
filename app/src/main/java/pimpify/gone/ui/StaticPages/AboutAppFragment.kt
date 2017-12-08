@@ -43,7 +43,6 @@ class AboutAppFragment : Fragment() {
                     .addTwitter("UniguideApp", getString(R.string.about_twitter))
                     .addPlayStore("com.ideashower.readitlater.pro", getString(R.string.about_play_store))
                     .addInstagram("uniguideApp", getString(R.string.about_instagram))
-                    .addItem(footerElement)
                     .create()
     }
 

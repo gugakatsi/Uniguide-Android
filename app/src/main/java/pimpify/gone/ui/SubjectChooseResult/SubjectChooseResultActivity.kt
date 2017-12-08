@@ -176,6 +176,9 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
     override fun isFilterButtonVisible() = button_filter.visibility == View.VISIBLE
 
+    override fun isBottomSheetVisible()
+            = BottomSheetBehavior.from(bottom_sheet).state != BottomSheetBehavior.STATE_HIDDEN
+
     /*
         TODO probably move filter as a indepedent module ,
         Filter module methods etc

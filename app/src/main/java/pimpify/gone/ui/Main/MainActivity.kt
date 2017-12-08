@@ -98,7 +98,8 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
     }
 
     private fun setupFragment(fragment: Fragment, fragmentId: Int, addToBackStack: Boolean = false) {
-         setFragment(fragment, addToBackStack)
+        nav_view.setCheckedItem(fragmentId)
+        setFragment(fragment, addToBackStack)
         supportActionBar?.setCustomTitle(fragmentId)
         preferenceManager.saveKeyValue(fragmentId)
     }
