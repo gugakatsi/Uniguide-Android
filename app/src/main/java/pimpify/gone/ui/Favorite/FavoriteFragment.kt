@@ -9,6 +9,7 @@ import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
+import android.support.v7.app.AppCompatActivity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -87,7 +88,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
     }
 
     override fun setupRecyclerView(favoriteFaculties: ArrayList<Faculty>) {
-        val adapter = FacultyListAdapter(activity, false, FacultyAdapterPresenter(favoriteFaculties))
+        val adapter = FacultyListAdapter(activity as AppCompatActivity, false, FacultyAdapterPresenter(favoriteFaculties))
         viewUtils.setupRecyclerView(activity, adapter, recyclerview_favorite_faculties)
     }
 

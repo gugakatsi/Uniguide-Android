@@ -1,12 +1,15 @@
 package pimpify.gone.ui.UniversityProfile
 
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
+import android.support.v4.app.Fragment
 import android.support.v7.graphics.Palette
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import kotlinx.android.synthetic.main.fragment_university_profile.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.local.UniversityDbInteractor.UniversityDbInteractorImpl
@@ -15,9 +18,6 @@ import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.shared.utils.fontFactory
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Base.BaseFragment
-import android.graphics.drawable.GradientDrawable
-import android.support.v4.app.Fragment
-import android.widget.Button
 import pimpify.gone.ui.UniversityProfileFaculties.UniversityFacultiesActivity
 
 

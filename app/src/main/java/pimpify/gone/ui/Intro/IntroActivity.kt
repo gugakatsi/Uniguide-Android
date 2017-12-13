@@ -1,11 +1,9 @@
 package pimpify.gone.ui.Intro
 
 import agency.tango.materialintroscreen.MaterialIntroActivity
-import agency.tango.materialintroscreen.SlideFragmentBuilder
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import pimpify.gone.R
 import pimpify.gone.data.preferenceManager
 import pimpify.gone.ui.Main.MainActivity
 

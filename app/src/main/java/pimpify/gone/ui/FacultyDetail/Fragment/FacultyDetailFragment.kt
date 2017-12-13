@@ -1,10 +1,8 @@
 package pimpify.gone.ui.FacultyDetail.Fragment
 
-
-import android.app.Fragment
 import android.os.Bundle
+import android.support.v4.app.Fragment
 import android.support.v7.widget.GridLayoutManager
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -76,7 +74,6 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         /* if it's launched from activity Toolbar should be displayed otherwise not */
         presenter.checkToolbarVisibility(launchedFromActivity)
         /* if it's */
-        Log.d("is Button enabled ", ""+isUniversityButtonEnabled)
         presenter.checkUniversityButtonVisibility(isUniversityButtonEnabled)
         /* if faculty is marked as favorite shows X button else Heart button */
         presenter.checkFavoriteButton(facultyId)

@@ -84,11 +84,11 @@ class SearchFacultyActivity : BaseActivity(R.id.container),SearchFacultyView {
     }
 
     override fun setFacultyFragment(id: String) {
-        setFragment(FacultyDetailFragment.newInstance(id,false))
+        setFragment(FacultyDetailFragment.newInstance(id,false), true)
     }
 
     override fun setNotFoundFragment() {
-        setFragment(PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_EMPTY))
+        setFragment(PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_EMPTY), true)
     }
 
     /* TODO DRY THIS TOO */

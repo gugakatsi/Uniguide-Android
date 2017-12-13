@@ -1,11 +1,11 @@
 package pimpify.gone
 
 import com.nhaarman.mockito_kotlin.then
-import org.mockito.Mock
-import org.mockito.junit.MockitoJUnit
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnit
 import pimpify.gone.data.Interactors.remote.FirebaseInteractor
 import pimpify.gone.ui.ComparePoints.ComparePointsPresenter
 import pimpify.gone.ui.ComparePoints.ComparePointsView

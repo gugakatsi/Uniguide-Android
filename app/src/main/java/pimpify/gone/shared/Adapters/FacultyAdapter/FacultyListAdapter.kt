@@ -1,7 +1,6 @@
 package pimpify.gone.shared.Adapters.FacultyAdapter
 
-import android.app.Activity
-import android.support.design.widget.FloatingActionButton
+import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.CardView
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
@@ -20,7 +19,7 @@ import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 /**
  * Created by el on 5/9/17.
  */
-class FacultyListAdapter(private val activity: Activity,
+class FacultyListAdapter(private val activity: AppCompatActivity,
                          private val isTwoPane: Boolean,
                          private val presenter: FacultyAdapterPresenter,
                          private val isButtonEnabled: Boolean = true)
@@ -72,8 +71,10 @@ class FacultyListAdapter(private val activity: Activity,
                 = viewUtils.setImageWithGlide(activity, universityLogo, itemView.image_university_logo)
 
         override fun addFacultyFragment(facultyId: String) {
-            activity.fragmentManager.beginTransaction()
-                                    .replace(R.id.item_detail_container, FacultyDetailFragment.newInstance(facultyId,false, isButtonEnabled))
+            activity.supportFragmentManager.beginTransaction()
+                                    .replace(R.id.item_detail_container,
+                                            FacultyDetailFragment.newInstance(facultyId,false,
+                                                    isButtonEnabled))
                                     .commit()
         }
 

@@ -1,6 +1,5 @@
 package pimpify.gone
 
-import com.nhaarman.mockito_kotlin.any
 import com.nhaarman.mockito_kotlin.then
 import org.junit.Before
 import org.junit.Rule

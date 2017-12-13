@@ -1,11 +1,11 @@
 package pimpify.gone
 
 import com.nhaarman.mockito_kotlin.then
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.mockito.Mock
-import org.junit.Assert.assertEquals
 import org.mockito.junit.MockitoJUnit
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractor
 import pimpify.gone.data.Models.Faculty.Faculty

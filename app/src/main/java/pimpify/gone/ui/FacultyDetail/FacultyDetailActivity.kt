@@ -1,6 +1,5 @@
 package pimpify.gone.ui.FacultyDetail
 
-import android.app.Fragment
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
