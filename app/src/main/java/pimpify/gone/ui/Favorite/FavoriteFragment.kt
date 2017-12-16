@@ -95,7 +95,6 @@ class FavoriteFragment : Fragment(),FavoriteView {
     override fun setNotFoundFragment() {
         activity.supportFragmentManager.beginTransaction()
                         .replace(R.id.container, PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_NOT_FOUND))
-                        .addToBackStack(null)
                         .commit()
     }
 
