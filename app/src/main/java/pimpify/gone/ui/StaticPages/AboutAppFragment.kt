@@ -39,9 +39,9 @@ class AboutAppFragment : Fragment() {
                     .addGroup(getString(R.string.contact_us))
                     .addEmail("support@uniguide.ge","ელ-ფოსტა")
                     .addWebsite("https://www.uniguide.ge/", getString(R.string.about_website))
-                    .addFacebook("the.uniguide", getString(R.string.about_facebook))
+                    .addFacebook("Uniguide.ge", getString(R.string.about_facebook))
                     .addTwitter("UniguideApp", getString(R.string.about_twitter))
-                    .addPlayStore("com.ideashower.readitlater.pro", getString(R.string.about_play_store))
+                    .addPlayStore("pimpify.gone", getString(R.string.about_play_store))
                     .addInstagram("uniguideApp", getString(R.string.about_instagram))
                     .create()
     }

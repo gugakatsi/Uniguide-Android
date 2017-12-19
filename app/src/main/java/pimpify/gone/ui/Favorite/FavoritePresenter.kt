@@ -21,7 +21,7 @@ class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePrese
     /* TODO should be boolean */
     fun getFavoriteFaculties() {
         val favoriteFaculties = databaseInteractor.findFavoriteFaculties()
-                                                  .filter { it.Akreditebuli } as ArrayList<Faculty>
+                                                  .filter { true } as ArrayList<Faculty>
         if (favoriteFaculties.isEmpty()) {
           view?.setNotFoundFragment()
         }

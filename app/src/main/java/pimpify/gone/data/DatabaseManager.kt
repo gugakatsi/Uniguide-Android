@@ -18,6 +18,7 @@ class DatabaseManager(private val context: Context) {
 
     init {
         Realm.setDefaultConfiguration(RealmConfiguration.Builder()
+                .deleteRealmIfMigrationNeeded() // TODO
                 .build())
 
         if (!isFacultyDbPopulated()) populateFacultyDb()

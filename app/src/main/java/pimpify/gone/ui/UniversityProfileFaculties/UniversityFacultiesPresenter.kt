@@ -21,6 +21,6 @@ class UniversityFacultiesPresenter(private val facultiesDbInteractor: FacultyDbI
 
     fun getUniversityFaculties(university: String) {
         view?.setupRecyclerView(facultiesDbInteractor.findFacultiesByUni(university)
-                .filter { it.Akreditebuli } as ArrayList<Faculty>)
+                .filter { true } as ArrayList<Faculty>)
     }
 }
