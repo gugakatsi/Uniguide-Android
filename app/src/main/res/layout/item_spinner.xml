@@ -4,8 +4,8 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:textSize="@dimen/font_medium"
+    android:textSize="14sp"
     android:textColor="#fff"
-    android:gravity="left"
-    android:paddingLeft="60dip"
+    android:gravity="right"
+    android:paddingRight="5dp"
     android:paddingTop="2dip"/>
