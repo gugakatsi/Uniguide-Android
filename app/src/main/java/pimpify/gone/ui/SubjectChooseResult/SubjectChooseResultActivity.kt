@@ -108,6 +108,10 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
             presenter.onFilterButtonClicked()
         }
 
+        button_activate_filter.setOnClickListener {
+            presenter.filterData()
+        }
+
         button_clear_filter.setOnClickListener {
             presenter.onClearButtonClicked()
         }
@@ -134,7 +138,6 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
                 when(newState) {
                     BottomSheetBehavior.STATE_COLLAPSED -> {
                         presenter.onBottomSheetDismissed()
-                        presenter.filterData()
                     }
                 }
             }

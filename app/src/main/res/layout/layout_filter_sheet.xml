@@ -4,7 +4,7 @@
     android:id="@+id/bottom_sheet"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#00B7F2"
+    android:background="#F7F7F7"
     android:orientation="vertical"
     android:clickable="true"
     android:focusable="true"
@@ -14,12 +14,12 @@
 
     <TextView
         android:layout_width="match_parent"
-        android:layout_height="25dp"
-        android:layout_marginTop="10dp"
+        android:layout_height="45dp"
+        android:background="#dddbdb"
         android:gravity="center"
         android:paddingTop="7dip"
         android:text="ფილტრი"
-        android:textColor="@android:color/white" />
+        android:textColor="#212121" />
 
     <!-- -->
     <LinearLayout
@@ -38,7 +38,7 @@
             android:layout_width="wrap_content"
             android:layout_marginTop="10dp"
             android:layout_weight="1"
-            app:backgroundTint="#fff" />
+            app:backgroundTint="#757575" />
     </LinearLayout>
 
     <!-- -->
@@ -53,7 +53,7 @@
             android:id="@+id/spinner_location"
             android:layout_width="wrap_content"
             android:layout_weight="1"
-            app:backgroundTint="#fff" />
+            app:backgroundTint="#757575" />
     </LinearLayout>
 
     <android.support.design.widget.TextInputLayout
@@ -101,16 +101,42 @@
 
     </android.support.design.widget.TextInputLayout>
 
-    <Button
-        android:id="@+id/button_clear_filter"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginRight="15dp"
-        android:layout_marginLeft="10dp"
-        android:layout_marginBottom="15dp"
+        android:layout_height="70dp"
         android:layout_marginTop="5dp"
-        android:background="@drawable/btn_faculties_white_border"
-        android:text="ფილტრის გაუქმება"
-        android:textColor="#fff"/>
+        android:orientation="horizontal">
+
+        <android.support.v7.widget.AppCompatButton
+            android:id="@+id/button_clear_filter"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_marginBottom="15dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="15dp"
+            android:layout_marginTop="5dp"
+            android:drawableRight="@drawable/ic_delete_cross"
+            android:drawablePadding="5dip"
+            android:gravity="center"
+            android:paddingTop="10dip"
+            android:textColor="#fff"
+            android:text="გაუქმება"
+            app:backgroundTint="@color/primary" />
+
+        <android.support.v7.widget.AppCompatButton
+            android:id="@+id/button_activate_filter"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="15dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="15dp"
+            android:layout_marginTop="5dp"
+            android:drawableRight="@drawable/ic_filter_list"
+            android:gravity="center"
+            android:textColor="#fff"
+            android:text="გაფილტვრა"
+            app:backgroundTint="@color/primary" />
+
+    </LinearLayout>
 
 </LinearLayout>
