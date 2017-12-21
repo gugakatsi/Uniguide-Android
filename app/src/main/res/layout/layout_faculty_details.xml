@@ -20,11 +20,31 @@
                 android:layout_marginLeft="19dp"
                 android:layout_marginRight="5dp"
                 android:background="@drawable/btn_university_profile"
-                android:textColor="#fff"
-                android:text="უნივერსიტეტის პროფილი"
                 android:drawableRight="@drawable/ic_keyboard_arrow_right_white_24dp"
                 android:drawablePadding="60dip"
+                android:gravity="start|center"
                 android:paddingRight="5dip"
+                android:paddingLeft="15dip"
+                android:textColor="#fff"
+                android:text="უნივერსიტეტის პროფილი"
+                fontPath="fonts/caps-head.ttf" />
+
+
+            <Button
+                android:id="@+id/button_compareScores"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginLeft="19dp"
+                android:layout_marginRight="5dp"
+                android:background="@drawable/btn_university_profile"
+                android:drawableRight="@drawable/ic_keyboard_arrow_right_white_24dp"
+                android:drawablePadding="60dip"
+                android:gravity="start|center"
+                android:paddingRight="5dip"
+                android:paddingLeft="15dip"
+                android:text="@string/label_compare_points"
+                android:textColor="#fff"
                 fontPath="fonts/caps-head.ttf" />
 
             <!-- Overall Info -->
@@ -141,15 +161,6 @@
                 android:layout_marginLeft="15dp"
                 android:layout_marginBottom="10dp"
                 app:layoutManager="GridLayoutManager" />
-
-            <Button
-                android:id="@+id/button_compareScores"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_margin="25dp"
-                android:text="@string/label_compare_points"
-                android:background="@drawable/btn_compare_scores"
-                />
 
         </LinearLayout>
     </android.support.v4.widget.NestedScrollView>
