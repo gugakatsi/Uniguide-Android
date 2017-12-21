@@ -25,15 +25,23 @@
                     android:layout_marginTop="30dp"
                     android:layout_marginLeft="19dp"
                     android:layout_marginRight="5dp"
-                    android:background="@drawable/btn_university_profile"
+                    android:background="@android:color/transparent"
                     android:drawableRight="@drawable/ic_keyboard_arrow_right_white_24dp"
                     android:drawablePadding="60dip"
                     android:gravity="start|center"
                     android:paddingRight="5dip"
                     android:paddingLeft="15dip"
-                    android:textColor="#fff"
+                    android:textColor="#212121"
                     android:text="უნივერსიტეტის პროფილი"
                     fontPath="fonts/caps-head.ttf" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginLeft="16dp"
+                    android:layout_marginRight="16dp"
+                    android:background="#757575"
+                    android:padding="5dip"/>
 
 
                 <Button
@@ -44,14 +52,14 @@
                     android:layout_marginLeft="19dp"
                     android:layout_marginRight="5dp"
                     android:layout_marginBottom="20dp"
-                    android:background="@drawable/btn_university_profile"
+                    android:background="@android:color/transparent"
                     android:drawableRight="@drawable/ic_keyboard_arrow_right_white_24dp"
                     android:drawablePadding="60dip"
                     android:gravity="start|center"
                     android:paddingRight="5dip"
                     android:paddingLeft="15dip"
                     android:text="@string/label_compare_points"
-                    android:textColor="#fff"
+                    android:textColor="#212121"
                     fontPath="fonts/caps-head.ttf" />
 
             </LinearLayout>
