@@ -11,8 +11,8 @@
         android:id="@+id/recyclerview_favorite_faculties"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginLeft="16dp"
-        android:layout_marginRight="16dp"
+        android:layout_marginLeft="5dp"
+        android:layout_marginRight="5dp"
         android:choiceMode="none" />
 
     <!-- TODO extract this to style -->

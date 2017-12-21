@@ -15,14 +15,16 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="25dp"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="10dp"
         android:gravity="center"
+        android:paddingTop="7dip"
         android:text="ფილტრი"
         android:textColor="@android:color/white" />
 
     <!-- -->
     <LinearLayout
-        style="@style/filter_linear_layout">
+        style="@style/filter_linear_layout"
+        android:layout_marginTop="0dp">
 
         <TextView
             style="@style/filter_textview"
@@ -30,12 +32,13 @@
             android:layout_marginTop="10dp"
             android:text="სწავლების ენა"/>
 
-        <Spinner
+        <android.support.v7.widget.AppCompatSpinner
             style="@style/filter_textview"
             android:id="@+id/spinner_teaching_lang"
             android:layout_width="wrap_content"
             android:layout_marginTop="10dp"
-            android:layout_weight="1"/>
+            android:layout_weight="1"
+            app:backgroundTint="#fff" />
     </LinearLayout>
 
     <!-- -->
@@ -45,11 +48,12 @@
             android:layout_width="wrap_content"
             android:text="ადგილმდებარეობა"/>
 
-        <Spinner
+        <android.support.v7.widget.AppCompatSpinner
             style="@style/filter_textview"
             android:id="@+id/spinner_location"
             android:layout_width="wrap_content"
-            android:layout_weight="1"/>
+            android:layout_weight="1"
+            app:backgroundTint="#fff" />
     </LinearLayout>
 
     <android.support.design.widget.TextInputLayout
@@ -103,7 +107,7 @@
         android:layout_height="wrap_content"
         android:layout_marginRight="15dp"
         android:layout_marginLeft="10dp"
-        android:layout_marginBottom="10dp"
+        android:layout_marginBottom="15dp"
         android:layout_marginTop="5dp"
         android:background="@drawable/btn_faculties_white_border"
         android:text="ფილტრის გაუქმება"
