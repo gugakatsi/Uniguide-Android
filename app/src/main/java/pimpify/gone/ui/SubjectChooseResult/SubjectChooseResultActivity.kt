@@ -5,8 +5,10 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
 import android.support.design.widget.BottomSheetBehavior
+import android.support.design.widget.CoordinatorLayout
 import android.support.v7.widget.RecyclerView
 import android.view.View
+import android.view.animation.LinearInterpolator
 import android.widget.ArrayAdapter
 import kotlinx.android.synthetic.main.activity_subject_choose_result.*
 import kotlinx.android.synthetic.main.item_list.*
@@ -20,6 +22,11 @@ import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.Adapters.SpinnerAdapter
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Base.BaseActivity
+import android.widget.RelativeLayout
+import android.support.v4.view.ViewCompat.animate
+import android.R.attr.translationY
+import android.animation.Animator
+import android.view.animation.Animation
 
 
 class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
@@ -108,7 +115,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
         /* change fab visibility on scroll */
         recyclerview_faculties.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView?, dx: Int, dy: Int) {
-                presenter.onRecycleViewScroll(dx, dy)
+                presenter.onRecycleViewScroll(dx, dy, isFilterButtonVisible(), isBottomSheetVisible())
             }
 
             override fun onScrollStateChanged(recyclerView: RecyclerView?, newState: Int) {
@@ -167,11 +174,36 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     }
 
     override fun showFilterButton() {
-        button_filter.visibility = View.VISIBLE
+        button_filter.animate()
+                .translationY(0F)
+                .setInterpolator(LinearInterpolator())
+                .setListener(object : Animator.AnimatorListener {
+                    override fun onAnimationStart(animation: Animator?) {
+                        button_filter.visibility = View.VISIBLE
+                    }
+                    override fun onAnimationRepeat(animation: Animator?) {}
+                    override fun onAnimationCancel(animation: Animator?) {}
+                    override fun onAnimationEnd(animation: Animator?) {}
+                })
+                .start()
     }
 
     override fun dismissFilterButton() {
-        button_filter.visibility = View.GONE
+        val layoutParams = button_filter.layoutParams as CoordinatorLayout.LayoutParams
+        val bottomMargin = layoutParams.bottomMargin
+
+        button_filter.animate()
+                .translationY((button_filter.height + bottomMargin).toFloat())
+                .setInterpolator(LinearInterpolator())
+                .setListener(object : Animator.AnimatorListener {
+                    override fun onAnimationStart(animation: Animator?) {}
+                    override fun onAnimationRepeat(animation: Animator?) {}
+                    override fun onAnimationCancel(animation: Animator?) {}
+                    override fun onAnimationEnd(animation: Animator?) {
+                        button_filter.visibility = View.GONE
+                    }
+                })
+                .start()
     }
 
     override fun isFilterButtonVisible() = button_filter.visibility == View.VISIBLE

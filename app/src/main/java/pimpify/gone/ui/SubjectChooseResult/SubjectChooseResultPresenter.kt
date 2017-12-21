@@ -34,10 +34,10 @@ class SubjectChooseResultPresenter(private val databaseInteractor: FacultyDbInte
         view?.showFilterButton()
     }
 
-    fun onRecycleViewScroll(dx: Int, dy: Int) {
-        if (dy > 0) {
+    fun onRecycleViewScroll(dx: Int, dy: Int, isFilterButtonVisible: Boolean, isBottomSheetVisible: Boolean) {
+        if (dy > 0 && isFilterButtonVisible) {
             view?.dismissFilterButton()
-        } else if (dy < 0 && view?.isBottomSheetVisible()!! == false) {
+        } else if (dy < 0 && isBottomSheetVisible == false && isFilterButtonVisible == false) {
             view?.showFilterButton()
         }
     }
