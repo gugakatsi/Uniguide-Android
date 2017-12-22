@@ -1,42 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
+<android.support.v7.widget.CardView
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="15dp"
-    android:padding="10dip"
-    android:background="#fff">
-
-    <TextView
-        android:id="@+id/textview_fakulteti"
-        android:visibility="gone"
+    android:layout_gravity="center"
+    android:layout_marginTop="5dp"
+    android:layout_margin="5dp"
+    android:padding="2dp"
+    app:cardCornerRadius="5dp"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout
+        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:padding="10dip"
+        android:background="#fff">
 
-    <TextView
-        android:id="@+id/textview_georgian_native"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/textview_fakulteti"
+            android:visibility="gone"
+            style="@style/ScoreText" />
 
-    <TextView
-        android:id="@+id/textview_unarebi"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/textview_georgian_native"
+            style="@style/ScoreText" />
 
-    <TextView
-        android:id="@+id/textview_foreign"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/textview_unarebi"
+            style="@style/ScoreText" />
 
-    <TextView
-        android:id="@+id/textview_chosen_subject"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/textview_foreign"
+            style="@style/ScoreText" />
 
-    <TextView
-        android:id="@+id/textview_concurrency_score"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/textview_chosen_subject"
+            style="@style/ScoreText" />
 
+        <TextView
+            android:id="@+id/textview_concurrency_score"
+            style="@style/ScoreText" />
 
-</LinearLayout>
+    </LinearLayout>
+</android.support.v7.widget.CardView>
