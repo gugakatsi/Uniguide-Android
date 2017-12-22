@@ -42,8 +42,8 @@ class SubjectChooseResultPresenter(private val databaseInteractor: FacultyDbInte
         }
     }
 
-    fun onScrollStateChanged(isFilterButtonVisible: Boolean) {
-        if (isFilterButtonVisible == false) {
+    fun onScrollStateChanged(isFilterButtonVisible: Boolean, isBottomSheetVisible: Boolean) {
+        if (isFilterButtonVisible == false && isBottomSheetVisible == false) {
             view?.showFilterButton()
         }
     }

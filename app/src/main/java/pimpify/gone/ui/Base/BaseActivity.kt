@@ -21,7 +21,6 @@ abstract class BaseActivity(val container: Int? = null) : AppCompatActivity() {
         super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase))
     }
 
-
     fun setFragment(fragment: Fragment, addBackStackNull: Boolean = false) {
         val fragmentTransaction = supportFragmentManager.beginTransaction()
         fragmentTransaction.replace(container!!, fragment)
@@ -29,7 +28,6 @@ abstract class BaseActivity(val container: Int? = null) : AppCompatActivity() {
         if (addBackStackNull) fragmentTransaction.addToBackStack(null)
         fragmentTransaction.commit()
     }
-
 
     fun setFragment(fragment: android.app.Fragment) =
             fragmentManager.beginTransaction()
@@ -44,12 +42,11 @@ abstract class BaseActivity(val container: Int? = null) : AppCompatActivity() {
         titleTextView.setTextColor(Color.WHITE)
         titleTextView.textSize = 17F
         titleTextView.text = if(id != null) Mapper.titleMapper[id]!! else this.title
-        titleTextView.typeface = fontFactory.dejavuBold(baseContext)
+        titleTextView.typeface = fontFactory.asGramatika(baseContext)
 
         this.customView = null
         this.customView = titleTextView
         this.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
     }
-
 
 }

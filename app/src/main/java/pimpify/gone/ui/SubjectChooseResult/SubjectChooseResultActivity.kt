@@ -110,6 +110,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
         button_activate_filter.setOnClickListener {
             presenter.filterData()
+            dismissBottomSheet() // TODO
         }
 
         button_clear_filter.setOnClickListener {
@@ -126,7 +127,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
                 super.onScrollStateChanged(recyclerView, newState)
 
                 if (newState == RecyclerView.SCROLL_STATE_IDLE) {
-                    presenter.onScrollStateChanged(isFilterButtonVisible())
+                    presenter.onScrollStateChanged(isFilterButtonVisible(), isBottomSheetVisible())
                 }
             }
         })
@@ -212,7 +213,11 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     override fun isFilterButtonVisible() = button_filter.visibility == View.VISIBLE
 
     override fun isBottomSheetVisible()
-            = BottomSheetBehavior.from(bottom_sheet).state != BottomSheetBehavior.STATE_HIDDEN
+            = BottomSheetBehavior.from(bottom_sheet).state == BottomSheetBehavior.STATE_EXPANDED
+
+    override fun dismissBottomSheet() {
+        BottomSheetBehavior.from(bottom_sheet).state = BottomSheetBehavior.STATE_COLLAPSED
+    }
 
     /*
         TODO probably move filter as a indepedent module ,

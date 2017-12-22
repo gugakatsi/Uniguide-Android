@@ -101,7 +101,7 @@
                         android:layout_marginTop="5dp"
                         android:layout_gravity="center_horizontal"
                         android:background="@android:color/transparent"
-                        android:drawableRight="@drawable/ic_keyboard_arrow_right_white_24dp"
+                        android:drawableRight="@drawable/ic_keyboard_arrow_right_really_white_24dp"
                         android:padding="5dip"
                         android:textColor="#fff"
                         android:text="ფაკულტეტები"/>
