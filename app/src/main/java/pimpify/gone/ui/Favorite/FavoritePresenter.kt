@@ -36,9 +36,7 @@ class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePrese
         }
 
         if (hasPermission == false) {
-            if (view?.shouldShowExplanation()!! == false) {
-                view?.requestUriPermission()
-            }
+            view?.requestUriPermission()
             return false
         }
 

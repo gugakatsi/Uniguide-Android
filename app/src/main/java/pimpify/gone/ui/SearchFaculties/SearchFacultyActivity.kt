@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.provider.SearchRecentSuggestions
 import android.support.v7.widget.SearchView
 import android.view.Menu
+import android.view.MenuItem
 import pimpify.gone.R
 import pimpify.gone.data.ContentProviders.RecentSearchProvider
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
@@ -88,7 +89,7 @@ class SearchFacultyActivity : BaseActivity(R.id.container),SearchFacultyView {
     }
 
     override fun setNotFoundFragment() {
-        setFragment(PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_EMPTY), true)
+        //setFragment(PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_EMPTY), true)
     }
 
     /* TODO DRY THIS TOO */
