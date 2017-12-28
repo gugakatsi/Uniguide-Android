@@ -3,6 +3,7 @@ package pimpify.gone.shared.Adapters.FacultyAdapter
 import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.CardView
 import android.support.v7.widget.RecyclerView
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -82,6 +83,8 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
                 = activity.startActivity(FacultyDetailActivity.getStartIntent(activity, facultyId, isButtonEnabled))
 
         override fun notifyDataUpdate() = notifyDataSetChanged()
+
+        override fun isFavoriteActivity(): Boolean = activity.localClassName == "ui.Main.MainActivity" // MAN OF SIN CONTINUES
 
         init {
             itemView.text_university.typeface = fontFactory.dejavuBold(activity)

@@ -19,6 +19,8 @@ interface FacultyAdapterHolderView {
 
     fun launchFacultyDetailActivity(facultyId: String)
 
+    fun isFavoriteActivity(): Boolean
+
     fun notifyDataUpdate()
 
 }

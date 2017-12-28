@@ -23,10 +23,10 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
         view.setUniversityLogo(Mapper.getLogo(currentFaculty.id()))
 
         /* Because of favorite sharing feature , we can't use glide in top 10 favorites :) */
-        if (position > 10) {
-            view.setUniversityImage(Mapper.getBackgroundImage(currentFaculty.id()))
-        } else {
+        if (position <= 10 && view.isFavoriteActivity()) {
             view.setUniversityImageWithoutGlide(Mapper.getBackgroundImage(currentFaculty.id()))
+        } else {
+            view.setUniversityImage(Mapper.getBackgroundImage(currentFaculty.id()))
         }
     }
 

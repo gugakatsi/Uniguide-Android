@@ -17,21 +17,15 @@ abstract class BaseFragment : Fragment() {
     fun getColorPalette(id: String): HashMap<String, Palette.Swatch> {
         val palette = Palette.from(BitmapFactory.decodeResource(resources, Mapper.getLogo(id))).generate()
         val vibrantSwatch = getVibrantSwatch(palette)
-        return hashMapOf("vibrant" to vibrantSwatch, "lightVibrant" to getLightVibrantSwatch(palette,vibrantSwatch))
+        return hashMapOf("vibrant" to vibrantSwatch, "lightVibrant" to getLightVibrantSwatch(palette, vibrantSwatch))
     }
 
-    fun getColorPalette(id: String, function: (palette: Palette) -> Unit) {
-        Palette.from(BitmapFactory.decodeResource(resources, Mapper.getLogo(id))).generate({ p ->
-            function(p)
-        })
-    }
-
-    fun getVibrantSwatch(palette: Palette): Palette.Swatch = when(palette.vibrantSwatch) {
+    private fun getVibrantSwatch(palette: Palette): Palette.Swatch = when(palette.vibrantSwatch) {
         null -> palette.dominantSwatch!!
         else -> palette.vibrantSwatch!!
     }
 
-    fun getLightVibrantSwatch(palette: Palette, replaceMentPalette: Palette.Swatch = getVibrantSwatch(palette)): Palette.Swatch
+    private fun getLightVibrantSwatch(palette: Palette, replaceMentPalette: Palette.Swatch = getVibrantSwatch(palette)): Palette.Swatch
             = when(palette.lightVibrantSwatch) {
                 null -> replaceMentPalette
                 else -> palette.lightVibrantSwatch!!

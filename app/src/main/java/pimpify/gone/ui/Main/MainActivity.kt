@@ -38,13 +38,16 @@ class MainActivity : BaseActivity(R.id.content_layout), NavigationView.OnNavigat
         preferenceManager(this, PREF_FIRSTLY_LAUNCHED)
     }
 
+    override fun onStart() {
+        super.onStart()
+        // checks if tutorial was played or not , smart af
+        checkTutorial()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         setSupportActionBar(toolbar)
-
-        /* Check if app is firstly launched , show tutorial if it is*/
-        checkTutorial()
 
         /* setting default fragment argument */
         setActiveFragment(getLastFragmentId())

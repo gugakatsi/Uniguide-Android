@@ -139,15 +139,13 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
     }
 
     private fun setupColorPalette() {
-        getColorPalette(universityId, { palette ->
-            button_faculties.setBorderColor(getLightVibrantSwatch(palette).rgb)
-            view_padding.setBackgroundColor(getVibrantSwatch(palette).rgb)
-            view_padding_border.setBackgroundColor(getLightVibrantSwatch(palette).rgb)
+        button_faculties.setBorderColor(extractedPalette["lightVibrant"]!!.rgb)
+        view_padding.setBackgroundColor(extractedPalette["vibrant"]!!.rgb)
+        view_padding_border.setBackgroundColor(extractedPalette["lightVibrant"]!!.rgb)
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                activity.window.statusBarColor = getLightVibrantSwatch(palette).rgb
-            }
-        })
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            activity.window.statusBarColor = extractedPalette["lightVibrant"]!!.rgb
+        }
     }
 
     private fun setupTypefaces() {

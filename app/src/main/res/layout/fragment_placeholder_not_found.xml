@@ -7,8 +7,8 @@
 
     <ImageView
         android:id="@+id/image_placeholder_icon"
-        android:layout_width="130dp"
-        android:layout_height="130dp"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
         android:layout_above="@+id/text_message"
         android:layout_centerHorizontal="true"
         android:src="@drawable/placeholder_not_found_doge" />
@@ -19,6 +19,7 @@
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
         android:layout_centerVertical="true"
-        android:text="ფავორიტებში არაფერი ჩაგიმატებია" />
+        android:textStyle="bold"
+        android:text="ფავორიტებში არაფერი ჩაგიმატებია :(" />
 
 </RelativeLayout>
