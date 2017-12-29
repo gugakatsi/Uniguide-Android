@@ -40,14 +40,6 @@ dependencies {
 
     // kotlin
     compile "org.jetbrains.kotlin:kotlin-stdlib-jre7:$kotlin_version"
-
-    //glide for image decoding and loading
-    kapt 'com.github.bumptech.glide:compiler:4.3.1'
-
-    // memory leak
-    testCompile 'com.squareup.leakcanary:leakcanary-android-no-op:1.5'
-    debugCompile 'com.squareup.leakcanary:leakcanary-android:1.5'
-    releaseCompile 'com.squareup.leakcanary:leakcanary-android-no-op:1.5'
 }
 
 apply from: "dependencies.gradle"

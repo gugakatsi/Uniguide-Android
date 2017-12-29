@@ -25,6 +25,13 @@ def firebase = {
 def bitmap =  {
     //glide for image decoding and loading
     dependencies.implementation 'com.github.bumptech.glide:glide:4.3.1'
+    dependencies.kapt 'com.github.bumptech.glide:compiler:4.3.1'
+}
+
+def memoryLeak = {
+    dependencies.testCompile 'com.squareup.leakcanary:leakcanary-android-no-op:1.5'
+    dependencies.debugCompile 'com.squareup.leakcanary:leakcanary-android:1.5'
+    dependencies.releaseCompile 'com.squareup.leakcanary:leakcanary-android-no-op:1.5'
 }
 
 def di = {
