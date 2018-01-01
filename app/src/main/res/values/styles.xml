@@ -18,12 +18,23 @@
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 
     <!-- subject_chooser -->
-    <style name="subject_spinner">
+    <style name="subject_spinner" parent="@style/Widget.AppCompat.Spinner.Underlined">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">55dp</item>
         <item name="android:layout_marginLeft">16dp</item>
         <item name="android:layout_marginRight">16dp</item>
         <item name="android:layout_marginTop">10dp</item>
+        <item name="android:theme">@style/ThemeSpinner</item>
+    </style>
+
+    <style name="subject_button">
+        <item name="android:layout_width">240dp</item>
+        <item name="android:layout_height">45dp</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:textColor">#fff</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="fontPath">fonts/AsGramatika.ttf</item>
     </style>
 
     <style name="spinner_disabled">

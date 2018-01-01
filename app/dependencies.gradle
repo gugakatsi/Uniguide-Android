@@ -46,6 +46,7 @@ def testing = {
 
 dependencies {
     ui()
+    memoryLeak()
     firebase()
     bitmap()
     di()
