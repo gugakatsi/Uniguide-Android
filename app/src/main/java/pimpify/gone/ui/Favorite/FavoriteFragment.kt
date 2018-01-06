@@ -13,6 +13,7 @@ import android.support.v7.app.AppCompatActivity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import com.bumptech.glide.Glide
 import kotlinx.android.synthetic.main.fragment_favorite.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
@@ -88,7 +89,8 @@ class FavoriteFragment : Fragment(),FavoriteView {
     }
 
     override fun setupRecyclerView(favoriteFaculties: ArrayList<Faculty>) {
-        val adapter = FacultyListAdapter(activity as AppCompatActivity, false, FacultyAdapterPresenter(favoriteFaculties))
+        val adapter = FacultyListAdapter(activity as AppCompatActivity, false,
+                FacultyAdapterPresenter(favoriteFaculties, true), Glide.with(this))
         viewUtils.setupRecyclerView(activity, adapter, recyclerview_favorite_faculties)
     }
 

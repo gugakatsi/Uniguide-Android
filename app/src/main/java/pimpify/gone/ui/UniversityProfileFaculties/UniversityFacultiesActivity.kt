@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.support.v7.widget.LinearLayoutManager
 import android.view.MenuItem
+import com.bumptech.glide.Glide
 import kotlinx.android.synthetic.main.activity_university_faculties.*
 import pimpify.gone.R
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
@@ -54,7 +55,8 @@ class UniversityFacultiesActivity : BaseActivity(), UniversityFacultiesView {
     override fun setupRecyclerView(faculties: ArrayList<Faculty>) {
         recyclerview_faculties.apply {
             adapter = FacultyListAdapter(this@UniversityFacultiesActivity, false,
-                     FacultyAdapterPresenter(faculties), false)
+                     FacultyAdapterPresenter(faculties), Glide.with(this),
+                    false)
             layoutManager = LinearLayoutManager(context)
         }
     }

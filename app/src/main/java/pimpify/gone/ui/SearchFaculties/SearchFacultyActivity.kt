@@ -9,14 +9,12 @@ import android.os.Bundle
 import android.provider.SearchRecentSuggestions
 import android.support.v7.widget.SearchView
 import android.view.Menu
-import android.view.MenuItem
 import pimpify.gone.R
 import pimpify.gone.data.ContentProviders.RecentSearchProvider
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.shared.utils.dialogFactory
 import pimpify.gone.ui.Base.BaseActivity
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
-import pimpify.gone.ui.PlaceHolder.PlaceHolderFragment
 
 
 /**

@@ -4,9 +4,6 @@ import android.graphics.BitmapFactory
 import android.support.v4.app.Fragment
 import android.support.v7.graphics.Palette
 import pimpify.gone.shared.mappers.Mapper
-import android.support.v7.graphics.Palette.PaletteAsyncListener
-import android.R.attr.bitmap
-
 
 
 /**

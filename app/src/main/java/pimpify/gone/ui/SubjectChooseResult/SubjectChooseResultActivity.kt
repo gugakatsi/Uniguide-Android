@@ -1,5 +1,6 @@
 package pimpify.gone.ui.SubjectChooseResult
 
+import android.animation.Animator
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -10,6 +11,7 @@ import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.view.animation.LinearInterpolator
 import android.widget.ArrayAdapter
+import com.bumptech.glide.Glide
 import kotlinx.android.synthetic.main.activity_subject_choose_result.*
 import kotlinx.android.synthetic.main.item_list.*
 import kotlinx.android.synthetic.main.layout_filter_sheet.*
@@ -22,11 +24,6 @@ import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.Adapters.SpinnerAdapter
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Base.BaseActivity
-import android.widget.RelativeLayout
-import android.support.v4.view.ViewCompat.animate
-import android.R.attr.translationY
-import android.animation.Animator
-import android.view.animation.Animation
 
 
 class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
@@ -273,7 +270,8 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
                 presenter.getFaculties(subject, additionalSubject, foreignSubject).filter { true } as ArrayList<Faculty>
 
 
-        facultyListAdapter = FacultyListAdapter(this, checkTabletOrPhone(), FacultyAdapterPresenter(facultiesData!!))
+        facultyListAdapter = FacultyListAdapter(this, checkTabletOrPhone(),
+                FacultyAdapterPresenter(facultiesData!!), Glide.with(this))
         viewUtils.setupRecyclerView(this, facultyListAdapter, recyclerview_faculties)
     }
 

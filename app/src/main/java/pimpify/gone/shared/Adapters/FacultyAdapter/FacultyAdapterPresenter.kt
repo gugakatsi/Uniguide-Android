@@ -7,7 +7,7 @@ import pimpify.gone.shared.mappers.Mapper
 /**
  * Created by zoolander on 10/10/17.
  */
-class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
+class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>, private val isFavoriteFragment: Boolean = false) {
 
     private lateinit var view: FacultyAdapterHolderView
     private lateinit var currentFaculty: Faculty
@@ -23,7 +23,7 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>) {
         view.setUniversityLogo(Mapper.getLogo(currentFaculty.id()))
 
         /* Because of favorite sharing feature , we can't use glide in top 10 favorites :) */
-        if (position <= 10 && view.isFavoriteActivity()) {
+        if (position <= 10 && isFavoriteFragment) {
             view.setUniversityImageWithoutGlide(Mapper.getBackgroundImage(currentFaculty.id()))
         } else {
             view.setUniversityImage(Mapper.getBackgroundImage(currentFaculty.id()))

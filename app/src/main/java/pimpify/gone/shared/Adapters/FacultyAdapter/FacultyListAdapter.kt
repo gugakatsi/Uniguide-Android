@@ -3,16 +3,15 @@ package pimpify.gone.shared.Adapters.FacultyAdapter
 import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.CardView
 import android.support.v7.widget.RecyclerView
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import com.bumptech.glide.RequestManager
 import kotlinx.android.synthetic.main.item_faculty.view.*
 import pimpify.gone.R
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.utils.fontFactory
-import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.FacultyDetail.FacultyDetailActivity
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 
@@ -23,6 +22,7 @@ import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 class FacultyListAdapter(private val activity: AppCompatActivity,
                          private val isTwoPane: Boolean,
                          private val presenter: FacultyAdapterPresenter,
+                         private val requestManager: RequestManager,
                          private val isButtonEnabled: Boolean = true)
     : RecyclerView.Adapter<FacultyListAdapter.ViewHolder>() ,FacultyAdapterView {
 
@@ -62,14 +62,20 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
             itemView.text_university.text = universityName
         }
 
-        override fun setUniversityImage(universityImage: Int)
-                = viewUtils.setImageWithGlide(activity, universityImage, itemView.image_university)
+        override fun setUniversityImage(universityImage: Int) {
+            requestManager
+                    .load(universityImage)
+                    .into(itemView.image_university)
+        }
 
         override fun setUniversityImageWithoutGlide(universityImage: Int)
                 = itemView.image_university.setImageResource(universityImage)
 
-        override fun setUniversityLogo(universityLogo: Int)
-                = viewUtils.setImageWithGlide(activity, universityLogo, itemView.image_university_logo)
+        override fun setUniversityLogo(universityLogo: Int) {
+            requestManager
+                    .load(universityLogo)
+                    .into(itemView.image_university_logo)
+        }
 
         override fun addFacultyFragment(facultyId: String) {
             activity.supportFragmentManager.beginTransaction()
@@ -83,8 +89,6 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
                 = activity.startActivity(FacultyDetailActivity.getStartIntent(activity, facultyId, isButtonEnabled))
 
         override fun notifyDataUpdate() = notifyDataSetChanged()
-
-        override fun isFavoriteActivity(): Boolean = activity.localClassName == "ui.Main.MainActivity" // MAN OF SIN CONTINUES
 
         init {
             itemView.text_university.typeface = fontFactory.dejavuBold(activity)
