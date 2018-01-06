@@ -24,6 +24,10 @@ import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.Adapters.SpinnerAdapter
 import pimpify.gone.shared.utils.viewUtils
 import pimpify.gone.ui.Base.BaseActivity
+import android.view.animation.AnimationUtils
+import android.view.animation.LayoutAnimationController
+
+
 
 
 class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
@@ -216,6 +220,13 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
         BottomSheetBehavior.from(bottom_sheet).state = BottomSheetBehavior.STATE_COLLAPSED
     }
 
+    override fun animateRecyclerview() {
+        val controller = AnimationUtils.loadLayoutAnimation(recyclerview_faculties.context,
+                R.anim.layout_animation_fall_down)
+        recyclerview_faculties.layoutAnimation = controller
+        recyclerview_faculties.scheduleLayoutAnimation()
+    }
+
     /*
         TODO probably move filter as a indepedent module ,
         Filter module methods etc
@@ -271,7 +282,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
 
         facultyListAdapter = FacultyListAdapter(this, checkTabletOrPhone(),
-                FacultyAdapterPresenter(facultiesData!!), Glide.with(this))
+                                                    FacultyAdapterPresenter(facultiesData!!), Glide.with(this))
         viewUtils.setupRecyclerView(this, facultyListAdapter, recyclerview_faculties)
     }
 

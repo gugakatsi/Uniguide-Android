@@ -92,7 +92,8 @@
                         android:gravity="center"
                         android:textStyle="bold"
                         android:textColor="#fff"
-                        android:text="რაცა უნივერსიტეტი ლელე"/>
+                        android:text="რაცა უნივერსიტეტი ლელე"
+                        android:maxLines="2"/>
 
                     <Button
                         android:id="@+id/button_faculties"

@@ -14,6 +14,8 @@ interface SubjectChooseResultView : BaseView {
 
     fun resetRecyclerViewData()
 
+    fun animateRecyclerview()
+
     fun showFilterButton()
 
     fun dismissFilterButton()

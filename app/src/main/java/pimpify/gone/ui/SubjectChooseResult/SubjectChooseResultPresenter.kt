@@ -75,6 +75,7 @@ class SubjectChooseResultPresenter(private val databaseInteractor: FacultyDbInte
                                         minSpace)
 
             view?.resetRecyclerViewData()
+            view?.animateRecyclerview()
             view?.filterRecyclerViewData(filterForm)
         }
     }
