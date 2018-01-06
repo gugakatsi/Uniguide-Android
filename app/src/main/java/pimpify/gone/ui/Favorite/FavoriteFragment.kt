@@ -90,7 +90,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
 
     override fun setupRecyclerView(favoriteFaculties: ArrayList<Faculty>) {
         val adapter = FacultyListAdapter(activity as AppCompatActivity, false,
-                FacultyAdapterPresenter(favoriteFaculties, true), Glide.with(this))
+                FacultyAdapterPresenter(favoriteFaculties, false), Glide.with(this))
         viewUtils.setupRecyclerView(activity, adapter, recyclerview_favorite_faculties)
     }
 
@@ -102,8 +102,13 @@ class FavoriteFragment : Fragment(),FavoriteView {
 
     override fun startShareIntent(image: Bitmap) = socialUtils.shareOnSocialMedia(image)
 
-    override fun takeSnapShot()
-            = viewUtils.getScreenShot(recyclerview_favorite_faculties)
+    override fun takeSnapShot(): Bitmap =
+        viewUtils.getScreenShot(
+                recyclerview_favorite_faculties,
+                FacultyListAdapter(activity as AppCompatActivity, false,
+                        FacultyAdapterPresenter(presenter.getFavoriteFacultiesList(), true), Glide.with(this))
+                )
+
 
     override fun isUriPermission()
             = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED

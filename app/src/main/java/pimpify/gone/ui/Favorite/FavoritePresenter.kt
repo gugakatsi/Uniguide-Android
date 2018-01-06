@@ -20,8 +20,8 @@ class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePrese
 
     /* TODO should be boolean */
     fun getFavoriteFaculties() {
-        val favoriteFaculties = databaseInteractor.findFavoriteFaculties()
-                                                  .filter { true } as ArrayList<Faculty>
+        val favoriteFaculties = getFavoriteFacultiesList()
+
         if (favoriteFaculties.isEmpty()) {
           view?.setNotFoundFragment()
         }
@@ -43,4 +43,7 @@ class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePrese
         view?.startShareIntent(view!!.takeSnapShot())
         return true
     }
+
+    fun getFavoriteFacultiesList()
+            = databaseInteractor.findFavoriteFaculties().filter { true } as ArrayList<Faculty>
 }

@@ -39,13 +39,12 @@ object viewUtils {
     }
 
 
-    fun getScreenShot(recyclerView: RecyclerView): Bitmap {
-        val adapter = recyclerView.adapter
+    fun getScreenShot(recyclerView: RecyclerView, adapter: FacultyListAdapter): Bitmap {
 
         val size = if (adapter.itemCount >= 10) 10 else adapter.itemCount
         val holder = recyclerView.adapter.createViewHolder(recyclerView, 0)
 
-        adapter.onBindViewHolder(holder, 0)
+        adapter.onBindViewHolder(holder as FacultyListAdapter.ViewHolder, 0)
         holder.itemView.measure(View.MeasureSpec.makeMeasureSpec(recyclerView.width, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
         holder.itemView.layout(0, 0, holder.itemView.measuredWidth, holder.itemView.measuredHeight)
