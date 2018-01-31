@@ -86,14 +86,11 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>, private
         val currentFacultyId = faculties[position].Programa
         when(databaseInteractor.isFavorite(currentFacultyId)) {
             true -> {
-                view.setRemoveFavoriteIcon()
+                faculties.removeAt(position)
                 databaseInteractor.removeFromFavorite(currentFacultyId)
                 if (isFavoriteFragment) view.notifyItemDeletion(position, faculties.size)
             }
-            false -> {
-                databaseInteractor.addToFavorite(currentFacultyId)
-            }
-
+            false -> databaseInteractor.addToFavorite(currentFacultyId)
         }
     }
 
