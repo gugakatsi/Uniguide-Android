@@ -68,15 +68,13 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <ImageButton
+            <com.like.LikeButton
                 android:id="@+id/button_favorite_faculty"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@color/transparent"
-                android:layout_marginTop="16dp"
-                android:layout_marginLeft="16dp"
-                android:layout_marginBottom="16dp"
-                android:src="@drawable/ic_favorite_gray_24dp"/>
+                app:icon_type="heart"
+                app:icon_size="20dp"
+                android:layout_marginLeft="10dp" />
 
             <ImageButton
                 android:id="@+id/button_share_faculty"
@@ -84,7 +82,7 @@
                 android:layout_height="wrap_content"
                 android:background="@color/transparent"
                 android:layout_marginTop="16dp"
-                android:layout_marginLeft="16dp"
+                android:layout_marginLeft="0dp"
                 android:layout_marginBottom="16dp"
                 android:src="@drawable/ic_share_black_24dp" />
 

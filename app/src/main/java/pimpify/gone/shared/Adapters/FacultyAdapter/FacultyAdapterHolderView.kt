@@ -13,6 +13,10 @@ interface FacultyAdapterHolderView {
 
     fun setUniversityLogo(universityLogo: Int)
 
+    fun setFavoriteIcon()
+
+    fun setRemoveFavoriteIcon()
+
     fun shareFacultyId(facultyId: String)
 
     fun addFacultyFragment(facultyId: String)

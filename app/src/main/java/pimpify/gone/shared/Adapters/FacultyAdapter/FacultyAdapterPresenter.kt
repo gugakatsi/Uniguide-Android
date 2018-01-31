@@ -1,5 +1,6 @@
 package pimpify.gone.shared.Adapters.FacultyAdapter
 
+import android.widget.Toast
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
@@ -24,6 +25,9 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>, private
 
     fun onBindViewHolder(position: Int) {
         currentFaculty = faculties[position]
+
+        configureLikeButton(position)
+
         view.setFacultyName(currentFaculty.Fakulteti)
         view.setUniversityName(currentFaculty.Universiteti)
         view.setUniversityLogo(Mapper.getLogo(currentFaculty.id()))
@@ -80,14 +84,26 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>, private
 
     fun onFavoriteButtonClicked(position: Int) {
         val currentFacultyId = faculties[position].Programa
-        when(databaseInteractor.isFacultyInDb(currentFacultyId)) {
+        when(databaseInteractor.isFavorite(currentFacultyId)) {
             true -> {
+                view.setRemoveFavoriteIcon()
                 databaseInteractor.removeFromFavorite(currentFacultyId)
-                //change icon
                 if (isFavoriteFragment) view.notifyDataUpdate()
             }
-            false -> databaseInteractor.addToFavorite(currentFacultyId)
+            false -> {
+                databaseInteractor.addToFavorite(currentFacultyId)
+            }
 
+        }
+    }
+
+    // TODO cache probably
+    private fun configureLikeButton(position: Int) {
+        val currentFacultyId = faculties[position].Programa
+        if (databaseInteractor.isFavorite(currentFacultyId)) {
+            view.setFavoriteIcon()
+        } else {
+            view.setRemoveFavoriteIcon()
         }
     }
 

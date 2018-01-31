@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
 import com.bumptech.glide.RequestManager
+import com.like.LikeButton
 import kotlinx.android.synthetic.main.item_faculty.view.*
 import pimpify.gone.R
 import pimpify.gone.data.Models.Faculty.Faculty
@@ -16,6 +17,9 @@ import pimpify.gone.shared.utils.SocialUtils
 import pimpify.gone.shared.utils.fontFactory
 import pimpify.gone.ui.FacultyDetail.FacultyDetailActivity
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
+import com.like.OnLikeListener
+
+
 
 
 /**
@@ -33,18 +37,19 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         presenter.bind(holder)
-        presenter.onBindViewHolder(position)
+        presenter.onBindViewHolder(holder.adapterPosition)
 
         holder.facultyCard.setOnClickListener {
-           presenter.onFacultyCardClick(position, isTwoPane)
+           presenter.onFacultyCardClick(holder.adapterPosition, isTwoPane)
         }
 
-        holder.favoriteButton.setOnClickListener {
-            presenter.onFavoriteButtonClicked(position)
-        }
+        holder.favoriteButton.setOnLikeListener(object : OnLikeListener {
+            override fun liked(likeButton: LikeButton) = presenter.onFavoriteButtonClicked(holder.adapterPosition)
+            override fun unLiked(likeButton: LikeButton) = presenter.onFavoriteButtonClicked(holder.adapterPosition)
+        })
 
         holder.shareButton.setOnClickListener {
-            presenter.onShareButtonClicked(position)
+            presenter.onShareButtonClicked(holder.adapterPosition)
         }
     }
 
@@ -62,7 +67,7 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView), FacultyAdapterHolderView {
 
         val facultyCard: CardView = itemView.card_view
-        val favoriteButton: ImageButton = itemView.button_favorite_faculty
+        val favoriteButton: LikeButton = itemView.button_favorite_faculty
         val shareButton: ImageButton = itemView.button_share_faculty
 
         /* implemeting view members */
@@ -84,6 +89,14 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
             requestManager
                     .load(universityLogo)
                     .into(itemView.image_university_logo)
+        }
+
+        override fun setFavoriteIcon() {
+            favoriteButton.isLiked = true
+        }
+
+        override fun setRemoveFavoriteIcon() {
+            favoriteButton.isLiked = false
         }
 
         override fun shareFacultyId(facultyId: String)

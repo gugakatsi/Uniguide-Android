@@ -14,6 +14,9 @@ def ui = {
 
     // Material intro cards
     dependencies.implementation 'agency.tango.android:material-intro-screen:0.0.5'
+
+    // twitter like button
+    dependencies.implementation 'com.github.jd-alexander:LikeButton:0.2.3'
 }
 
 def firebase = {
