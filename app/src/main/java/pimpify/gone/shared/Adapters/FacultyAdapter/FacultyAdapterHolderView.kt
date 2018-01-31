@@ -25,4 +25,6 @@ interface FacultyAdapterHolderView {
     
     fun notifyDataUpdate()
 
+    fun notifyItemDeletion(position: Int, size: Int)
+
 }

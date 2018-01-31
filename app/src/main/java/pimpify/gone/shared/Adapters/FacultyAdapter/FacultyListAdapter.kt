@@ -115,6 +115,11 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
 
         override fun notifyDataUpdate() = notifyDataSetChanged()
 
+        override fun notifyItemDeletion(position: Int, size: Int) {
+            notifyItemRemoved(position)
+            notifyItemRangeChanged(position, size)
+        }
+
         init {
             itemView.text_university.typeface = fontFactory.asGramatika(activity)
             itemView.text_faculty.typeface = fontFactory.asGramatika(activity)
