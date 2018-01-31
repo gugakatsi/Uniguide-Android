@@ -11,11 +11,9 @@ interface FacultyAdapterHolderView {
 
     fun setUniversityImage(universityImage: Int)
 
-    fun hideActionLayout()
-
-    fun setUniversityImageWithoutGlide(universityImage: Int)
-
     fun setUniversityLogo(universityLogo: Int)
+
+    fun shareFacultyId(facultyId: String)
 
     fun addFacultyFragment(facultyId: String)
 

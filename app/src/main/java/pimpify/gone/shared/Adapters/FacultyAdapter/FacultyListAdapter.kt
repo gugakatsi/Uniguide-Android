@@ -6,11 +6,13 @@ import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageButton
 import com.bumptech.glide.RequestManager
 import kotlinx.android.synthetic.main.item_faculty.view.*
 import pimpify.gone.R
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
+import pimpify.gone.shared.utils.SocialUtils
 import pimpify.gone.shared.utils.fontFactory
 import pimpify.gone.ui.FacultyDetail.FacultyDetailActivity
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
@@ -36,6 +38,14 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
         holder.facultyCard.setOnClickListener {
            presenter.onFacultyCardClick(position, isTwoPane)
         }
+
+        holder.favoriteButton.setOnClickListener {
+            presenter.onFavoriteButtonClicked(position)
+        }
+
+        holder.shareButton.setOnClickListener {
+            presenter.onShareButtonClicked(position)
+        }
     }
 
     override fun getItemCount(): Int = presenter.getFacultiesRowCount()
@@ -52,6 +62,8 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView), FacultyAdapterHolderView {
 
         val facultyCard: CardView = itemView.card_view
+        val favoriteButton: ImageButton = itemView.button_favorite_faculty
+        val shareButton: ImageButton = itemView.button_share_faculty
 
         /* implemeting view members */
         override fun setFacultyName(facultyName: String) {
@@ -62,24 +74,20 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
             itemView.text_university.text = universityName
         }
 
-        override fun hideActionLayout() {
-            itemView.layout_actions.visibility = View.GONE
-        }
-
         override fun setUniversityImage(universityImage: Int) {
             requestManager
                     .load(universityImage)
                     .into(itemView.image_university)
         }
 
-        override fun setUniversityImageWithoutGlide(universityImage: Int)
-                = itemView.image_university.setImageResource(universityImage)
-
         override fun setUniversityLogo(universityLogo: Int) {
             requestManager
                     .load(universityLogo)
                     .into(itemView.image_university_logo)
         }
+
+        override fun shareFacultyId(facultyId: String)
+                = SocialUtils.shareOnSocialMedia(activity, facultyId)
 
         override fun addFacultyFragment(facultyId: String) {
             activity.supportFragmentManager.beginTransaction()

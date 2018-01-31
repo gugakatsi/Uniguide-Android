@@ -1,5 +1,6 @@
 package pimpify.gone.shared.Adapters.FacultyAdapter
 
+import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.mappers.Mapper
@@ -12,6 +13,11 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>, private
     private lateinit var view: FacultyAdapterHolderView
     private lateinit var currentFaculty: Faculty
 
+    //TODO SINS
+    private val databaseInteractor: FacultyDbInteractorImpl by lazy {
+        FacultyDbInteractorImpl()
+    }
+
     fun bind(view: FacultyAdapterHolderView) {
         this.view = view
     }
@@ -21,16 +27,7 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>, private
         view.setFacultyName(currentFaculty.Fakulteti)
         view.setUniversityName(currentFaculty.Universiteti)
         view.setUniversityLogo(Mapper.getLogo(currentFaculty.id()))
-
-        /* Because of favorite sharing feature , we can't use glide in top 10 favorites :) */
-        if (isFavoriteFragment) {
-            if (position <= 10) {
-                view.setUniversityImageWithoutGlide(Mapper.getBackgroundImage(currentFaculty.id()))
-            }
-            view.hideActionLayout()
-        } else {
-            view.setUniversityImage(Mapper.getBackgroundImage(currentFaculty.id()))
-        }
+        view.setUniversityImage(Mapper.getBackgroundImage(currentFaculty.id()))
     }
 
     fun getFacultiesRowCount() = faculties.size
@@ -80,5 +77,20 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>, private
         true -> view.addFacultyFragment(faculties[position].Programa)
         false -> view.launchFacultyDetailActivity(faculties[position].Programa)
     }
+
+    fun onFavoriteButtonClicked(position: Int) {
+        val currentFacultyId = faculties[position].Programa
+        when(databaseInteractor.isFacultyInDb(currentFacultyId)) {
+            true -> {
+                databaseInteractor.removeFromFavorite(currentFacultyId)
+                //change icon
+                if (isFavoriteFragment) view.notifyDataUpdate()
+            }
+            false -> databaseInteractor.addToFavorite(currentFacultyId)
+
+        }
+    }
+
+    fun onShareButtonClicked(position: Int) = view.shareFacultyId(faculties[position].Programa)
 
 }

@@ -83,7 +83,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
 
     override fun setupRecyclerView(favoriteFaculties: ArrayList<Faculty>) {
         val adapter = FacultyListAdapter(activity as AppCompatActivity, false,
-                                        FacultyAdapterPresenter(favoriteFaculties, false), Glide.with(this))
+                                        FacultyAdapterPresenter(favoriteFaculties, true), Glide.with(this))
         ViewUtils.setupRecyclerView(activity, adapter, recyclerview_favorite_faculties)
     }
 

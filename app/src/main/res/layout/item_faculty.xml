@@ -69,6 +69,7 @@
             android:orientation="horizontal">
 
             <ImageButton
+                android:id="@+id/button_favorite_faculty"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@color/transparent"
@@ -78,6 +79,7 @@
                 android:src="@drawable/ic_favorite_gray_24dp"/>
 
             <ImageButton
+                android:id="@+id/button_share_faculty"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@color/transparent"
