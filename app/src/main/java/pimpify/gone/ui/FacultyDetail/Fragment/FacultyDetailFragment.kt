@@ -133,12 +133,11 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     override fun startUniversityProfileActivity(id: String)
             = startActivity(UniversityProfileActivity.getStartIntent(activity, id))
 
-
     override fun addToFavorites() = presenter.addOrRemoveFromFavorites(facultyId)
 
-    override fun setAddButton() = button_add_to_favorite.setImageResource(R.drawable.ic_favorite_border)
+    override fun setAddButton() = button_add_to_favorite.setImageResource(R.drawable.ic_favorite_border_white_24dp)
 
-    override fun setRemoveButton() = button_add_to_favorite.setImageResource(R.drawable.ic_delete_cross)
+    override fun setRemoveButton() = button_add_to_favorite.setImageResource(R.drawable.ic_favorite_white_24dp)
 
     override fun showToolbar() {
         toolbar.visibility = View.VISIBLE

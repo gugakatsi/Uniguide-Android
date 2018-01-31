@@ -44,6 +44,7 @@
         android:id="@+id/text_georgian_native"
         style="@style/spinner_disabled"
         android:text="ქართული ენა"
+        fontPath="fonts/AsGramatika.ttf"
         />
 
     <View style="@style/spinner_disabled_underline"/>
@@ -52,7 +53,8 @@
         android:id="@+id/text_unarebi"
         style="@style/spinner_disabled"
         android:layout_marginTop="25dp"
-        android:text="უნარები" />
+        android:text="უნარები"
+        fontPath="fonts/AsGramatika.ttf"/>
 
     <View style="@style/spinner_disabled_underline"/>
 

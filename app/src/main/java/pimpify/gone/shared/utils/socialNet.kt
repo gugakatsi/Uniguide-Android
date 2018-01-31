@@ -18,7 +18,7 @@ class socialNet(val activity: Activity) {
                 .setAction(Intent.ACTION_SEND)
                 .putExtra(Intent.EXTRA_STREAM, getImageUri(image))
                 .setType("image/jpeg")
-        /* TODO extract to style xD */
+
         val chooser = Intent.createChooser(intent,"Share on social media")
         activity.startActivity(chooser)
     }

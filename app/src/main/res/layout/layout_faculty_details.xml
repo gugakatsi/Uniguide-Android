@@ -33,7 +33,7 @@
                     android:paddingLeft="15dip"
                     android:textColor="#212121"
                     android:text="უნივერსიტეტის პროფილი"
-                    fontPath="fonts/caps-head.ttf" />
+                    fontPath="fonts/AsGramatika.ttf" />
 
                 <View
                     android:layout_width="match_parent"
@@ -60,7 +60,7 @@
                     android:paddingLeft="15dip"
                     android:text="@string/label_compare_points"
                     android:textColor="#212121"
-                    fontPath="fonts/caps-head.ttf" />
+                    fontPath="fonts/AsGramatika.ttf" />
 
             </LinearLayout>
 
@@ -72,7 +72,7 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginLeft="5dp"
                 app:iconDrawableId="@drawable/ic_faculty"
-                app:typeface="fonts/caps-head.ttf"
+                app:typeface="fonts/tbc.ttf"
                 app:title="ფაკულტეტი"
                 app:subtitle=""/>
 
@@ -83,7 +83,7 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginLeft="5dp"
                 app:iconDrawableId="@drawable/ic_id"
-                app:typeface="fonts/caps-head.ttf"
+                app:typeface="fonts/tbc.ttf"
                 app:title="პროგრამა"
                 app:subtitle=""/>
 
@@ -94,7 +94,7 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginLeft="5dp"
                 app:iconDrawableId="@drawable/ic_bookmark"
-                app:typeface="fonts/caps-head.ttf"
+                app:typeface="fonts/tbc.ttf"
                 app:title="კვალიფიკაცია"
                 app:subtitle=""/>
 
@@ -105,7 +105,7 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginLeft="5dp"
                 app:iconDrawableId="@drawable/ic_scoreboard"
-                app:typeface="fonts/caps-head.ttf"
+                app:typeface="fonts/tbc.ttf"
                 app:title="დაფინანსება"
                 app:subtitle=""/>
 
@@ -116,7 +116,7 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginLeft="5dp"
                 app:iconDrawableId="@drawable/ic_language"
-                app:typeface="fonts/caps-head.ttf"
+                app:typeface="fonts/tbc.ttf"
                 app:title="სწავლების ენა"
                 app:subtitle=""/>
 
@@ -127,7 +127,7 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginLeft="5dp"
                 app:iconDrawableId="@drawable/ic_credit_card"
-                app:typeface="fonts/caps-head.ttf"
+                app:typeface="fonts/tbc.ttf"
                 app:title="კრედიტები"
                 app:subtitle=""/>
 
@@ -138,7 +138,7 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginLeft="5dp"
                 app:iconDrawableId="@drawable/ic_places"
-                app:typeface="fonts/caps-head.ttf"
+                app:typeface="fonts/tbc.ttf"
                 app:title="ადგილები"
                 app:subtitle=""/>
 
@@ -149,7 +149,7 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginLeft="5dp"
                 app:iconDrawableId="@drawable/ic_wallet"
-                app:typeface="fonts/caps-head.ttf"
+                app:typeface="fonts/tbc.ttf"
                 app:title="გადასახადი"
                 app:subtitle=""/>
 
@@ -159,12 +159,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:layout_marginLeft="25dp"
-                fontPath="fonts/caps-head.ttf"
+                fontPath="fonts/AsGramatika.ttf"
                 android:text="პრიორიტეტები"
                 android:textColor="#000"/>
 
             <View
-                android:layout_width="120dp"
+                android:layout_width="130dp"
                 android:layout_height="1dp"
                 android:layout_marginTop="1dp"
                 android:layout_marginBottom="3dp"

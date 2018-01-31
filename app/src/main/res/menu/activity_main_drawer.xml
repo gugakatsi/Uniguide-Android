@@ -4,15 +4,15 @@
     <group android:checkableBehavior="single">
         <item
             android:id="@+id/nav_subject_chooser"
-            android:icon="@drawable/ic_choose_subject"
+            android:icon="@drawable/ic_format_list_bulleted_black_24dp"
             android:title="საგნების არჩევა" />
         <item
             android:id="@+id/nav_favorite"
-            android:icon="@drawable/ic_favorite_nav"
+            android:icon="@drawable/ic_favorite_border_black_24dp"
             android:title="ფავორიტები" />
         <item
             android:id="@+id/nav_search_faculties"
-            android:icon="@drawable/ic_search_nav"
+            android:icon="@drawable/ic_search_black_24dp"
             android:title="ფაკულტეტის ძიება" />
     </group>
 
@@ -20,11 +20,11 @@
         <menu>
             <item
                 android:id="@+id/nav_about_app"
-                android:icon="@drawable/ic_faculty"
+                android:icon="@drawable/ic_info_outline_black_24dp"
                 android:title="აპლიკაციის შესახებ" />
             <item
                 android:id="@+id/nav_about_exam"
-                android:icon="@drawable/ic_exams_nav"
+                android:icon="@drawable/ic_class_black_24dp"
                 android:title="Naec" />
         </menu>
     </item>

@@ -62,6 +62,10 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
             itemView.text_university.text = universityName
         }
 
+        override fun hideActionLayout() {
+            itemView.layout_actions.visibility = View.GONE
+        }
+
         override fun setUniversityImage(universityImage: Int) {
             requestManager
                     .load(universityImage)
@@ -91,8 +95,8 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
         override fun notifyDataUpdate() = notifyDataSetChanged()
 
         init {
-            itemView.text_university.typeface = fontFactory.dejavuBold(activity)
-            itemView.text_faculty.typeface = fontFactory.capsHeader(activity)
+            itemView.text_university.typeface = fontFactory.asGramatika(activity)
+            itemView.text_faculty.typeface = fontFactory.asGramatika(activity)
         }
     }
 }
