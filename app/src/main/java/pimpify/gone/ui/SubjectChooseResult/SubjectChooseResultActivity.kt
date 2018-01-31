@@ -22,12 +22,9 @@ import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.Adapters.SpinnerAdapter
-import pimpify.gone.shared.utils.viewUtils
+import pimpify.gone.shared.utils.ViewUtils
 import pimpify.gone.ui.Base.BaseActivity
 import android.view.animation.AnimationUtils
-import android.view.animation.LayoutAnimationController
-
-
 
 
 class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
@@ -283,7 +280,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
         facultyListAdapter = FacultyListAdapter(this, checkTabletOrPhone(),
                                                     FacultyAdapterPresenter(facultiesData!!), Glide.with(this))
-        viewUtils.setupRecyclerView(this, facultyListAdapter, recyclerview_faculties)
+        ViewUtils.setupRecyclerView(this, facultyListAdapter, recyclerview_faculties)
     }
 
     /* checks if user's device is tablet or mobile */

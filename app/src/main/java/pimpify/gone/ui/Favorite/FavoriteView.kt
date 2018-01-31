@@ -15,9 +15,9 @@ interface FavoriteView : BaseView {
 
     fun showError(message: String)
 
-    fun takeSnapShot(): Bitmap
+    fun getCurrentFavoritesFromAdapter(): ArrayList<Faculty>
 
-    fun startShareIntent(image: Bitmap)
+    fun startShareIntent(list: String)
 
     fun isUriPermission(): Boolean
 

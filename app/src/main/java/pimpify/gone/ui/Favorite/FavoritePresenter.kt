@@ -3,6 +3,7 @@ package pimpify.gone.ui.Favorite
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractor
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.ui.Base.BasePresenter
+import java.util.*
 
 /**
  * Created by el on 5/7/17.
@@ -40,10 +41,15 @@ class FavoritePresenter(val databaseInteractor: FacultyDbInteractor) : BasePrese
             return false
         }
 
-        view?.startShareIntent(view!!.takeSnapShot())
+        view?.startShareIntent(convertFacultiesToShareableList(view!!.getCurrentFavoritesFromAdapter()))
         return true
     }
 
-    fun getFavoriteFacultiesList()
+    private fun convertFacultiesToShareableList(faculties: ArrayList<Faculty>): String {
+        val list = faculties.map { "${it.Fakulteti} - ${it.Universiteti} - ${it.Programa}" }
+        return list.joinToString("\n \n")
+    }
+
+    private fun getFavoriteFacultiesList()
             = databaseInteractor.findFavoriteFaculties().filter { true } as ArrayList<Faculty>
 }

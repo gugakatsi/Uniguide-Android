@@ -3,7 +3,6 @@ package pimpify.gone.ui.Favorite
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
@@ -20,8 +19,8 @@ import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteract
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyAdapterPresenter
 import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
-import pimpify.gone.shared.utils.socialNet
-import pimpify.gone.shared.utils.viewUtils
+import pimpify.gone.shared.utils.SocialUtils
+import pimpify.gone.shared.utils.ViewUtils
 import pimpify.gone.ui.PlaceHolder.PlaceHolderFragment
 
 
@@ -33,13 +32,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
     /* */
     private lateinit var presenter: FavoritePresenter
 
-    /* helper for social media share */
-    private val socialUtils: socialNet by lazy {
-        socialNet(activity)
-    }
-
     companion object {
-        /* request code for write_external_storage permission */
         private const val PERMISSION_REQUEST_EXTERNAL_STORAGE = 0
 
         fun newInstance(): Fragment = FavoriteFragment()
@@ -90,8 +83,8 @@ class FavoriteFragment : Fragment(),FavoriteView {
 
     override fun setupRecyclerView(favoriteFaculties: ArrayList<Faculty>) {
         val adapter = FacultyListAdapter(activity as AppCompatActivity, false,
-                FacultyAdapterPresenter(favoriteFaculties, false), Glide.with(this))
-        viewUtils.setupRecyclerView(activity, adapter, recyclerview_favorite_faculties)
+                                        FacultyAdapterPresenter(favoriteFaculties, false), Glide.with(this))
+        ViewUtils.setupRecyclerView(activity, adapter, recyclerview_favorite_faculties)
     }
 
     override fun setNotFoundFragment() {
@@ -100,15 +93,12 @@ class FavoriteFragment : Fragment(),FavoriteView {
                         .commit()
     }
 
-    override fun startShareIntent(image: Bitmap) = socialUtils.shareOnSocialMedia(image)
+    override fun startShareIntent(list: String) = SocialUtils.shareOnSocialMedia(activity, list)
 
-    override fun takeSnapShot(): Bitmap =
-        viewUtils.getScreenShot(
-                recyclerview_favorite_faculties,
-                FacultyListAdapter(activity as AppCompatActivity, false,
-                        FacultyAdapterPresenter(presenter.getFavoriteFacultiesList(), true), Glide.with(this))
-                )
-
+    override fun getCurrentFavoritesFromAdapter(): ArrayList<Faculty> {
+        val listAdapter = recyclerview_favorite_faculties.adapter as FacultyListAdapter
+        return listAdapter.getCurrentData()
+    }
 
     override fun isUriPermission()
             = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED

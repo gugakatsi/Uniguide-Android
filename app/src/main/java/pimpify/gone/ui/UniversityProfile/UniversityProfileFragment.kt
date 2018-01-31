@@ -16,7 +16,7 @@ import pimpify.gone.data.Interactors.local.UniversityDbInteractor.UniversityDbIn
 import pimpify.gone.data.Models.University
 import pimpify.gone.shared.mappers.Mapper
 import pimpify.gone.shared.utils.fontFactory
-import pimpify.gone.shared.utils.viewUtils
+import pimpify.gone.shared.utils.ViewUtils
 import pimpify.gone.ui.Base.BaseFragment
 import pimpify.gone.ui.UniversityProfileFaculties.UniversityFacultiesActivity
 
@@ -93,7 +93,7 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
         setupTypefaces()
 
         image_university.setImageResource(Mapper.getBackgroundImage(universityInfo.Nomeri))
-        viewUtils.setImageWithGlide(this, Mapper.getLogo(universityInfo.Nomeri), image_university_logo)
+        ViewUtils.setImageWithGlide(this, Mapper.getLogo(universityInfo.Nomeri), image_university_logo)
 
         text_university_name.text = universityInfo.Saxeli
         info_university_name.setSubtitle(universityInfo.Saxeli)
