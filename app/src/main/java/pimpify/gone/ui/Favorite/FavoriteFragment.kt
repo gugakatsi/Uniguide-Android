@@ -2,7 +2,9 @@ package pimpify.gone.ui.Favorite
 
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
@@ -22,6 +24,11 @@ import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.utils.SocialUtils
 import pimpify.gone.shared.utils.ViewUtils
 import pimpify.gone.ui.PlaceHolder.PlaceHolderFragment
+import android.net.Uri.fromParts
+import android.provider.Settings
+import android.widget.TextView
+
+
 
 
 /**
@@ -61,6 +68,10 @@ class FavoriteFragment : Fragment(),FavoriteView {
                 if (grantResults.isNotEmpty() &&
                         grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                     presenter.share(recyclerview_favorite_faculties.adapter.itemCount, true)
+                } else if (grantResults.isNotEmpty()
+                        && grantResults[0] == PackageManager.PERMISSION_DENIED
+                        && shouldShowExplanation() == false) {
+                    openPermissionSettings()
                 }
             }
         }
@@ -95,6 +106,23 @@ class FavoriteFragment : Fragment(),FavoriteView {
 
     override fun startShareIntent(list: String) = SocialUtils.shareOnSocialMedia(activity, list)
 
+    // TODO
+    override fun openPermissionSettings() {
+        val snackbar = Snackbar.make(container, "გასაზიარებლად საჭიროა თქვენი \'ნებართვა\'", Snackbar.LENGTH_INDEFINITE)
+                            .setAction("პარამეტრები",{
+                                val uri = Uri.fromParts("package", activity.packageName, null)
+                                val intent = Intent()
+                                        .setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                                        .setData(uri)
+                                startActivity(intent)
+                            })
+
+        val snackbarView = snackbar.view
+        val snackTextView = snackbarView.findViewById<View>(android.support.design.R.id.snackbar_text) as TextView
+        snackTextView.maxLines = 3
+        snackbar.show()
+    }
+
     override fun getCurrentFavoritesFromAdapter(): ArrayList<Faculty> {
         val listAdapter = recyclerview_favorite_faculties.adapter as FacultyListAdapter
         return listAdapter.getCurrentData()
@@ -107,6 +135,8 @@ class FavoriteFragment : Fragment(),FavoriteView {
 
     override fun shouldShowExplanation()
             = ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+
+    override fun isNeverAskChecked() = shouldShowRequestPermissionRationale(Manifest.permission.WRITE_EXTERNAL_STORAGE)
 
     override fun requestUriPermission()
             = requestPermissions(arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), PERMISSION_REQUEST_EXTERNAL_STORAGE)

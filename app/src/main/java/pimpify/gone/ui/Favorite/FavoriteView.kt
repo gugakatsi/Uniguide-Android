@@ -19,6 +19,10 @@ interface FavoriteView : BaseView {
 
     fun startShareIntent(list: String)
 
+    fun openPermissionSettings()
+
+    fun isNeverAskChecked(): Boolean
+
     fun isUriPermission(): Boolean
 
     fun getUriPermissionStatus(): Int
