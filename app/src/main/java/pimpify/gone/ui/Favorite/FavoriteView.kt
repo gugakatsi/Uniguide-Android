@@ -1,6 +1,5 @@
 package pimpify.gone.ui.Favorite
 
-import android.graphics.Bitmap
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.ui.Base.BaseView
 

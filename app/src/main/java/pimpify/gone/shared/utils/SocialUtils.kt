@@ -2,7 +2,6 @@ package pimpify.gone.shared.utils
 
 import android.app.Activity
 import android.content.Intent
-import android.text.Html
 
 /**
  * Created by el on 5/9/17.

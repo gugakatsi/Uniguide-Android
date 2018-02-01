@@ -1,6 +1,5 @@
 package pimpify.gone.shared.Adapters.FacultyAdapter
 
-import android.widget.Toast
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
 import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
@@ -86,9 +85,11 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>, private
         val currentFacultyId = faculties[position].Programa
         when(databaseInteractor.isFavorite(currentFacultyId)) {
             true -> {
-                faculties.removeAt(position)
                 databaseInteractor.removeFromFavorite(currentFacultyId)
-                if (isFavoriteFragment) view.notifyItemDeletion(position, faculties.size)
+                if (isFavoriteFragment) {
+                    faculties.removeAt(position)
+                    view.notifyItemDeletion(position, faculties.size)
+                }
             }
             false -> databaseInteractor.addToFavorite(currentFacultyId)
         }

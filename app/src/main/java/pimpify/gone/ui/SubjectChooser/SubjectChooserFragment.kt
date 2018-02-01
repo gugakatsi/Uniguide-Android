@@ -66,7 +66,7 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
 
     override fun showSpinner() {
         spinner_additional_subject.visibility = View.VISIBLE
-        changeButton(R.string.action_remove_subject,R.drawable.ic_plus_resized)
+        changeButton(R.string.action_remove_subject,R.drawable.ic_delete_cross)
     }
 
     override fun dismissSpinner() {

@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.Fragment
@@ -14,6 +15,7 @@ import android.support.v7.app.AppCompatActivity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import com.bumptech.glide.Glide
 import kotlinx.android.synthetic.main.fragment_favorite.*
 import pimpify.gone.R
@@ -24,11 +26,6 @@ import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.utils.SocialUtils
 import pimpify.gone.shared.utils.ViewUtils
 import pimpify.gone.ui.PlaceHolder.PlaceHolderFragment
-import android.net.Uri.fromParts
-import android.provider.Settings
-import android.widget.TextView
-
-
 
 
 /**

@@ -15,8 +15,8 @@ import pimpify.gone.R
 import pimpify.gone.data.Interactors.local.UniversityDbInteractor.UniversityDbInteractorImpl
 import pimpify.gone.data.Models.University
 import pimpify.gone.shared.mappers.Mapper
-import pimpify.gone.shared.utils.fontFactory
 import pimpify.gone.shared.utils.ViewUtils
+import pimpify.gone.shared.utils.fontFactory
 import pimpify.gone.ui.Base.BaseFragment
 import pimpify.gone.ui.UniversityProfileFaculties.UniversityFacultiesActivity
 

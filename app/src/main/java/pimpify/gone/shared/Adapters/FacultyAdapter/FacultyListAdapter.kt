@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import com.bumptech.glide.RequestManager
 import com.like.LikeButton
+import com.like.OnLikeListener
 import kotlinx.android.synthetic.main.item_faculty.view.*
 import pimpify.gone.R
 import pimpify.gone.data.Models.Faculty.Faculty
@@ -17,9 +18,6 @@ import pimpify.gone.shared.utils.SocialUtils
 import pimpify.gone.shared.utils.fontFactory
 import pimpify.gone.ui.FacultyDetail.FacultyDetailActivity
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
-import com.like.OnLikeListener
-
-
 
 
 /**

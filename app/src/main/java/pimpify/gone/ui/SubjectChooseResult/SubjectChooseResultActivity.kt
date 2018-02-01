@@ -9,6 +9,7 @@ import android.support.design.widget.BottomSheetBehavior
 import android.support.design.widget.CoordinatorLayout
 import android.support.v7.widget.RecyclerView
 import android.view.View
+import android.view.animation.AnimationUtils
 import android.view.animation.LinearInterpolator
 import android.widget.ArrayAdapter
 import com.bumptech.glide.Glide
@@ -24,7 +25,6 @@ import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.Adapters.SpinnerAdapter
 import pimpify.gone.shared.utils.ViewUtils
 import pimpify.gone.ui.Base.BaseActivity
-import android.view.animation.AnimationUtils
 
 
 class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
