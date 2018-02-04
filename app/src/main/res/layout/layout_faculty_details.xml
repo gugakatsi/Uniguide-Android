@@ -36,6 +36,7 @@
                     fontPath="fonts/AsGramatika.ttf" />
 
                 <View
+                    android:id="@+id/view_divider"
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginLeft="16dp"
@@ -164,7 +165,6 @@
                 android:textColor="#000"/>
 
             <View
-                android:id="@+id/view_divider"
                 android:layout_width="130dp"
                 android:layout_height="1dp"
                 android:layout_marginTop="1dp"

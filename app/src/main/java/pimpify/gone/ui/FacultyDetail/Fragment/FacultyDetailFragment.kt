@@ -3,6 +3,7 @@ package pimpify.gone.ui.FacultyDetail.Fragment
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.support.v7.widget.GridLayoutManager
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -120,6 +121,7 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     }
 
     override fun displaySubjectsInfo(subjects: Map<String, Subject>, keys: List<String>) {
+        Log.d("Keys : ", "$subjects - $keys")
         recyclerview_subjects.apply {
             adapter = SubjectListAdapter(activity, SubjectAdapterPresenter(subjects, keys))
             layoutManager = GridLayoutManager(context, 2)

@@ -106,7 +106,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
     // TODO
     override fun openPermissionSettings() {
         val snackbar = Snackbar.make(container, "გასაზიარებლად საჭიროა თქვენი \'ნებართვა\'", Snackbar.LENGTH_INDEFINITE)
-                            .setAction("პარამეტრები",{
+                            .setAction("პარამეტრები", {
                                 val uri = Uri.fromParts("package", activity.packageName, null)
                                 val intent = Intent()
                                         .setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)

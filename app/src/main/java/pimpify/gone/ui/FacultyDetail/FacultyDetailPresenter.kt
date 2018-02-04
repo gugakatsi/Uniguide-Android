@@ -21,8 +21,9 @@ class FacultyDetailPresenter(private val databaseInteractor: FacultyDbInteractor
 
     fun setupFacultyView(faculty: Faculty) = view?.displayFacultyInfo(faculty)
 
-    fun setupSubjectsView(faculty: Faculty)
-            = view?.displaySubjectsInfo(getFacultySubjects(faculty), getFacultyKeys(getFacultySubjects(faculty)))
+    fun setupSubjectsView(faculty: Faculty) {
+        view?.displaySubjectsInfo(getFacultySubjects(faculty), getFacultyKeys(getFacultySubjects(faculty)))
+    }
 
     fun onCompareScoreClicked(faculty: Faculty) = view?.startComparePointsActivity(faculty.Programa)
 
