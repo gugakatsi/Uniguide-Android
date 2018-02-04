@@ -64,12 +64,12 @@ class FacultyAdapterPresenterTest {
     @Test
     fun test_on_faculty_card_click_on_phone() {
         presenter.onFacultyCardClick(0, false)
-        then(mockView).should().launchFacultyDetailActivity(faculties[0].Programa)
+        then(mockView).should().launchFacultyDetailActivity(faculties[0])
     }
 
     @Test
     fun test_on_faculty_card_click_on_tablet() {
         presenter.onFacultyCardClick(0, true)
-        then(mockView).should().addFacultyFragment(faculties[0].Programa)
+        then(mockView).should().addFacultyFragment(faculties[0])
     }
 }
