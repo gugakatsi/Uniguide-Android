@@ -22,7 +22,8 @@ class FacultyDetailPresenter(private val databaseInteractor: FacultyDbInteractor
     fun setupFacultyView(faculty: Faculty) = view?.displayFacultyInfo(faculty)
 
     fun setupSubjectsView(faculty: Faculty) {
-        view?.displaySubjectsInfo(getFacultySubjects(faculty), getFacultyKeys(getFacultySubjects(faculty)))
+        val subjects = getFacultySubjects(faculty.Programa)
+        view?.displaySubjectsInfo(subjects, getFacultyKeys(subjects))
     }
 
     fun onCompareScoreClicked(faculty: Faculty) = view?.startComparePointsActivity(faculty.Programa)
@@ -55,8 +56,8 @@ class FacultyDetailPresenter(private val databaseInteractor: FacultyDbInteractor
         false -> view?.dismissUniversityButton()
     }
 
-    private fun getFacultySubjects(faculty: Faculty)
-            = databaseInteractor.getAvailableSubjects(faculty)
+    private fun getFacultySubjects(id: String)
+            = databaseInteractor.getAvailableSubjects(databaseInteractor.findFaculty(id))
 
     private fun getFacultyKeys(items: Map<String, Subject>) = items.map { it.key }
 

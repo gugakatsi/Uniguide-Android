@@ -48,22 +48,9 @@ open class Faculty() : RealmObject(), Parcelable {
         Kvalifikacia = parcel.readString()
         Swavlebis_ena = parcel.readString()
         Universiteti = parcel.readString()
-        Qartuli = parcel.readParcelable(Subject::class.java.classLoader)
-        Unarebi = parcel.readParcelable(Subject::class.java.classLoader)
-        UcxoEna = parcel.readParcelable(Subject::class.java.classLoader)
-        Matematika = parcel.readParcelable(Subject::class.java.classLoader)
-        Istoria = parcel.readParcelable(Subject::class.java.classLoader)
-        Geografia = parcel.readParcelable(Subject::class.java.classLoader)
-        Literatura = parcel.readParcelable(Subject::class.java.classLoader)
-        Fizika = parcel.readParcelable(Subject::class.java.classLoader)
-        Qimia = parcel.readParcelable(Subject::class.java.classLoader)
-        Biologia = parcel.readParcelable(Subject::class.java.classLoader)
-        Samoqalaqo = parcel.readParcelable(Subject::class.java.classLoader)
-        Xelovneba = parcel.readParcelable(Subject::class.java.classLoader)
-        SemoqmedebitiTuri = parcel.readParcelable(Subject::class.java.classLoader)
     }
 
-    fun id(): String = Programa.substring(0,3)
+    fun id(): String = Programa.substring(0, 3)
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeByte(if (isFavorite) 1 else 0)
@@ -77,19 +64,6 @@ open class Faculty() : RealmObject(), Parcelable {
         parcel.writeString(Kvalifikacia)
         parcel.writeString(Swavlebis_ena)
         parcel.writeString(Universiteti)
-        parcel.writeParcelable(Qartuli, flags)
-        parcel.writeParcelable(Unarebi, flags)
-        parcel.writeParcelable(UcxoEna, flags)
-        parcel.writeParcelable(Matematika, flags)
-        parcel.writeParcelable(Istoria, flags)
-        parcel.writeParcelable(Geografia, flags)
-        parcel.writeParcelable(Literatura, flags)
-        parcel.writeParcelable(Fizika, flags)
-        parcel.writeParcelable(Qimia, flags)
-        parcel.writeParcelable(Biologia, flags)
-        parcel.writeParcelable(Samoqalaqo, flags)
-        parcel.writeParcelable(Xelovneba, flags)
-        parcel.writeParcelable(SemoqmedebitiTuri, flags)
     }
 
     override fun describeContents(): Int = 0
