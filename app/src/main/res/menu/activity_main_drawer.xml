@@ -18,14 +18,16 @@
 
     <item android:title="დამატებითი ინფო">
         <menu>
-            <item
-                android:id="@+id/nav_about_app"
-                android:icon="@drawable/ic_info_outline_black_24dp"
-                android:title="აპლიკაციის შესახებ" />
-            <item
-                android:id="@+id/nav_about_exam"
-                android:icon="@drawable/ic_class_black_24dp"
-                android:title="Naec" />
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_about_app"
+                    android:icon="@drawable/ic_info_outline_black_24dp"
+                    android:title="აპლიკაციის შესახებ" />
+                <item
+                    android:id="@+id/nav_about_exam"
+                    android:icon="@drawable/ic_class_black_24dp"
+                    android:title="Naec" />
+            </group>
         </menu>
     </item>
 
