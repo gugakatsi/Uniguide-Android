@@ -1,5 +1,7 @@
 package pimpify.gone.shared.Adapters.FacultyAdapter
 
+import pimpify.gone.data.Models.Faculty.Faculty
+
 /**
  * Created by zoolander on 10/10/17.
  */
@@ -19,9 +21,9 @@ interface FacultyAdapterHolderView {
 
     fun shareFacultyId(facultyId: String)
 
-    fun addFacultyFragment(facultyId: String)
+    fun addFacultyFragment(faculty: Faculty)
 
-    fun launchFacultyDetailActivity(facultyId: String)
+    fun launchFacultyDetailActivity(faculty: Faculty)
     
     fun notifyDataUpdate()
 

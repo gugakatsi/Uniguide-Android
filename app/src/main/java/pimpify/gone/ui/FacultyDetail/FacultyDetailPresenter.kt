@@ -1,6 +1,7 @@
 package pimpify.gone.ui.FacultyDetail
 
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractor
+import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.Faculty.Subject
 import pimpify.gone.ui.Base.BasePresenter
 
@@ -18,22 +19,27 @@ class FacultyDetailPresenter(private val databaseInteractor: FacultyDbInteractor
         view = null
     }
 
-    fun setupFacultyView(facultyId: String) = view?.displayFacultyInfo(getFaculty(facultyId))
+    fun setupFacultyView(faculty: Faculty) = view?.displayFacultyInfo(faculty)
 
-    fun setupSubjectsView(facultyId: String) {
-        view?.displaySubjectsInfo(getFacultySubjects(facultyId), getFacultyKeys(getFacultySubjects(facultyId)))
+    fun setupSubjectsView(faculty: Faculty)
+            = view?.displaySubjectsInfo(getFacultySubjects(faculty), getFacultyKeys(getFacultySubjects(faculty)))
+
+    fun onCompareScoreClicked(faculty: Faculty) = view?.startComparePointsActivity(faculty.Programa)
+
+    fun onUniProfileClicked(faculty: Faculty) = view?.startUniversityProfileActivity(faculty.id())
+
+    fun addOrRemoveFromFavorites(faculty: Faculty) = when (faculty.isFavorite) {
+        true  -> {
+            databaseInteractor.removeFromFavorite(faculty.Programa)
+            view?.setAddButton()
+        }
+        false -> {
+            databaseInteractor.addToFavorite(faculty.Programa)
+            view?.setRemoveButton()
+        }
     }
 
-    fun onCompareScoreClicked(facultyId: String) = view?.startComparePointsActivity(facultyId)
-
-    fun onUniProfileClicked(facultyId: String) = view?.startUniversityProfileActivity(facultyId.substring(0, 3))
-
-    fun addOrRemoveFromFavorites(facultyId: String) = when (databaseInteractor.isFavorite(facultyId)) {
-        true  -> databaseInteractor.removeFromFavorite(facultyId)
-        false -> databaseInteractor.addToFavorite(facultyId)
-    }
-
-    fun checkFavoriteButton(facultyID: String) = when (databaseInteractor.isFavorite(facultyID)) {
+    fun checkFavoriteButton(faculty: Faculty) = when (faculty.isFavorite) {
         true  -> view?.setRemoveButton()
         false -> view?.setAddButton()
     }
@@ -48,10 +54,8 @@ class FacultyDetailPresenter(private val databaseInteractor: FacultyDbInteractor
         false -> view?.dismissUniversityButton()
     }
 
-    private fun getFaculty(facultyId: String) = databaseInteractor.findFaculty(facultyId)
-
-    private fun getFacultySubjects(facultyId: String)
-            = databaseInteractor.getAvailableSubjects(databaseInteractor.findFaculty(facultyId))
+    private fun getFacultySubjects(faculty: Faculty)
+            = databaseInteractor.getAvailableSubjects(faculty)
 
     private fun getFacultyKeys(items: Map<String, Subject>) = items.map { it.key }
 

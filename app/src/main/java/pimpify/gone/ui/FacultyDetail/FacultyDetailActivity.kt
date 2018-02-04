@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import pimpify.gone.R
+import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.ui.Base.BaseActivity
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 
@@ -14,9 +15,9 @@ class FacultyDetailActivity : BaseActivity(R.id.item_detail_container),FacultyDe
         private const val EXTRA_ID = "ID"
         private const val EXTRA_IS_BUTTON_ENABLED = "IS_BUTTON_ENABLED"
 
-        fun getStartIntent(context: Context, id: String, isButtonEnabled: Boolean = true): Intent
+        fun getStartIntent(context: Context, faculty: Faculty, isButtonEnabled: Boolean = true): Intent
                 = Intent(context, FacultyDetailActivity::class.java)
-                    .putExtra(EXTRA_ID, id)
+                    .putExtra(EXTRA_ID, faculty)
                     .putExtra(EXTRA_IS_BUTTON_ENABLED, isButtonEnabled)
                     .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
@@ -27,7 +28,8 @@ class FacultyDetailActivity : BaseActivity(R.id.item_detail_container),FacultyDe
 
         setFragment(
                 FacultyDetailFragment
-                        .newInstance(intent.extras.getString(EXTRA_ID), true, intent.extras.getBoolean(EXTRA_IS_BUTTON_ENABLED))
+                        .newInstance(intent.extras.getParcelable(EXTRA_ID),
+                                true, intent.extras.getBoolean(EXTRA_IS_BUTTON_ENABLED))
         )
     }
 

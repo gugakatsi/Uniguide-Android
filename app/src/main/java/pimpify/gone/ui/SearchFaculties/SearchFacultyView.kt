@@ -1,5 +1,6 @@
 package pimpify.gone.ui.SearchFaculties
 
+import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.ui.Base.BaseView
 
 /**
@@ -9,7 +10,7 @@ interface SearchFacultyView : BaseView {
 
     fun saveSearchQuery(query: String)
 
-    fun setFacultyFragment(id: String)
+    fun setFacultyFragment(faculty: Faculty)
 
     fun setNotFoundFragment()
 

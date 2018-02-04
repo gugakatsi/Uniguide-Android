@@ -26,7 +26,7 @@ class SearchFacultyPresenter(private val databaseInteractor: FacultyDbInteractor
         FACULTY_ID_LENGTH -> {
             if (databaseInteractor.isFacultyInDb(facultyId)) {
                 view?.saveSearchQuery(facultyId)
-                view?.setFacultyFragment(facultyId)
+                view?.setFacultyFragment(databaseInteractor.findFaculty(facultyId))
             } else {
                 view?.setNotFoundFragment()
                 view?.showError("მსგავსი ნომრით ფაკულტეტი ვერ მოიძებნა")

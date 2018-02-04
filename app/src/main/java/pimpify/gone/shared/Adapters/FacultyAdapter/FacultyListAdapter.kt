@@ -100,16 +100,16 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
         override fun shareFacultyId(facultyId: String)
                 = SocialUtils.shareOnSocialMedia(activity, facultyId)
 
-        override fun addFacultyFragment(facultyId: String) {
+        override fun addFacultyFragment(faculty: Faculty) {
             activity.supportFragmentManager.beginTransaction()
                                     .replace(R.id.item_detail_container,
-                                            FacultyDetailFragment.newInstance(facultyId,false,
+                                            FacultyDetailFragment.newInstance(faculty,false,
                                                     isButtonEnabled))
                                     .commit()
         }
 
-        override fun launchFacultyDetailActivity(facultyId: String)
-                = activity.startActivity(FacultyDetailActivity.getStartIntent(activity, facultyId, isButtonEnabled))
+        override fun launchFacultyDetailActivity(faculty: Faculty)
+                = activity.startActivity(FacultyDetailActivity.getStartIntent(activity, faculty, isButtonEnabled))
 
         override fun notifyDataUpdate() = notifyDataSetChanged()
 

@@ -77,8 +77,8 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>, private
     }
 
     fun onFacultyCardClick(position: Int, isTwoPane: Boolean) = when(isTwoPane) {
-        true -> view.addFacultyFragment(faculties[position].Programa)
-        false -> view.launchFacultyDetailActivity(faculties[position].Programa)
+        true -> view.addFacultyFragment(faculties[position])
+        false -> view.launchFacultyDetailActivity(faculties[position])
     }
 
     fun onFavoriteButtonClicked(position: Int) {

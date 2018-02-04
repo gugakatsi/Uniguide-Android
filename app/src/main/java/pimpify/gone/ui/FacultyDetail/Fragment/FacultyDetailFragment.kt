@@ -29,8 +29,8 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     private lateinit var presenter: FacultyDetailPresenter
 
     /* tracking current faculty's id */
-    private val facultyId: String by lazy {
-        arguments.getString(ARGUMENT_ID)
+    private val facultyId: Faculty by lazy {
+        arguments.getParcelable<Faculty>(ARGUMENT_ID)
     }
 
     /* determines whether fragment is launched from activity or not */
@@ -49,10 +49,10 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         private const val ARGUMENT_LAUNCHED_FROM = "LAUNCHED_FROM_ACTIVITY"
         private const val ARGUMENT_IS_BUTTON_ENABLED = "IS_BUTTON_ENABLED"
 
-        fun newInstance(id: String, launchedFromActivity: Boolean = true, isButtonEnabled: Boolean = true): Fragment {
+        fun newInstance(faculty: Faculty, launchedFromActivity: Boolean = true, isButtonEnabled: Boolean = true): Fragment {
             val facultyDetailFragment = FacultyDetailFragment()
             facultyDetailFragment.arguments = Bundle().apply {
-                putString(ARGUMENT_ID, id)
+                putParcelable(ARGUMENT_ID, faculty)
                 putBoolean(ARGUMENT_LAUNCHED_FROM, launchedFromActivity)
                 putBoolean(ARGUMENT_IS_BUTTON_ENABLED, isButtonEnabled)
             }
@@ -92,7 +92,6 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
 
         button_add_to_favorite.setOnClickListener {
             presenter.addOrRemoveFromFavorites(facultyId)
-            presenter.checkFavoriteButton(facultyId)
         }
     }
 
@@ -133,7 +132,9 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     override fun startUniversityProfileActivity(id: String)
             = startActivity(UniversityProfileActivity.getStartIntent(activity, id))
 
-    override fun addToFavorites() = presenter.addOrRemoveFromFavorites(facultyId)
+    override fun addToFavorites() {
+        presenter.addOrRemoveFromFavorites(facultyId)
+    }
 
     override fun setAddButton() = button_add_to_favorite.setImageResource(R.drawable.ic_favorite_border_white_24dp)
 
@@ -152,6 +153,7 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     }
 
     override fun dismissUniversityButton() {
+        view_divider.visibility = View.GONE
         button_university_profile.visibility = View.GONE
     }
 }

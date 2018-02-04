@@ -46,7 +46,7 @@ class FavoritePresenterTest {
     @Test
     fun should_share_content() {
         presenter.share(1, true)
-        then(mockView).should().startShareIntent(mockView.takeSnapShot())
+        then(mockView).should().startShareIntent("Faculties list example")
     }
 
 }

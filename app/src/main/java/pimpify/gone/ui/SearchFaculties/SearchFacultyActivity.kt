@@ -12,6 +12,7 @@ import android.view.Menu
 import pimpify.gone.R
 import pimpify.gone.data.ContentProviders.RecentSearchProvider
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
+import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.shared.utils.dialogFactory
 import pimpify.gone.ui.Base.BaseActivity
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
@@ -82,8 +83,8 @@ class SearchFacultyActivity : BaseActivity(R.id.container),SearchFacultyView {
         recentSearchSuggestions.saveRecentQuery(query, null)
     }
 
-    override fun setFacultyFragment(id: String) {
-        setFragment(FacultyDetailFragment.newInstance(id,false), true)
+    override fun setFacultyFragment(faculty: Faculty) {
+        setFragment(FacultyDetailFragment.newInstance(faculty,false), true)
     }
 
     override fun setNotFoundFragment() {
