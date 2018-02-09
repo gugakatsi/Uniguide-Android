@@ -13,8 +13,8 @@ android {
         applicationId "pimpify.gone"
         minSdkVersion 15
         targetSdkVersion 26
-        versionCode 25
-        versionName "1.0.21"
+        versionCode 26
+        versionName "1.0.22"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
