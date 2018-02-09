@@ -23,6 +23,7 @@ def firebase = {
     // firebase
     dependencies.implementation 'com.google.firebase:firebase-crash:10.0.1'
     dependencies.implementation 'com.google.firebase:firebase-database:10.0.1'
+    // dependencies.implementation 'com.google.firebase:firebase-appindexing:10.0.1'
 }
 
 def bitmap =  {
@@ -32,9 +33,9 @@ def bitmap =  {
 }
 
 def memoryLeak = {
-    dependencies.testCompile 'com.squareup.leakcanary:leakcanary-android-no-op:1.5'
-    dependencies.debugCompile 'com.squareup.leakcanary:leakcanary-android:1.5'
-    dependencies.releaseCompile 'com.squareup.leakcanary:leakcanary-android-no-op:1.5'
+    dependencies.testCompile 'com.squareup.leakcanary:leakcanary-android-no-op:1.5.4'
+    dependencies.debugCompile 'com.squareup.leakcanary:leakcanary-android:1.5.4'
+    dependencies.releaseCompile 'com.squareup.leakcanary:leakcanary-android-no-op:1.5.4'
 }
 
 def di = {

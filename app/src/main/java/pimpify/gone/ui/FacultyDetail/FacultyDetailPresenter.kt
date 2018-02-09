@@ -30,7 +30,8 @@ class FacultyDetailPresenter(private val databaseInteractor: FacultyDbInteractor
 
     fun onUniProfileClicked(faculty: Faculty) = view?.startUniversityProfileActivity(faculty.id())
 
-    fun addOrRemoveFromFavorites(faculty: Faculty) = when (faculty.isFavorite) {
+    // TODO u suck
+    fun addOrRemoveFromFavorites(faculty: Faculty) = when (databaseInteractor.isFavorite(faculty.Programa)) {
         true  -> {
             databaseInteractor.removeFromFavorite(faculty.Programa)
             view?.setAddButton()

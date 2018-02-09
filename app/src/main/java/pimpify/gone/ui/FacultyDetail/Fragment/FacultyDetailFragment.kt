@@ -121,7 +121,6 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     }
 
     override fun displaySubjectsInfo(subjects: Map<String, Subject>, keys: List<String>) {
-        Log.d("Keys : ", "$subjects - $keys")
         recyclerview_subjects.apply {
             adapter = SubjectListAdapter(activity, SubjectAdapterPresenter(subjects, keys))
             layoutManager = GridLayoutManager(context, 2)
@@ -138,9 +137,11 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         presenter.addOrRemoveFromFavorites(facultyId)
     }
 
-    override fun setAddButton() = button_add_to_favorite.setImageResource(R.drawable.ic_favorite_border_white_24dp)
+    override fun setAddButton()
+            = button_add_to_favorite.setImageResource(R.drawable.ic_favorite_border_white_24dp)
 
-    override fun setRemoveButton() = button_add_to_favorite.setImageResource(R.drawable.ic_favorite_white_24dp)
+    override fun setRemoveButton()
+            = button_add_to_favorite.setImageResource(R.drawable.ic_favorite_white_24dp)
 
     override fun showToolbar() {
         toolbar.visibility = View.VISIBLE
