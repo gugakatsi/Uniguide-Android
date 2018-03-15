@@ -33,7 +33,7 @@ class SubjectListAdapter(private val context: Context,
         }
 
         override fun setQvota(qvota: Int?) {
-            itemView.text_subject_qvota.text = "ქვოტა $qvota"
+            itemView.text_subject_qvota.text = "ქვოტა (ადგილი) $qvota"
         }
 
         override fun setZgvari(zgvari: Int?) {
