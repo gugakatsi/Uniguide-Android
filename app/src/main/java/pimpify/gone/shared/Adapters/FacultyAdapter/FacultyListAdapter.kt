@@ -6,6 +6,7 @@ import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ImageButton
 import com.bumptech.glide.RequestManager
 import com.like.LikeButton
@@ -16,6 +17,7 @@ import pimpify.gone.data.Models.Faculty.Faculty
 import pimpify.gone.data.Models.FilterForm
 import pimpify.gone.shared.utils.SocialUtils
 import pimpify.gone.shared.utils.fontFactory
+import pimpify.gone.ui.ComparePoints.ComparePointsActivity
 import pimpify.gone.ui.FacultyDetail.FacultyDetailActivity
 import pimpify.gone.ui.FacultyDetail.Fragment.FacultyDetailFragment
 
@@ -49,6 +51,14 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
         holder.shareButton.setOnClickListener {
             presenter.onShareButtonClicked(holder.adapterPosition)
         }
+
+        holder.detailButton.setOnClickListener {
+            presenter.onFacultyCardClick(holder.adapterPosition, isTwoPane)
+        }
+
+        holder.scoreButton.setOnClickListener {
+            presenter.onScoreButtonClicked(holder.adapterPosition)
+        }
     }
 
     override fun getItemCount(): Int = presenter.getFacultiesRowCount()
@@ -67,6 +77,8 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
         val facultyCard: CardView = itemView.card_view
         val favoriteButton: LikeButton = itemView.button_favorite_faculty
         val shareButton: ImageButton = itemView.button_share_faculty
+        val detailButton: Button = itemView.button_details
+        val scoreButton: Button = itemView.button_scores
 
         /* implemeting view members */
         override fun setFacultyName(facultyName: String) {
@@ -111,6 +123,9 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
         override fun launchFacultyDetailActivity(faculty: Faculty)
                 = activity.startActivity(FacultyDetailActivity.getStartIntent(activity, faculty, isButtonEnabled))
 
+        override fun launchScoreActivity(facultyId: String)
+                = activity.startActivity(ComparePointsActivity.getStartIntent(activity, facultyId))
+
         override fun notifyDataUpdate() = notifyDataSetChanged()
 
         override fun notifyItemDeletion(position: Int, size: Int) {
@@ -119,8 +134,10 @@ class FacultyListAdapter(private val activity: AppCompatActivity,
         }
 
         init {
-            itemView.text_university.typeface = fontFactory.asGramatika(activity)
+            itemView.text_university.typeface = fontFactory.tbc(activity)
             itemView.text_faculty.typeface = fontFactory.asGramatika(activity)
+            itemView.button_details.typeface = fontFactory.tbc(activity)
+            itemView.button_scores.typeface = fontFactory.tbc(activity)
         }
     }
 }

@@ -81,6 +81,10 @@ class FacultyAdapterPresenter(private val faculties: ArrayList<Faculty>, private
         false -> view.launchFacultyDetailActivity(faculties[position])
     }
 
+    fun onScoreButtonClicked(position: Int) {
+        view.launchScoreActivity(faculties[position].Programa)
+    }
+
     fun onFavoriteButtonClicked(position: Int) {
         val currentFacultyId = faculties[position].Programa
         when(databaseInteractor.isFavorite(currentFacultyId)) {

@@ -24,6 +24,8 @@ interface FacultyAdapterHolderView {
     fun addFacultyFragment(faculty: Faculty)
 
     fun launchFacultyDetailActivity(faculty: Faculty)
+
+    fun launchScoreActivity(facultyId: String)
     
     fun notifyDataUpdate()
 

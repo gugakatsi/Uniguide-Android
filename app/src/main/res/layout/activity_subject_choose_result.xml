@@ -25,7 +25,7 @@
         android:scaleType="fitCenter"
         android:src="@drawable/ic_filter_list_white_24dp"
         app:elevation="15dp"
-        app:backgroundTint="@color/primary_dark"
+        app:backgroundTint="#03A9F4"
         app:borderWidth="0dp" />
 
     <include layout="@layout/layout_filter_sheet"/>
