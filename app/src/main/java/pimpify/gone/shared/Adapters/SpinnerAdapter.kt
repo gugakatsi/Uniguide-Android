@@ -34,7 +34,7 @@ class SpinnerAdapter(context: Context, resource: Int, items: Int, font: String =
         view.typeface = font
         view.setTextColor(Color.GRAY)
         view.gravity = Gravity.LEFT
-        view.setPadding(20, 20, 20, 20)
+        view.setPadding(36, 36, 36, 36)
         return view
     }
 }

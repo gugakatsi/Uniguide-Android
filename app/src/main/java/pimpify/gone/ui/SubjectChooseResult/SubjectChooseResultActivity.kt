@@ -235,9 +235,9 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
             = facultyListAdapter.resetData(facultiesOriginalData!!)
 
     override fun resetFilterFields() {
-        textview_price.setText("")
-        textview_space.setText("")
-        textview_university.setText("")
+        //textview_price.setText("")
+        //textview_space.setText("")
+        //textview_university.setText("")
         spinner_location.setSelection(0)
         spinner_teaching_lang.setSelection(0)
     }
@@ -249,9 +249,9 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
     override fun getUniversity() = textview_university.text.toString()
 
-    override fun getMaxPrice() = textview_price?.text.toString()
+    override fun getMaxPrice() = "2"
 
-    override fun getMinSpace()= textview_space?.text.toString()
+    override fun getMinSpace()= "2"
 
     /* settings up filter BottomSheet view , populating */
     private fun setupFilterView() {
