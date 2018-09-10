@@ -12,6 +12,7 @@ import android.view.View
 import android.view.animation.AnimationUtils
 import android.view.animation.LinearInterpolator
 import android.widget.ArrayAdapter
+import android.widget.SeekBar
 import com.bumptech.glide.Glide
 import kotlinx.android.synthetic.main.activity_subject_choose_result.*
 import kotlinx.android.synthetic.main.item_list.*
@@ -25,6 +26,9 @@ import pimpify.gone.shared.Adapters.FacultyAdapter.FacultyListAdapter
 import pimpify.gone.shared.Adapters.SpinnerAdapter
 import pimpify.gone.shared.utils.ViewUtils
 import pimpify.gone.ui.Base.BaseActivity
+import android.widget.Toast
+
+
 
 
 class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
@@ -142,6 +146,35 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
             }
             override fun onSlide(bottomSheet: View, slideOffset: Float) {}
         })
+
+        /* Listening to Seekbar events for price and slot range */
+        seekbar_price.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(
+                    seekBar: SeekBar,
+                    progress: Int,
+                    fromUser: Boolean
+            ) {
+                text_price_filter.text = "\u20BE $progress"
+            }
+
+            override fun onStartTrackingTouch(seekBar: SeekBar) {}
+
+            override fun onStopTrackingTouch(seekBar: SeekBar) {}
+        })
+
+        seekbar_space.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(
+                    seekBar: SeekBar,
+                    progress: Int,
+                    fromUser: Boolean
+            ) {
+                text_space_filter.text = "$progress"
+            }
+
+            override fun onStartTrackingTouch(seekBar: SeekBar) {}
+
+            override fun onStopTrackingTouch(seekBar: SeekBar) {}
+        })
     }
 
     override fun onResume() {
@@ -249,18 +282,18 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
     override fun getUniversity() = textview_university.text.toString()
 
-    override fun getMaxPrice() = "2"
+    override fun getMaxPrice() = seekbar_price.progress.toString()
 
-    override fun getMinSpace()= "2"
+    override fun getMinSpace()= seekbar_space.progress.toString()
 
     /* settings up filter BottomSheet view , populating */
     private fun setupFilterView() {
         val universityAdapter = ArrayAdapter<String>(this, android.R.layout.simple_dropdown_item_1line,
                 resources.getStringArray(R.array.list_universities))
         val teachingLangAdapter = SpinnerAdapter(this, R.layout.item_spinner,
-                R.array.list_teachingLang, "default")
+                R.array.list_teachingLang, "tbc")
         val locationAdapter = SpinnerAdapter(this, R.layout.item_spinner,
-                R.array.list_ciites, "default")
+                R.array.list_ciites, "tbc")
 
         textview_university.setAdapter(universityAdapter)
         spinner_location.adapter = locationAdapter

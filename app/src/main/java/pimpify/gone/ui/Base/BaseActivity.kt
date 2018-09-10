@@ -42,7 +42,7 @@ abstract class BaseActivity(val container: Int? = null) : AppCompatActivity() {
         titleTextView.setTextColor(Color.WHITE)
         titleTextView.textSize = 17F
         titleTextView.text = if(id != null) Mapper.titleMapper[id]!! else this.title
-        titleTextView.typeface = fontFactory.asGramatika(baseContext)
+        titleTextView.typeface = fontFactory.tbc(baseContext) // todo test
 
         this.customView = null
         this.customView = titleTextView
