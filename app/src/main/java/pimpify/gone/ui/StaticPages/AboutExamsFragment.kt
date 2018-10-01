@@ -17,10 +17,8 @@ class AboutExamsFragment : Fragment() {
         fun newInstance(): Fragment = AboutExamsFragment()
     }
 
-    override fun onCreateView(inflater: LayoutInflater?,
-                              container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
-        return AboutPage(activity.baseContext)
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        return AboutPage(context!!)
                 .setCustomFont("fonts/tbc.ttf")
                 .isRTL(false)
                 .setImage(R.drawable.ic_naec)

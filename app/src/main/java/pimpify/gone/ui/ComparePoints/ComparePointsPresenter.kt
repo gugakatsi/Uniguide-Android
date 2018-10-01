@@ -30,7 +30,6 @@ class ComparePointsPresenter(val firebaseInteractor: FirebaseInteractor) : BaseP
             view?.showError("ინტერნეტთან კავშირი არ არის")
             return false
         }
-
         return true
     }
 

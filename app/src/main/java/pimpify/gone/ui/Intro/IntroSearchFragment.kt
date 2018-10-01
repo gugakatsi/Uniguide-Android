@@ -17,7 +17,7 @@ class IntroSearchFragment : SlideFragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View?
             = inflater.inflate(R.layout.fragment_intro_search_slide, container, false)
 
-    override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupTypeFaces()
     }
@@ -27,7 +27,7 @@ class IntroSearchFragment : SlideFragment() {
     override fun buttonsColor(): Int = R.color.accent
 
     private fun setupTypeFaces() {
-        text_title.typeface = fontFactory.tbc(context)
-        text_description.typeface = fontFactory.tbc(context)
+        text_title.typeface = fontFactory.tbc(context!!)
+        text_description.typeface = fontFactory.tbc(context!!)
     }
 }

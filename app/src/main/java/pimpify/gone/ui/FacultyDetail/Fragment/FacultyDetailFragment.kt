@@ -31,17 +31,17 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
 
     /* tracking current faculty's id */
     private val facultyId: Faculty by lazy {
-        arguments.getParcelable<Faculty>(ARGUMENT_ID)
+        arguments!!.getParcelable<Faculty>(ARGUMENT_ID)
     }
 
     /* determines whether fragment is launched from activity or not */
     private val launchedFromActivity: Boolean by lazy {
-        arguments.getBoolean(ARGUMENT_LAUNCHED_FROM)
+        arguments!!.getBoolean(ARGUMENT_LAUNCHED_FROM)
     }
 
     /* determnies whether we should show university detail button or not*/
     private val isUniversityButtonEnabled: Boolean by lazy {
-        arguments.getBoolean(ARGUMENT_IS_BUTTON_ENABLED)
+        arguments!!.getBoolean(ARGUMENT_IS_BUTTON_ENABLED)
     }
 
     /* */
@@ -66,7 +66,7 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
             = inflater.inflate(R.layout.fragment_faculty_detail_, container, false)
 
 
-    override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupPresenter()
 
@@ -80,7 +80,7 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         presenter.checkFavoriteButton(facultyId)
 
         toolbar.setNavigationOnClickListener {
-            activity.onBackPressed()
+            activity!!.onBackPressed()
         }
 
         button_university_profile.setOnClickListener {
@@ -122,16 +122,16 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
 
     override fun displaySubjectsInfo(subjects: Map<String, Subject>, keys: List<String>) {
         recyclerview_subjects.apply {
-            adapter = SubjectListAdapter(activity, SubjectAdapterPresenter(subjects, keys))
+            adapter = SubjectListAdapter(context!!, SubjectAdapterPresenter(subjects, keys))
             layoutManager = GridLayoutManager(context, 2)
         }
     }
 
     override fun startComparePointsActivity(facultyId: String)
-            = startActivity(ComparePointsActivity.getStartIntent(activity, facultyId))
+            = startActivity(ComparePointsActivity.getStartIntent(context!!, facultyId))
 
     override fun startUniversityProfileActivity(id: String)
-            = startActivity(UniversityProfileActivity.getStartIntent(activity, id))
+            = startActivity(UniversityProfileActivity.getStartIntent(context!!, id))
 
     override fun addToFavorites() {
         presenter.addOrRemoveFromFavorites(facultyId)

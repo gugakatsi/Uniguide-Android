@@ -16,7 +16,7 @@ import pimpify.gone.R
 class ScoreListAdapter(private val context: Context,private val presenter: ScoreAdapterPresenter)
     : RecyclerView.Adapter<ScoreListAdapter.ViewHolder>() {
 
-    override fun onCreateViewHolder(parent: ViewGroup?, viewType: Int)
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder
             = ViewHolder(LayoutInflater.from(context).inflate(R.layout.item_score, parent, false))
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int)  = presenter.onBindViewHolder(position,holder)

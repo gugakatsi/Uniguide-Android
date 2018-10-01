@@ -12,10 +12,12 @@ import pimpify.gone.R
 /**
  * Created by el on 5/9/17.
  */
-class SubjectListAdapter(private val context: Context,
-                         private val presenter: SubjectAdapterPresenter) : RecyclerView.Adapter<SubjectListAdapter.ViewHolder>() {
+class SubjectListAdapter(
+        private val context: Context,
+        private val presenter: SubjectAdapterPresenter
+) : RecyclerView.Adapter<SubjectListAdapter.ViewHolder>() {
 
-    override fun onCreateViewHolder(parent: ViewGroup?, viewType: Int): ViewHolder
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder
             = ViewHolder(LayoutInflater.from(context).inflate(R.layout.item_list_subject, parent, false))
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) = presenter.onBindViewHolder(holder, position)

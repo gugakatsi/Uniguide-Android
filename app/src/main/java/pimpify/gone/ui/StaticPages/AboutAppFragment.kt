@@ -21,15 +21,14 @@ class AboutAppFragment : Fragment() {
         fun newInstance() = AboutAppFragment()
     }
 
-    override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
 
         val footerElement = Element().setTitle(getString(R.string.footer_text))
                                      .setGravity(Gravity.LEFT)
         val versionElement = Element().setTitle("v 1.0 ბეტა")
 
         /* TODO convert website and those values to res */
-        return AboutPage(activity.baseContext)
+        return AboutPage(context!!)
                     .setCustomFont("fonts/tbc.ttf")
                     .isRTL(false)
                     .setImage(R.drawable.ic_uniguide_logo)

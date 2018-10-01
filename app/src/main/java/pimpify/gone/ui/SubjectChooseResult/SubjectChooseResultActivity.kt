@@ -80,7 +80,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        listState = recyclerview_faculties.layoutManager.onSaveInstanceState()
+        listState = recyclerview_faculties.layoutManager?.onSaveInstanceState()
         outState.putParcelable(LIST_STATE_KEY, listState)
         outState.putParcelableArrayList(LIST_DATA_KEY, facultyListAdapter.getCurrentData())
         //outState.putParcelableArrayList(LIST_ORIGINAL_DATA_KEY, facultiesOriginalData)
@@ -119,12 +119,12 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
         /* change fab visibility on scroll */
         recyclerview_faculties.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrolled(recyclerView: RecyclerView?, dx: Int, dy: Int) {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 presenter.onRecycleViewScroll(dx, dy, isFilterButtonVisible(), isBottomSheetVisible())
             }
 
-            override fun onScrollStateChanged(recyclerView: RecyclerView?, newState: Int) {
-                super.onScrollStateChanged(recyclerView, newState)
+            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                super.onScrollStateChanged(recyclerView!!, newState)
 
                 if (newState == RecyclerView.SCROLL_STATE_IDLE) {
                     presenter.onScrollStateChanged(isFilterButtonVisible(), isBottomSheetVisible())
@@ -178,7 +178,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     override fun onResume() {
         super.onResume()
         if (listState != null) {
-            recyclerview_faculties.layoutManager.onRestoreInstanceState(listState)
+            recyclerview_faculties.layoutManager?.onRestoreInstanceState(listState)
         }
     }
 
@@ -212,7 +212,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
                 .setInterpolator(LinearInterpolator())
                 .setListener(object : Animator.AnimatorListener {
                     override fun onAnimationStart(animation: Animator?) {
-                        button_filter.visibility = View.VISIBLE
+                        button_filter.show()
                     }
                     override fun onAnimationRepeat(animation: Animator?) {}
                     override fun onAnimationCancel(animation: Animator?) {}
@@ -233,7 +233,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
                     override fun onAnimationRepeat(animation: Animator?) {}
                     override fun onAnimationCancel(animation: Animator?) {}
                     override fun onAnimationEnd(animation: Animator?) {
-                        button_filter.visibility = View.GONE
+                        button_filter.hide()
                     }
                 })
                 .start()

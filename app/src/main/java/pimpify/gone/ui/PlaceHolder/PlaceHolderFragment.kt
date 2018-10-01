@@ -14,7 +14,7 @@ import pimpify.gone.ui.Base.BaseFragment
 class PlaceHolderFragment : BaseFragment() {
 
     private val placeHolderType: String by lazy {
-        arguments.getString(ARGUMENT_PLACEHOLDER_TYPE)
+        arguments!!.getString(ARGUMENT_PLACEHOLDER_TYPE)
     }
 
     companion object {

@@ -29,11 +29,11 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
     private lateinit var presenter: UniversityProfilePresenter
 
     private val universityId: String by lazy {
-        arguments.getString(ARGUMENT_UNIVERSITY_ID)
+        arguments!!.getString(ARGUMENT_UNIVERSITY_ID)
     }
 
     private val launchedFromActivity: Boolean by lazy {
-        arguments.getBoolean(ARGUMENT_LAUNCHED_FROM_ACTIVITY)
+        arguments!!.getBoolean(ARGUMENT_LAUNCHED_FROM_ACTIVITY)
     }
 
     private val extractedPalette: HashMap<String,Palette.Swatch> by lazy {
@@ -58,7 +58,7 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
                               savedInstanceState: Bundle?): View
             = inflater.inflate(R.layout.fragment_university_profile, container, false)
 
-    override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupPresenter()
 
@@ -66,12 +66,12 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
         presenter.setupUniversityProfile(universityId)
 
         toolbar.setNavigationOnClickListener {
-            activity.onBackPressed()
+            activity!!.onBackPressed()
         }
 
-        appBar.addOnOffsetChangedListener { appBarLayout, verticalOffSet ->
-            presenter.checkLogoVisibility(appBarLayout.totalScrollRange, verticalOffSet)
-        }
+//        appBar.addOnOffsetChangedListener { appBarLayout, verticalOffSet ->
+//            presenter.checkLogoVisibility(appBarLayout.totalScrollRange, verticalOffSet)
+//        }
 
         button_faculties.setOnClickListener {
             presenter.onFacultiesButtonClicked(universityId)
@@ -106,7 +106,7 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
     }
 
     override fun startUniversityFacultiesActivity(university: String)
-            = startActivity(UniversityFacultiesActivity.getStartIntent(activity, university))
+            = startActivity(UniversityFacultiesActivity.getStartIntent(activity!!, university))
 
     override fun makeToolbarColorfull() = toolbar.setBackgroundColor(extractedPalette["vibrant"]!!.rgb)
 
@@ -144,14 +144,14 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
         view_padding_border.setBackgroundColor(extractedPalette["lightVibrant"]!!.rgb)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            activity.window.statusBarColor = extractedPalette["lightVibrant"]!!.rgb
+            activity!!.window.statusBarColor = extractedPalette["lightVibrant"]!!.rgb
         }
     }
 
     private fun setupTypefaces() {
-        button_faculties.typeface = fontFactory.tbc(activity)
-        text_university_name.typeface = fontFactory.tbc(activity)
-        text_more_info.typeface = fontFactory.tbc(activity) //setting custom type face to info textview
+        button_faculties.typeface = fontFactory.tbc(activity!!)
+        text_university_name.typeface = fontFactory.tbc(activity!!)
+        text_more_info.typeface = fontFactory.tbc(activity!!) //setting custom type face to info textview
     }
 
     private fun Button.setBorderColor(borderColor: Int) {

@@ -30,7 +30,7 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
                               savedInstanceState: Bundle?): View?
             = inflater.inflate(R.layout.fragment_subject_chooser, container, false)
 
-    override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         setupSpinners()
@@ -80,18 +80,18 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
                        .show()
 
     override fun startResultActivity(subject: String, additionalSubject: String, foreign: String) {
-        val intent  = SubjectChooseResultActivity.getStartIntent(context, subject, additionalSubject, foreign)
+        val intent  = SubjectChooseResultActivity.getStartIntent(context!!, subject, additionalSubject, foreign)
         startActivity(intent)
     }
 
     private fun changeButton(title: Int, icon: Int) {
         button_add_subject.text = getString(title)
-        button_add_subject.setCompoundDrawablesWithIntrinsicBounds((ContextCompat.getDrawable(context, icon)),null,null,null)
+        button_add_subject.setCompoundDrawablesWithIntrinsicBounds((ContextCompat.getDrawable(context!!, icon)),null,null,null)
     }
 
     private fun setupSpinners() {
-        val adapterForeign= SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.foreign, "default")
-        val adapterElectiveSubject = SpinnerAdapter(activity, R.layout.item_spinner_gray, R.array.elective_subject, "default")
+        val adapterForeign = SpinnerAdapter(context!!, R.layout.item_spinner_gray, R.array.foreign, "default")
+        val adapterElectiveSubject = SpinnerAdapter(context!!, R.layout.item_spinner_gray, R.array.elective_subject, "default")
 
         spinner_foreign.adapter = adapterForeign
         spinner_elective_subject.adapter = adapterElectiveSubject
