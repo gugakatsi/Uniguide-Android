@@ -29,8 +29,6 @@ import pimpify.gone.ui.Base.BaseActivity
 import android.widget.Toast
 
 
-
-
 class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
     private lateinit var presenter: SubjectChooseResultPresenter
@@ -288,12 +286,22 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
     /* settings up filter BottomSheet view , populating */
     private fun setupFilterView() {
-        val universityAdapter = ArrayAdapter<String>(this, android.R.layout.simple_dropdown_item_1line,
-                resources.getStringArray(R.array.list_universities))
-        val teachingLangAdapter = SpinnerAdapter(this, R.layout.item_spinner,
-                R.array.list_teachingLang, "tbc")
-        val locationAdapter = SpinnerAdapter(this, R.layout.item_spinner,
-                R.array.list_ciites, "tbc")
+        val universityAdapter = ArrayAdapter<String>(
+                this,
+                android.R.layout.simple_dropdown_item_1line,
+                resources.getStringArray(R.array.list_universities)
+        )
+        val teachingLangAdapter = SpinnerAdapter(
+                this, R.layout.item_spinner,
+                R.array.list_teachingLang,
+                "tbc"
+        )
+        val locationAdapter = SpinnerAdapter(
+                this,
+                R.layout.item_spinner,
+                R.array.list_ciites,
+                "tbc"
+        )
 
         textview_university.setAdapter(universityAdapter)
         spinner_location.adapter = locationAdapter
@@ -303,16 +311,29 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     private fun setupRecyclerView(savedInstanceState: Bundle?) {
         /* TODO guga amas shexede xval*/
         facultiesData = when(savedInstanceState) {
-            null -> presenter.getFaculties(subject, additionalSubject, foreignSubject).filter { true } as ArrayList<Faculty>
+            null -> {
+                presenter.getFaculties(
+                    subject,
+                    additionalSubject,
+                    foreignSubject
+                ).filter { true } as ArrayList<Faculty>
+            }
             else -> savedInstanceState.getParcelableArrayList(LIST_DATA_KEY)
         }
 
-        facultiesOriginalData =
-                presenter.getFaculties(subject, additionalSubject, foreignSubject).filter { true } as ArrayList<Faculty>
+        facultiesOriginalData = presenter.getFaculties(
+                                        subject,
+                                        additionalSubject,
+                                        foreignSubject
+                                ).filter { true } as ArrayList<Faculty>
 
+        facultyListAdapter = FacultyListAdapter(
+                this,
+                checkTabletOrPhone(),
+                FacultyAdapterPresenter(facultiesData!!),
+                Glide.with(this)
+        )
 
-        facultyListAdapter = FacultyListAdapter(this, checkTabletOrPhone(),
-                                                    FacultyAdapterPresenter(facultiesData!!), Glide.with(this))
         ViewUtils.setupRecyclerView(this, facultyListAdapter, recyclerview_faculties)
     }
 

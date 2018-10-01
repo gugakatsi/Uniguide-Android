@@ -32,7 +32,7 @@ class MainApplication : Application() {
 
     private fun initCalligraphy() {
         CalligraphyConfig.initDefault(CalligraphyConfig.Builder()
-                .setDefaultFontPath("fonts/AsGramatika.ttf")
+                .setDefaultFontPath("fonts/tbc.ttf")
                 .setFontAttrId(R.attr.fontPath)
                 .build())
     }

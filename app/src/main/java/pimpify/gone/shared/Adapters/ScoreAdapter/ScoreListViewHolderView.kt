@@ -9,14 +9,14 @@ interface ScoreListViewHolderView {
 
     fun setFakulteti(fakulteti: String)
 
-    fun setQartuli(score: Int)
+    fun setQartuli(score: String)
 
-    fun setUnarebi(score: Int)
+    fun setUnarebi(score: String)
 
-    fun setUcxoEna(score: Int)
+    fun setUcxoEna(score: String)
 
     fun setArchevitiSagani(subject: String)
 
-    fun setSakonkursoQula(score: Int)
+    fun setSakonkursoQula(score: String)
 
 }
