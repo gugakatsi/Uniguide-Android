@@ -12,173 +12,211 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <LinearLayout
+            <android.support.design.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_margin="16dp"
                 android:orientation="vertical"
                 android:background="#F7F7F7">
 
-                <Button
-                    android:id="@+id/button_university_profile"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="30dp"
-                    android:layout_marginLeft="19dp"
-                    android:layout_marginRight="5dp"
-                    android:background="@android:color/transparent"
-                    android:drawableRight="@drawable/ic_keyboard_arrow_right_white_24dp"
-                    android:drawablePadding="60dip"
-                    android:gravity="start|center"
-                    android:paddingRight="5dip"
-                    android:paddingLeft="15dip"
-                    android:textColor="#212121"
-                    android:text="უნივერსიტეტის პროფილი"
-                    fontPath="fonts/AsGramatika.ttf" />
+                    android:padding="16dp"
+                    android:orientation="vertical">
 
-                <View
-                    android:id="@+id/view_divider"
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="16dp"
-                    android:layout_marginRight="16dp"
-                    android:background="#757575"
-                    android:padding="5dip"/>
+                    <View
+                        android:id="@+id/view_divider"
+                        android:visibility="gone"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginLeft="16dp"
+                        android:layout_marginRight="16dp"
+                        android:background="#757575"
+                        android:padding="5dip"/>
+
+                    <Button
+                        android:id="@+id/btn_hint_more_info"
+                        style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="დამატებითი მონაცემები"
+                        android:textColor="#000"
+                        app:icon="@drawable/ic_help_white_24dp"/>
+
+                    <Button
+                        android:id="@+id/button_compareScores"
+                        style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="16dp"
+                        android:layout_marginRight="16dp"
+                        android:text="2017 წლის ქულები"
+                        app:icon="@drawable/ic_data_usage_white_24dp"
+                        app:iconPadding="8dp" />
+
+                    <Button
+                        android:id="@+id/button_university_profile"
+                        style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="16dp"
+                        android:layout_marginRight="16dp"
+                        android:text="უნივერსიტეტის პროფილი"
+                        app:icon="@drawable/ic_university_profile_white_24dp"
+                        app:iconPadding="8dp"/>
 
 
-                <Button
-                    android:id="@+id/button_compareScores"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginLeft="19dp"
-                    android:layout_marginRight="5dp"
-                    android:layout_marginBottom="20dp"
-                    android:background="@android:color/transparent"
-                    android:drawableRight="@drawable/ic_keyboard_arrow_right_white_24dp"
-                    android:drawablePadding="60dip"
-                    android:gravity="start|center"
-                    android:paddingRight="5dip"
-                    android:paddingLeft="15dip"
-                    android:text="@string/label_compare_points"
-                    android:textColor="#212121"
-                    fontPath="fonts/AsGramatika.ttf" />
+                </LinearLayout>
 
-            </LinearLayout>
+            </android.support.design.card.MaterialCardView>
 
-            <!-- Overall Info -->
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_faculty"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:layout_marginLeft="5dp"
-                app:iconDrawableId="@drawable/ic_faculty"
-                app:typeface="fonts/tbc.ttf"
-                app:title="ფაკულტეტი"
-                app:subtitle=""/>
-
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_id"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:layout_marginLeft="5dp"
-                app:iconDrawableId="@drawable/ic_id"
-                app:typeface="fonts/tbc.ttf"
-                app:title="პროგრამა"
-                app:subtitle=""/>
-
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_qualification"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:layout_marginLeft="5dp"
-                app:iconDrawableId="@drawable/ic_bookmark"
-                app:typeface="fonts/tbc.ttf"
-                app:title="კვალიფიკაცია"
-                app:subtitle=""/>
-
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_finance"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:layout_marginLeft="5dp"
-                app:iconDrawableId="@drawable/ic_scoreboard"
-                app:typeface="fonts/tbc.ttf"
-                app:title="დაფინანსება"
-                app:subtitle=""/>
-
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_teaching_lang"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:layout_marginLeft="5dp"
-                app:iconDrawableId="@drawable/ic_language"
-                app:typeface="fonts/tbc.ttf"
-                app:title="სწავლების ენა"
-                app:subtitle=""/>
-
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_credits"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:layout_marginLeft="5dp"
-                app:iconDrawableId="@drawable/ic_credit_card"
-                app:typeface="fonts/tbc.ttf"
-                app:title="კრედიტები"
-                app:subtitle=""/>
-
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_places"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:layout_marginLeft="5dp"
-                app:iconDrawableId="@drawable/ic_places"
-                app:typeface="fonts/tbc.ttf"
-                app:title="ადგილები"
-                app:subtitle=""/>
-
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_price"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:layout_marginLeft="5dp"
-                app:iconDrawableId="@drawable/ic_wallet"
-                app:typeface="fonts/tbc.ttf"
-                app:title="გადასახადი"
-                app:subtitle=""/>
-
-            <!-- subjects -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_marginLeft="25dp"
-                fontPath="fonts/AsGramatika.ttf"
-                android:text="პრიორიტეტები"
-                android:textColor="#000"/>
-
-            <View
-                android:layout_width="130dp"
-                android:layout_height="1dp"
-                android:layout_marginTop="1dp"
-                android:layout_marginBottom="3dp"
-                android:layout_marginLeft="25dp"
-                android:background="#000" />
-
-            <android.support.v7.widget.RecyclerView
-                android:id="@+id/recyclerview_subjects"
+            <android.support.design.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="15dp"
-                android:layout_marginBottom="10dp"
-                app:layoutManager="GridLayoutManager" />
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:orientation="vertical">
+
+                    <Button
+                        android:id="@+id/btn_hint_details"
+                        style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ზოგადი დეტალები"
+                        android:textColor="#000"
+                        app:icon="@drawable/ic_help_white_24dp"/>
+
+                    <!-- Overall Info -->
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_faculty"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginLeft="5dp"
+                        app:iconDrawableId="@drawable/ic_faculty"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="ფაკულტეტი"
+                        app:subtitle=""/>
+
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_id"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginLeft="5dp"
+                        app:iconDrawableId="@drawable/ic_id"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="პროგრამა"
+                        app:subtitle=""/>
+
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_qualification"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginLeft="5dp"
+                        app:iconDrawableId="@drawable/ic_bookmark"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="კვალიფიკაცია"
+                        app:subtitle=""/>
+
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_finance"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginLeft="5dp"
+                        app:iconDrawableId="@drawable/ic_scoreboard"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="დაფინანსება"
+                        app:subtitle=""/>
+
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_teaching_lang"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginLeft="5dp"
+                        app:iconDrawableId="@drawable/ic_language"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="სწავლების ენა"
+                        app:subtitle=""/>
+
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_credits"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginLeft="5dp"
+                        app:iconDrawableId="@drawable/ic_credit_card"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="კრედიტები"
+                        app:subtitle=""/>
+
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_places"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginLeft="5dp"
+                        app:iconDrawableId="@drawable/ic_places"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="ადგილები"
+                        app:subtitle=""/>
+
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_price"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginLeft="5dp"
+                        app:iconDrawableId="@drawable/ic_wallet"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="გადასახადი"
+                        app:subtitle=""/>
+
+                </LinearLayout>
+            </android.support.design.card.MaterialCardView>
+
+            <android.support.design.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- subjects -->
+                    <Button
+                        android:id="@+id/btn_hint_priority"
+                        style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="პრიორიტეტები"
+                        android:textColor="#000"
+                        app:icon="@drawable/ic_help_white_24dp"/>
+
+                    <android.support.v7.widget.RecyclerView
+                        android:id="@+id/recyclerview_subjects"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="15dp"
+                        android:layout_marginBottom="10dp"
+                        app:layoutManager="GridLayoutManager" />
+
+                </LinearLayout>
+            </android.support.design.card.MaterialCardView>
 
         </LinearLayout>
     </android.support.v4.widget.NestedScrollView>

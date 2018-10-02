@@ -22,7 +22,7 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/fab_margin"
         android:scaleType="fitCenter"
-        android:src="@drawable/ic_filter_list_white_24dp"
+        android:src="@drawable/ic_filter_list_white_new_24dp"
         app:elevation="15dp"
         app:backgroundTint="#03A9F4"
         app:borderWidth="0dp" />

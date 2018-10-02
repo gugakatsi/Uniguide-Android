@@ -66,12 +66,12 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
 
     override fun showSpinner() {
         spinner_additional_subject.visibility = View.VISIBLE
-        changeButton(R.string.action_remove_subject,R.drawable.ic_delete_cross)
+        changeButton(R.string.action_remove_subject,R.drawable.ic_remove_remove_24dp)
     }
 
     override fun dismissSpinner() {
         spinner_additional_subject.visibility = View.GONE
-        changeButton(R.string.action_add_subject,R.drawable.ic_plus_resized)
+        changeButton(R.string.action_add_subject,R.drawable.ic_add_white_24dp)
     }
 
     override fun showError(message: String)
@@ -90,8 +90,8 @@ class SubjectChooserFragment : Fragment(),SubjectChooserView {
     }
 
     private fun setupSpinners() {
-        val adapterForeign = SpinnerAdapter(context!!, R.layout.item_spinner_gray, R.array.foreign, "default")
-        val adapterElectiveSubject = SpinnerAdapter(context!!, R.layout.item_spinner_gray, R.array.elective_subject, "default")
+        val adapterForeign = SpinnerAdapter(context!!, R.layout.item_spinner_gray, R.array.foreign, "tbc")
+        val adapterElectiveSubject = SpinnerAdapter(context!!, R.layout.item_spinner_gray, R.array.elective_subject, "tbc")
 
         spinner_foreign.adapter = adapterForeign
         spinner_elective_subject.adapter = adapterElectiveSubject

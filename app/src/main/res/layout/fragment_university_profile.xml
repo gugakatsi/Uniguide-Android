@@ -129,94 +129,130 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Overall Info -->
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_university_name"
-                android:layout_width="wrap_content"
+            <android.support.design.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <Button
+                        android:id="@+id/btn_hint_uni_info"
+                        style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ზოგადი დეტალები"
+                        android:textColor="#000"
+                        app:icon="@drawable/ic_help_white_24dp"/>
+
+                    <!-- Overall Info -->
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_university_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="20dp"
+                        app:iconDrawableId="@drawable/ic_info_outline_black_24dp"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="დასახელება"
+                        app:subtitle="რაღაც ფაკულტეტი" />
+
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_programa"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="5dp"
+                        app:iconDrawableId="@drawable/ic_id"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="პროგრამის ინდექსი (პირველი 3 ციფრი)"
+                        app:subtitle="რაღაც ფაკულტეტი" />
+
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_address"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="5dp"
+                        app:iconDrawableId="@drawable/ic_location"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="მისამართი"
+                        app:subtitle="რაღაც ფაკულტეტი" />
+
+
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_phone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="5dp"
+                        app:iconDrawableId="@drawable/ic_phone"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="ტელეფონი"
+                        app:subtitle="რაღაც ფაკულტეტი" />
+
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_website"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="5dp"
+                        app:iconDrawableId="@drawable/ic_web"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="ვებსაიტი"
+                        app:subtitle="რაღაც ფაკულტეტი" />
+
+
+                    <pimpify.detailview.SubtitleView
+                        android:id="@+id/info_email"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="5dp"
+                        app:iconDrawableId="@drawable/ic_mail"
+                        app:typeface="fonts/tbc.ttf"
+                        app:title="ელ-ფოსტა"
+                        app:subtitle="რაღაც ფაკულტეტი" />
+
+
+                </LinearLayout>
+            </android.support.design.card.MaterialCardView>
+
+            <android.support.design.card.MaterialCardView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="5dp"
-                android:layout_marginTop="20dp"
-                app:iconDrawableId="@drawable/ic_info_outline_black_24dp"
-                app:typeface="fonts/tbc.ttf"
-                app:title="დასახელება"
-                app:subtitle="რაღაც ფაკულტეტი" />
+                android:layout_margin="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:orientation="vertical">
 
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_programa"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="5dp"
-                android:layout_marginTop="5dp"
-                app:iconDrawableId="@drawable/ic_id"
-                app:typeface="fonts/tbc.ttf"
-                app:title="პროგრამის ინდექსი (პირველი 3 ციფრი)"
-                app:subtitle="რაღაც ფაკულტეტი" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:textColor="#000"
+                        android:text="დამატებითი ინფო" />
 
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_address"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="5dp"
-                android:layout_marginTop="5dp"
-                app:iconDrawableId="@drawable/ic_location"
-                app:typeface="fonts/tbc.ttf"
-                app:title="მისამართი"
-                app:subtitle="რაღაც ფაკულტეტი" />
+                    <TextView
+                        android:id="@+id/text_more_info"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginRight="25dp"
+                        android:layout_marginBottom="10dp"
+                        android:padding="5dip"
+                        android:textSize="13sp"
+                        app:typeface="fonts/tbc.ttf" />
 
-
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_phone"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="5dp"
-                android:layout_marginTop="5dp"
-                app:iconDrawableId="@drawable/ic_phone"
-                app:typeface="fonts/tbc.ttf"
-                app:title="ტელეფონი"
-                app:subtitle="რაღაც ფაკულტეტი" />
-
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_website"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="5dp"
-                android:layout_marginTop="5dp"
-                app:iconDrawableId="@drawable/ic_web"
-                app:typeface="fonts/tbc.ttf"
-                app:title="ვებსაიტი"
-                app:subtitle="რაღაც ფაკულტეტი" />
-
-
-            <pimpify.detailview.SubtitleView
-                android:id="@+id/info_email"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="5dp"
-                android:layout_marginTop="5dp"
-                app:iconDrawableId="@drawable/ic_mail"
-                app:typeface="fonts/tbc.ttf"
-                app:title="ელ-ფოსტა"
-                app:subtitle="რაღაც ფაკულტეტი" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="25dp"
-                android:textColor="#000"
-                android:textStyle="bold"
-                android:text="დამატებითი ინფო : " />
-
-            <TextView
-                android:id="@+id/text_more_info"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginBottom="10dp"
-                android:padding="5dip"
-                android:textSize="13sp"
-                app:typeface="fonts/tbc.ttf" />
+                </LinearLayout>
+            </android.support.design.card.MaterialCardView>
 
         </LinearLayout>
 

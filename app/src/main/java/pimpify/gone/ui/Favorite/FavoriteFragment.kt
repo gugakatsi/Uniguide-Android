@@ -90,15 +90,19 @@ class FavoriteFragment : Fragment(),FavoriteView {
     }
 
     override fun setupRecyclerView(favoriteFaculties: ArrayList<Faculty>) {
-        val adapter = FacultyListAdapter(activity as AppCompatActivity, false,
-                                        FacultyAdapterPresenter(favoriteFaculties, true), Glide.with(this))
+        val adapter = FacultyListAdapter(
+                activity as AppCompatActivity,
+                false,
+                FacultyAdapterPresenter(favoriteFaculties, true), Glide.with(this)
+        )
         ViewUtils.setupRecyclerView(context!!, adapter, recyclerview_favorite_faculties)
     }
 
+    // could not be hmore happy ?
     override fun setNotFoundFragment() {
-        activity!!.supportFragmentManager.beginTransaction()
-                        .replace(R.id.container, PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_NOT_FOUND))
-                        .commit()
+        activity?.supportFragmentManager?.beginTransaction()
+                        ?.replace(R.id.container, PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_NOT_FOUND))
+                        ?.commit()
     }
 
     override fun startShareIntent(list: String) = SocialUtils.shareOnSocialMedia(activity!!, list)
@@ -106,13 +110,13 @@ class FavoriteFragment : Fragment(),FavoriteView {
     // TODO
     override fun openPermissionSettings() {
         val snackbar = Snackbar.make(container, "გასაზიარებლად საჭიროა თქვენი \'ნებართვა\'", Snackbar.LENGTH_INDEFINITE)
-                            .setAction("პარამეტრები", {
-                                val uri = Uri.fromParts("package", activity!!.packageName, null)
+                            .setAction("პარამეტრები") {
+                                val uri = Uri.fromParts("package", activity?.packageName, null)
                                 val intent = Intent()
                                         .setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
                                         .setData(uri)
                                 startActivity(intent)
-                            })
+                            }
 
         val snackbarView = snackbar.view
         val snackTextView = snackbarView.findViewById<View>(android.support.design.R.id.snackbar_text) as TextView
