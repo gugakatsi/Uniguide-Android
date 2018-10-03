@@ -33,7 +33,7 @@ object dialogFactory {
                         .positiveColor(Color.rgb(33,200,255))
                         .negativeColor(Color.BLUE)
                         .positiveText(POSITIVE_ANSWER)
-                        .onPositive { _, _ ->  onPositiveClick }
+                        .onPositive { _, _ ->  onPositiveClick() }
 
     fun confirmationDialog(context: Context,title: String): MaterialDialog.Builder
             = MaterialDialog.Builder(context)

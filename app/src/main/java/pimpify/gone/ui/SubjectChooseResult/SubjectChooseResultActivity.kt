@@ -269,8 +269,12 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
         //textview_price.setText("")
         //textview_space.setText("")
         //textview_university.setText("")
+        textview_university.setText("")
+        seekbar_price.progress = 0
+        seekbar_space.progress = 0
         spinner_location.setSelection(0)
         spinner_teaching_lang.setSelection(0)
+        Toast.makeText(this@SubjectChooseResultActivity, "ფილტრი გაუქმებულია", Toast.LENGTH_SHORT).show()
     }
 
     /* Getters for filter bottom sheet values */

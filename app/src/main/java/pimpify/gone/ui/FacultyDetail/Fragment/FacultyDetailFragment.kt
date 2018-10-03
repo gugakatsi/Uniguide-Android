@@ -16,6 +16,7 @@ import pimpify.gone.data.Models.Faculty.Subject
 import pimpify.gone.shared.Adapters.SubjectAdapter.SubjectAdapterPresenter
 import pimpify.gone.shared.Adapters.SubjectAdapter.SubjectListAdapter
 import pimpify.gone.shared.mappers.Mapper
+import pimpify.gone.shared.utils.dialogFactory
 import pimpify.gone.ui.ComparePoints.ComparePointsActivity
 import pimpify.gone.ui.FacultyDetail.FacultyDetailPresenter
 import pimpify.gone.ui.FacultyDetail.FacultyDetailView
@@ -94,6 +95,24 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         button_add_to_favorite.setOnClickListener {
             presenter.addOrRemoveFromFavorites(facultyId)
         }
+
+        btn_hint_details.setOnClickListener {
+            dialogFactory.errorDialog(context!!,"")
+                    .onAny{_,_->  }
+                    .show()
+        }
+
+        btn_hint_priority.setOnClickListener {
+            dialogFactory.errorDialog(context!!,"საგნები რომლის ჩაბარებითაც შეგიძლიათ მოხვდეთ მოცმეულ ფაკულტეტზე")
+                    .onAny{_,_->  }
+                    .show()
+        }
+
+        btn_hint_more_info.setOnClickListener {
+            dialogFactory.errorDialog(context!!,"აქ შეგიძლიათ ნახოთ გასულ წელს აბიტურიენტების ქულები ან დამატებითი ინფო უნივერსიტეტზე")
+                    .onAny{_,_->  }
+                    .show()
+        }
     }
 
     override fun onDestroy() {
@@ -123,7 +142,7 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
     override fun displaySubjectsInfo(subjects: Map<String, Subject>, keys: List<String>) {
         recyclerview_subjects.apply {
             adapter = SubjectListAdapter(context!!, SubjectAdapterPresenter(subjects, keys))
-            layoutManager = GridLayoutManager(context, 2)
+            layoutManager = GridLayoutManager(context!!, 2)
         }
     }
 

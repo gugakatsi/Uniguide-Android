@@ -93,17 +93,19 @@
                         android:text="რაცა უნივერსიტეტი ლელე"
                         android:maxLines="2"/>
 
-                    <Button
+                    <android.support.design.button.MaterialButton
                         android:id="@+id/button_faculties"
                         android:layout_width="wrap_content"
-                        android:layout_height="35dp"
+                        android:layout_height="45dp"
                         android:layout_marginTop="5dp"
                         android:layout_gravity="center_horizontal"
-                        android:background="@android:color/transparent"
                         android:drawableRight="@drawable/ic_keyboard_arrow_right_really_white_24dp"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:padding="5dip"
                         android:textColor="#fff"
-                        android:text="ფაკულტეტები"/>
+                        android:text="ფაკულტეტები"
+                        app:strokeWidth="2dp"
+                        android:drawableEnd="@drawable/ic_keyboard_arrow_right_really_white_24dp" />
                 </LinearLayout>
             </FrameLayout>
 
@@ -249,6 +251,7 @@
                         android:layout_marginBottom="10dp"
                         android:padding="5dip"
                         android:textSize="13sp"
+                        android:maxLines="50"
                         app:typeface="fonts/tbc.ttf" />
 
                 </LinearLayout>

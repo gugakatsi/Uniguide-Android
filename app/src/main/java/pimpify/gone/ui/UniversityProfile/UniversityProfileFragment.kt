@@ -1,9 +1,11 @@
 package pimpify.gone.ui.UniversityProfile
 
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
+import android.support.design.button.MaterialButton
 import android.support.v4.app.Fragment
 import android.support.v7.graphics.Palette
 import android.view.LayoutInflater
@@ -19,6 +21,10 @@ import pimpify.gone.shared.utils.ViewUtils
 import pimpify.gone.shared.utils.fontFactory
 import pimpify.gone.ui.Base.BaseFragment
 import pimpify.gone.ui.UniversityProfileFaculties.UniversityFacultiesActivity
+import android.opengl.ETC1.getHeight
+import android.support.design.widget.AppBarLayout
+
+
 
 
 /**
@@ -69,9 +75,9 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
             activity!!.onBackPressed()
         }
 
-//        appBar.addOnOffsetChangedListener { appBarLayout, verticalOffSet ->
-//            presenter.checkLogoVisibility(appBarLayout.totalScrollRange, verticalOffSet)
-//        }
+        appBar.addOnOffsetChangedListener(AppBarLayout.OnOffsetChangedListener { appBarLayout, verticalOffset ->
+            presenter.checkLogoVisibility(appBarLayout.totalScrollRange, verticalOffset)
+        })
 
         button_faculties.setOnClickListener {
             presenter.onFacultiesButtonClicked(universityId)
@@ -105,8 +111,16 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
         text_more_info.text = universityInfo.Info
     }
 
-    override fun startUniversityFacultiesActivity(university: String)
-            = startActivity(UniversityFacultiesActivity.getStartIntent(activity!!, university))
+    override fun startUniversityFacultiesActivity(university: String) {
+        startActivity(
+                UniversityFacultiesActivity.getStartIntent(
+                        activity!!,
+                        university,
+                        universityId,
+                        extractedPalette["vibrant"]!!.rgb
+                )
+        )
+    }
 
     override fun makeToolbarColorfull() = toolbar.setBackgroundColor(extractedPalette["vibrant"]!!.rgb)
 
@@ -139,7 +153,7 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
     }
 
     private fun setupColorPalette() {
-        button_faculties.setBorderColor(extractedPalette["lightVibrant"]!!.rgb)
+        button_faculties.strokeColor = ColorStateList.valueOf(extractedPalette["lightVibrant"]!!.rgb)
         view_padding.setBackgroundColor(extractedPalette["vibrant"]!!.rgb)
         view_padding_border.setBackgroundColor(extractedPalette["lightVibrant"]!!.rgb)
 
@@ -152,15 +166,6 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
         button_faculties.typeface = fontFactory.tbc(activity!!)
         text_university_name.typeface = fontFactory.tbc(activity!!)
         text_more_info.typeface = fontFactory.tbc(activity!!) //setting custom type face to info textview
-    }
-
-    private fun Button.setBorderColor(borderColor: Int) {
-        val drawable = GradientDrawable()
-        drawable.shape = GradientDrawable.RECTANGLE
-        drawable.cornerRadius = 9f
-        drawable.setStroke(4, borderColor)
-        drawable.setColor(Color.TRANSPARENT)
-        this.setBackgroundDrawable(drawable)
     }
 
 }
