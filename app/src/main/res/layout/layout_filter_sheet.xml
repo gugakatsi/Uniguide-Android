@@ -41,9 +41,9 @@
             />
 
         <android.support.v7.widget.AppCompatSpinner
-            style="@style/filter_textview"
+            style="@style/filter_spinner"
             android:id="@+id/spinner_teaching_lang"
-            android:layout_width="wrap_content"
+            android:layout_width="50dp"
             android:layout_marginTop="10dp"
             android:layout_weight="1"
             app:backgroundTint="#000"
@@ -63,12 +63,12 @@
             />
 
         <android.support.v7.widget.AppCompatSpinner
-            style="@style/filter_textview"
+            style="@style/filter_spinner"
             android:id="@+id/spinner_location"
-            android:layout_width="wrap_content"
+            android:layout_width="50dp"
             android:layout_weight="1"
             app:backgroundTint="#000"
-            />
+        />
     </LinearLayout>
 
     <android.support.design.widget.TextInputLayout

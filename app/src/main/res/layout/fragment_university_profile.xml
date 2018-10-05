@@ -93,18 +93,16 @@
                         android:text="რაცა უნივერსიტეტი ლელე"
                         android:maxLines="2"/>
 
-                    <android.support.design.button.MaterialButton
+                    <android.support.v7.widget.AppCompatButton
                         android:id="@+id/button_faculties"
                         android:layout_width="wrap_content"
-                        android:layout_height="45dp"
+                        android:layout_height="35dp"
                         android:layout_marginTop="5dp"
                         android:layout_gravity="center_horizontal"
                         android:drawableRight="@drawable/ic_keyboard_arrow_right_really_white_24dp"
-                        style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:padding="5dip"
                         android:textColor="#fff"
                         android:text="ფაკულტეტები"
-                        app:strokeWidth="2dp"
                         android:drawableEnd="@drawable/ic_keyboard_arrow_right_really_white_24dp" />
                 </LinearLayout>
             </FrameLayout>
@@ -131,7 +129,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <android.support.design.card.MaterialCardView
+            <android.support.v7.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_margin="16dp">
@@ -222,9 +220,9 @@
 
 
                 </LinearLayout>
-            </android.support.design.card.MaterialCardView>
+            </android.support.v7.widget.CardView>
 
-            <android.support.design.card.MaterialCardView
+            <android.support.v7.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="16dp">
@@ -255,7 +253,7 @@
                         app:typeface="fonts/tbc.ttf" />
 
                 </LinearLayout>
-            </android.support.design.card.MaterialCardView>
+            </android.support.v7.widget.CardView>
 
         </LinearLayout>
 

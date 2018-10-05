@@ -153,7 +153,7 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
     }
 
     private fun setupColorPalette() {
-        button_faculties.strokeColor = ColorStateList.valueOf(extractedPalette["lightVibrant"]!!.rgb)
+        button_faculties.setBorderColor(extractedPalette["lightVibrant"]!!.rgb)
         view_padding.setBackgroundColor(extractedPalette["vibrant"]!!.rgb)
         view_padding_border.setBackgroundColor(extractedPalette["lightVibrant"]!!.rgb)
 
@@ -166,6 +166,15 @@ class UniversityProfileFragment : BaseFragment(),UniversityProfileView {
         button_faculties.typeface = fontFactory.tbc(activity!!)
         text_university_name.typeface = fontFactory.tbc(activity!!)
         text_more_info.typeface = fontFactory.tbc(activity!!) //setting custom type face to info textview
+    }
+
+    private fun Button.setBorderColor(borderColor: Int) {
+        val drawable = GradientDrawable()
+        drawable.shape = GradientDrawable.RECTANGLE
+        drawable.cornerRadius = 9f
+        drawable.setStroke(4, borderColor)
+        drawable.setColor(Color.TRANSPARENT)
+        this.setBackgroundDrawable(drawable)
     }
 
 }

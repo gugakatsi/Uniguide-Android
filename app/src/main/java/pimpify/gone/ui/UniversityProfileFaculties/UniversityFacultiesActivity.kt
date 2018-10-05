@@ -59,7 +59,6 @@ class UniversityFacultiesActivity : BaseActivity(), UniversityFacultiesView {
         presenter.getUniversityFaculties(universityName)
 
         // sorry mvp
-
         cardview_uni_panel.setBackgroundColor(color)
         text_university.text = "${universityName}-ის ყველა ფაკულტეტი"
         ViewUtils.setImageWithGlide(this, Mapper.getLogo(universityId), image_university_logo)

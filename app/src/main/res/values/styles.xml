@@ -79,13 +79,19 @@
         <item name="android:layout_marginRight">16dp</item>
         <item name="android:layout_marginTop">16dp</item>
         <item name="android:layout_marginBottom">16dp</item>
-        <item name="android:padding">1dip</item>
     </style>
 
     <style name="filter_textview">
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">#212121</item>
         <item name="fontPath">fonts/tbc.ttf</item>
+    </style>
+
+    <style name="filter_spinner" parent="@style/Widget.AppCompat.Spinner.Underlined">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#212121</item>
+        <item name="fontPath">fonts/tbc.ttf</item>
+        <item name="android:theme">@style/ThemeSpinner</item>
     </style>
 
     <style name="filter_autocomplete">
