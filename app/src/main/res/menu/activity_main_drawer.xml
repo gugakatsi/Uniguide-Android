@@ -4,7 +4,7 @@
     <group android:checkableBehavior="single">
         <item
             android:id="@+id/nav_subject_chooser"
-            android:icon="@drawable/ic_format_list_bulleted_black_24dp"
+            android:icon="@drawable/ic_playlist_add_check_black_24dp"
             android:title="საგნების არჩევა" />
         <item
             android:id="@+id/nav_favorite"

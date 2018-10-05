@@ -68,12 +68,13 @@ class SubjectChooseResultPresenter(private val databaseInteractor: FacultyDbInte
         val isFilteringRequired = maxPrice != 0 || minSpace != 0 || teachingLang != "" || location != ""  || view?.getUniversity() != ""
 
         if (isFilteringRequired) {
-            val filterForm = FilterForm(teachingLang!!,
-                                        location!!,
-                                        view?.getUniversity()!!,
-                                        maxPrice,
-                                        minSpace)
-
+            val filterForm = FilterForm(
+                    teachingLang!!,
+                    location!!,
+                    view?.getUniversity()!!,
+                    maxPrice,
+                    minSpace
+            )
             view?.resetRecyclerViewData()
             view?.animateRecyclerview()
             view?.filterRecyclerViewData(filterForm)

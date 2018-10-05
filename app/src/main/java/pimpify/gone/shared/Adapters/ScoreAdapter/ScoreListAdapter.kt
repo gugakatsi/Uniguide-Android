@@ -16,7 +16,7 @@ import pimpify.gone.R
 class ScoreListAdapter(private val context: Context,private val presenter: ScoreAdapterPresenter)
     : RecyclerView.Adapter<ScoreListAdapter.ViewHolder>() {
 
-    override fun onCreateViewHolder(parent: ViewGroup?, viewType: Int)
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder
             = ViewHolder(LayoutInflater.from(context).inflate(R.layout.item_score, parent, false))
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int)  = presenter.onBindViewHolder(position,holder)
@@ -29,15 +29,15 @@ class ScoreListAdapter(private val context: Context,private val presenter: Score
             itemView.textview_fakulteti.visibility = View.VISIBLE
         }
 
-        override fun setQartuli(score: Int) {
+        override fun setQartuli(score: String) {
             itemView.textview_georgian_native.text = Html.fromHtml("<b>ქართული</b> $score")
         }
 
-        override fun setUnarebi(score: Int) {
+        override fun setUnarebi(score: String) {
             itemView.textview_unarebi.text = Html.fromHtml("<b>უნარები</b> $score")
         }
 
-        override fun setUcxoEna(score: Int) {
+        override fun setUcxoEna(score: String) {
             itemView.textview_foreign.text = Html.fromHtml("<b>უცხოენა</b> $score")
         }
 
@@ -45,7 +45,7 @@ class ScoreListAdapter(private val context: Context,private val presenter: Score
             itemView.textview_chosen_subject.text = Html.fromHtml("<b>არჩევითი საგანი/ქულა</b> $subject")
         }
 
-        override fun setSakonkursoQula(score: Int) {
+        override fun setSakonkursoQula(score: String) {
             itemView.textview_concurrency_score.text = Html.fromHtml("<b>საკონკურსო ქულა</b> $score")
         }
 

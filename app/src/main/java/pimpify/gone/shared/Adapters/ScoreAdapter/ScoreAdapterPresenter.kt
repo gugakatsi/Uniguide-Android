@@ -19,7 +19,7 @@ class ScoreAdapterPresenter(private val scores: ArrayList<Score>) {
         view.setQartuli(currentScore.Qartuli)
         view.setUnarebi(currentScore.Unarebi)
         view.setUcxoEna(currentScore.UcxoEna)
-        view.setArchevitiSagani("${currentScore.Archeviti} ${currentScore.ArchevitiQula}")
+        view.setArchevitiSagani("${currentScore.ArchevitiSagani} ${currentScore.Archeviti}")
         view.setSakonkursoQula(currentScore.SakonkursoQula)
     }
 

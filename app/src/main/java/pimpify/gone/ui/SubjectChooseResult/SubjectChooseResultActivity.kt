@@ -29,8 +29,6 @@ import pimpify.gone.ui.Base.BaseActivity
 import android.widget.Toast
 
 
-
-
 class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
     private lateinit var presenter: SubjectChooseResultPresenter
@@ -82,7 +80,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        listState = recyclerview_faculties.layoutManager.onSaveInstanceState()
+        listState = recyclerview_faculties.layoutManager?.onSaveInstanceState()
         outState.putParcelable(LIST_STATE_KEY, listState)
         outState.putParcelableArrayList(LIST_DATA_KEY, facultyListAdapter.getCurrentData())
         //outState.putParcelableArrayList(LIST_ORIGINAL_DATA_KEY, facultiesOriginalData)
@@ -121,12 +119,12 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
         /* change fab visibility on scroll */
         recyclerview_faculties.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrolled(recyclerView: RecyclerView?, dx: Int, dy: Int) {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 presenter.onRecycleViewScroll(dx, dy, isFilterButtonVisible(), isBottomSheetVisible())
             }
 
-            override fun onScrollStateChanged(recyclerView: RecyclerView?, newState: Int) {
-                super.onScrollStateChanged(recyclerView, newState)
+            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                super.onScrollStateChanged(recyclerView!!, newState)
 
                 if (newState == RecyclerView.SCROLL_STATE_IDLE) {
                     presenter.onScrollStateChanged(isFilterButtonVisible(), isBottomSheetVisible())
@@ -180,7 +178,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     override fun onResume() {
         super.onResume()
         if (listState != null) {
-            recyclerview_faculties.layoutManager.onRestoreInstanceState(listState)
+            recyclerview_faculties.layoutManager?.onRestoreInstanceState(listState)
         }
     }
 
@@ -214,7 +212,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
                 .setInterpolator(LinearInterpolator())
                 .setListener(object : Animator.AnimatorListener {
                     override fun onAnimationStart(animation: Animator?) {
-                        button_filter.visibility = View.VISIBLE
+                        button_filter.show()
                     }
                     override fun onAnimationRepeat(animation: Animator?) {}
                     override fun onAnimationCancel(animation: Animator?) {}
@@ -235,7 +233,7 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
                     override fun onAnimationRepeat(animation: Animator?) {}
                     override fun onAnimationCancel(animation: Animator?) {}
                     override fun onAnimationEnd(animation: Animator?) {
-                        button_filter.visibility = View.GONE
+                        button_filter.hide()
                     }
                 })
                 .start()
@@ -271,8 +269,12 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
         //textview_price.setText("")
         //textview_space.setText("")
         //textview_university.setText("")
+        textview_university.setText("")
+        seekbar_price.progress = 0
+        seekbar_space.progress = 0
         spinner_location.setSelection(0)
         spinner_teaching_lang.setSelection(0)
+        Toast.makeText(this@SubjectChooseResultActivity, "ფილტრი გაუქმებულია", Toast.LENGTH_SHORT).show()
     }
 
     /* Getters for filter bottom sheet values */
@@ -288,12 +290,22 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
 
     /* settings up filter BottomSheet view , populating */
     private fun setupFilterView() {
-        val universityAdapter = ArrayAdapter<String>(this, android.R.layout.simple_dropdown_item_1line,
-                resources.getStringArray(R.array.list_universities))
-        val teachingLangAdapter = SpinnerAdapter(this, R.layout.item_spinner,
-                R.array.list_teachingLang, "tbc")
-        val locationAdapter = SpinnerAdapter(this, R.layout.item_spinner,
-                R.array.list_ciites, "tbc")
+        val universityAdapter = ArrayAdapter<String>(
+                this,
+                android.R.layout.simple_dropdown_item_1line,
+                resources.getStringArray(R.array.list_universities)
+        )
+        val teachingLangAdapter = SpinnerAdapter(
+                this, R.layout.item_spinner,
+                R.array.list_teachingLang,
+                "tbc"
+        )
+        val locationAdapter = SpinnerAdapter(
+                this,
+                R.layout.item_spinner,
+                R.array.list_ciites,
+                "tbc"
+        )
 
         textview_university.setAdapter(universityAdapter)
         spinner_location.adapter = locationAdapter
@@ -303,16 +315,29 @@ class SubjectChooseResultActivity : BaseActivity(),SubjectChooseResultView {
     private fun setupRecyclerView(savedInstanceState: Bundle?) {
         /* TODO guga amas shexede xval*/
         facultiesData = when(savedInstanceState) {
-            null -> presenter.getFaculties(subject, additionalSubject, foreignSubject).filter { true } as ArrayList<Faculty>
+            null -> {
+                presenter.getFaculties(
+                    subject,
+                    additionalSubject,
+                    foreignSubject
+                ).filter { true } as ArrayList<Faculty>
+            }
             else -> savedInstanceState.getParcelableArrayList(LIST_DATA_KEY)
         }
 
-        facultiesOriginalData =
-                presenter.getFaculties(subject, additionalSubject, foreignSubject).filter { true } as ArrayList<Faculty>
+        facultiesOriginalData = presenter.getFaculties(
+                                        subject,
+                                        additionalSubject,
+                                        foreignSubject
+                                ).filter { true } as ArrayList<Faculty>
 
+        facultyListAdapter = FacultyListAdapter(
+                this,
+                checkTabletOrPhone(),
+                FacultyAdapterPresenter(facultiesData!!),
+                Glide.with(this)
+        )
 
-        facultyListAdapter = FacultyListAdapter(this, checkTabletOrPhone(),
-                                                    FacultyAdapterPresenter(facultiesData!!), Glide.with(this))
         ViewUtils.setupRecyclerView(this, facultyListAdapter, recyclerview_faculties)
     }
 

@@ -1,6 +1,7 @@
 <android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/bg"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#DBDFE8"
@@ -22,7 +23,7 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/fab_margin"
         android:scaleType="fitCenter"
-        android:src="@drawable/ic_filter_list_white_24dp"
+        android:src="@drawable/ic_filter_list_white_new_24dp"
         app:elevation="15dp"
         app:backgroundTint="#03A9F4"
         app:borderWidth="0dp" />

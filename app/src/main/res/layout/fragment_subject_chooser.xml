@@ -4,10 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#FFF"
     android:orientation="vertical"
     android:animateLayoutChanges="true"
     tools:ignore="MissingPrefix"
-    tools:context="pimpify.gone.ui.SubjectChooser.SubjectChooserFragment">
+    tools:context="pimpify.gone.ui.SubjectChooser.SubjectChooserFragment"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <TextView
         android:id="@+id/text_choose_subjects"
@@ -44,7 +46,7 @@
         android:id="@+id/text_georgian_native"
         style="@style/spinner_disabled"
         android:text="ქართული ენა"
-        fontPath="fonts/AsGramatika.ttf"
+        fontPath="fonts/tbc.ttf"
         />
 
     <View style="@style/spinner_disabled_underline"/>
@@ -54,7 +56,7 @@
         style="@style/spinner_disabled"
         android:layout_marginTop="25dp"
         android:text="უნარები"
-        fontPath="fonts/AsGramatika.ttf"/>
+        fontPath="fonts/tbc.ttf"/>
 
     <View style="@style/spinner_disabled_underline"/>
 
@@ -73,19 +75,20 @@
 
     <Button
         android:id="@+id/button_add_subject"
-        style="@style/subject_button"
-        android:layout_margin="10dp"
-        android:background="@drawable/btn_add"
-        android:drawableLeft="@drawable/ic_plus_resized"
-        android:drawablePadding="8dip"
-        android:paddingLeft="70dip"
-        android:paddingRight="70dip"
-        android:text="@string/action_add_subject" />
+        style="@style/Widget.MaterialComponents.Button.Icon"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="საგნის დამატება"
+        app:icon="@drawable/ic_add_white_24dp"/>
 
     <Button
         android:id="@+id/button_submit"
-        style="@style/subject_button"
-        android:background="@drawable/btn_submit"
-        android:text="@string/action_submit_subjects" />
+        style="@style/Widget.MaterialComponents.Button.Icon"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="რეზულტატი"
+        app:icon="@drawable/ic_done_white_24dp"/>
 
 </LinearLayout>

@@ -43,17 +43,17 @@ class FavoriteFragment : Fragment(),FavoriteView {
 
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? = inflater.inflate(R.layout.fragment_favorite, container, false)
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View?
+            = inflater.inflate(R.layout.fragment_favorite, container, false)
 
-    override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         setupPresenter()
         presenter.getFavoriteFaculties()
 
         button_share.setOnClickListener {
-            presenter.share(recyclerview_favorite_faculties.adapter.itemCount, isUriPermission())
+            presenter.share(recyclerview_favorite_faculties.adapter!!.itemCount, isUriPermission())
         }
     }
 
@@ -64,7 +64,7 @@ class FavoriteFragment : Fragment(),FavoriteView {
             PERMISSION_REQUEST_EXTERNAL_STORAGE -> {
                 if (grantResults.isNotEmpty() &&
                         grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    presenter.share(recyclerview_favorite_faculties.adapter.itemCount, true)
+                    presenter.share(recyclerview_favorite_faculties.adapter!!.itemCount, true)
                 } else if (grantResults.isNotEmpty()
                         && grantResults[0] == PackageManager.PERMISSION_DENIED
                         && shouldShowExplanation() == false) {
@@ -90,29 +90,33 @@ class FavoriteFragment : Fragment(),FavoriteView {
     }
 
     override fun setupRecyclerView(favoriteFaculties: ArrayList<Faculty>) {
-        val adapter = FacultyListAdapter(activity as AppCompatActivity, false,
-                                        FacultyAdapterPresenter(favoriteFaculties, true), Glide.with(this))
-        ViewUtils.setupRecyclerView(activity, adapter, recyclerview_favorite_faculties)
+        val adapter = FacultyListAdapter(
+                activity as AppCompatActivity,
+                false,
+                FacultyAdapterPresenter(favoriteFaculties, true), Glide.with(this)
+        )
+        ViewUtils.setupRecyclerView(context!!, adapter, recyclerview_favorite_faculties)
     }
 
+    // could not be hmore happy ?
     override fun setNotFoundFragment() {
-        activity.supportFragmentManager.beginTransaction()
-                        .replace(R.id.container, PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_NOT_FOUND))
-                        .commit()
+        activity?.supportFragmentManager?.beginTransaction()
+                        ?.replace(R.id.container, PlaceHolderFragment.newInstance(PlaceHolderFragment.HOLDER_TYPE_NOT_FOUND))
+                        ?.commit()
     }
 
-    override fun startShareIntent(list: String) = SocialUtils.shareOnSocialMedia(activity, list)
+    override fun startShareIntent(list: String) = SocialUtils.shareOnSocialMedia(activity!!, list)
 
     // TODO
     override fun openPermissionSettings() {
         val snackbar = Snackbar.make(container, "გასაზიარებლად საჭიროა თქვენი \'ნებართვა\'", Snackbar.LENGTH_INDEFINITE)
-                            .setAction("პარამეტრები", {
-                                val uri = Uri.fromParts("package", activity.packageName, null)
+                            .setAction("პარამეტრები") {
+                                val uri = Uri.fromParts("package", activity?.packageName, null)
                                 val intent = Intent()
                                         .setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
                                         .setData(uri)
                                 startActivity(intent)
-                            })
+                            }
 
         val snackbarView = snackbar.view
         val snackTextView = snackbarView.findViewById<View>(android.support.design.R.id.snackbar_text) as TextView
@@ -126,12 +130,12 @@ class FavoriteFragment : Fragment(),FavoriteView {
     }
 
     override fun isUriPermission()
-            = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+            = ContextCompat.checkSelfPermission(activity!!, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
 
-    override fun getUriPermissionStatus() = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+    override fun getUriPermissionStatus() = ContextCompat.checkSelfPermission(activity!!, Manifest.permission.WRITE_EXTERNAL_STORAGE)
 
     override fun shouldShowExplanation()
-            = ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            = ActivityCompat.shouldShowRequestPermissionRationale(activity!!, Manifest.permission.WRITE_EXTERNAL_STORAGE)
 
     override fun isNeverAskChecked() = shouldShowRequestPermissionRationale(Manifest.permission.WRITE_EXTERNAL_STORAGE)
 

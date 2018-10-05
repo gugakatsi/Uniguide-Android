@@ -10,23 +10,24 @@ import com.google.firebase.database.ValueEventListener
  */
 class FirebaseInteractorImpl : FirebaseInteractor {
 
-    private val databaseReference = FirebaseDatabase.getInstance().reference
-                                            .child("Qulebi")
-                                            .orderByChild("Programa")
+    private val databaseReference =
+            FirebaseDatabase.getInstance().reference.orderByChild("Programa")
 
-    override fun fetchScoresByFaculty(facultyName: String,
-                                      onDataReceived: () -> Unit,
-                                      onError: () -> Unit) = TODO("not implemented")
+    override fun fetchScoresByFaculty(
+            facultyName: String,
+            onDataReceived: () -> Unit,
+            onError: () -> Unit
+    ) = TODO("not implemented")
 
-    override fun fetchScoresById(id: String,
-                                 onDataReceived: (dataSnapShot: DataSnapshot) -> Unit,
-                                 onError: (error: DatabaseError) -> Unit) {
-
+    override fun fetchScoresById(
+            id: String,
+            onDataReceived: (dataSnapShot: DataSnapshot) -> Unit,
+            onError: (error: DatabaseError) -> Unit
+    ) {
         databaseReference.equalTo(id).addListenerForSingleValueEvent(object: ValueEventListener {
             override fun onDataChange(databaseSnapshot: DataSnapshot) = onDataReceived(databaseSnapshot)
             override fun onCancelled(databaseError: DatabaseError) = onError(databaseError)
         })
-
     }
 
 }

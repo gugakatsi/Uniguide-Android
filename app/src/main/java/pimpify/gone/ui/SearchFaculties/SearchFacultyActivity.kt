@@ -9,6 +9,8 @@ import android.os.Bundle
 import android.provider.SearchRecentSuggestions
 import android.support.v7.widget.SearchView
 import android.view.Menu
+import android.view.MenuItem
+import android.widget.Toast
 import pimpify.gone.R
 import pimpify.gone.data.ContentProviders.RecentSearchProvider
 import pimpify.gone.data.Interactors.local.FacultyDbInteractor.FacultyDbInteractorImpl
@@ -94,5 +96,11 @@ class SearchFacultyActivity : BaseActivity(R.id.container),SearchFacultyView {
     /* TODO DRY THIS TOO */
     override fun showError(message: String) {
         dialogFactory.errorDialog(this, message).show()
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        // hope this gonna fix eternal bug :)
+        if(item?.itemId == android.R.id.home) finish()
+        return super.onOptionsItemSelected(item)
     }
 }

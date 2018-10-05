@@ -16,6 +16,7 @@ import pimpify.gone.data.Models.Faculty.Subject
 import pimpify.gone.shared.Adapters.SubjectAdapter.SubjectAdapterPresenter
 import pimpify.gone.shared.Adapters.SubjectAdapter.SubjectListAdapter
 import pimpify.gone.shared.mappers.Mapper
+import pimpify.gone.shared.utils.dialogFactory
 import pimpify.gone.ui.ComparePoints.ComparePointsActivity
 import pimpify.gone.ui.FacultyDetail.FacultyDetailPresenter
 import pimpify.gone.ui.FacultyDetail.FacultyDetailView
@@ -31,17 +32,17 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
 
     /* tracking current faculty's id */
     private val facultyId: Faculty by lazy {
-        arguments.getParcelable<Faculty>(ARGUMENT_ID)
+        arguments!!.getParcelable<Faculty>(ARGUMENT_ID)
     }
 
     /* determines whether fragment is launched from activity or not */
     private val launchedFromActivity: Boolean by lazy {
-        arguments.getBoolean(ARGUMENT_LAUNCHED_FROM)
+        arguments!!.getBoolean(ARGUMENT_LAUNCHED_FROM)
     }
 
     /* determnies whether we should show university detail button or not*/
     private val isUniversityButtonEnabled: Boolean by lazy {
-        arguments.getBoolean(ARGUMENT_IS_BUTTON_ENABLED)
+        arguments!!.getBoolean(ARGUMENT_IS_BUTTON_ENABLED)
     }
 
     /* */
@@ -66,7 +67,7 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
             = inflater.inflate(R.layout.fragment_faculty_detail_, container, false)
 
 
-    override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupPresenter()
 
@@ -80,7 +81,7 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
         presenter.checkFavoriteButton(facultyId)
 
         toolbar.setNavigationOnClickListener {
-            activity.onBackPressed()
+            activity!!.onBackPressed()
         }
 
         button_university_profile.setOnClickListener {
@@ -93,6 +94,24 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
 
         button_add_to_favorite.setOnClickListener {
             presenter.addOrRemoveFromFavorites(facultyId)
+        }
+
+        btn_hint_details.setOnClickListener {
+            dialogFactory.errorDialog(context!!,"")
+                    .onAny{_,_->  }
+                    .show()
+        }
+
+        btn_hint_priority.setOnClickListener {
+            dialogFactory.errorDialog(context!!,"საგნები რომლის ჩაბარებითაც შეგიძლიათ მოხვდეთ მოცმეულ ფაკულტეტზე")
+                    .onAny{_,_->  }
+                    .show()
+        }
+
+        btn_hint_more_info.setOnClickListener {
+            dialogFactory.errorDialog(context!!,"აქ შეგიძლიათ ნახოთ გასულ წელს აბიტურიენტების ქულები ან დამატებითი ინფო უნივერსიტეტზე")
+                    .onAny{_,_->  }
+                    .show()
         }
     }
 
@@ -122,16 +141,16 @@ class FacultyDetailFragment : Fragment(),FacultyDetailView {
 
     override fun displaySubjectsInfo(subjects: Map<String, Subject>, keys: List<String>) {
         recyclerview_subjects.apply {
-            adapter = SubjectListAdapter(activity, SubjectAdapterPresenter(subjects, keys))
-            layoutManager = GridLayoutManager(context, 2)
+            adapter = SubjectListAdapter(context!!, SubjectAdapterPresenter(subjects, keys))
+            layoutManager = GridLayoutManager(context!!, 2)
         }
     }
 
     override fun startComparePointsActivity(facultyId: String)
-            = startActivity(ComparePointsActivity.getStartIntent(activity, facultyId))
+            = startActivity(ComparePointsActivity.getStartIntent(context!!, facultyId))
 
     override fun startUniversityProfileActivity(id: String)
-            = startActivity(UniversityProfileActivity.getStartIntent(activity, id))
+            = startActivity(UniversityProfileActivity.getStartIntent(context!!, id))
 
     override fun addToFavorites() {
         presenter.addOrRemoveFromFavorites(facultyId)
